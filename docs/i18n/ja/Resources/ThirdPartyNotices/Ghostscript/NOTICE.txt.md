@@ -35,3 +35,11 @@ Adobe-CMap-Copyrights.txt に保持し、元の各ファイルの告知も
 ROM リソースとシステム libSystem のみを使い、別の
 Ghostscript、fontconfig、Homebrew 導入は不要です。ソースへのパッチは
 適用していません。全設定オプションは同梱ビルドスクリプトにあります。
+
+**jbig2dec 0.20 (AGPL-3.0-or-later)**
+
+Copyright (C) 2001-2023 Artifex Software, Inc.
+
+LumaView は jbig2dec 0.20 を別プロセスで実行します。未変更のソースは同じ Ghostscript ソースアーカイブの `jbig2dec/` にあります。
+
+`tools/build-jbig2dec.sh` · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`

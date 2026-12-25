@@ -122,8 +122,8 @@ final class DefaultImageApplication {
         return result
     }
 
-    /// Only ImageIO's concrete source types and verified decoder-compatible
-    /// extension aliases are eligible. An installed SVG/PDF viewer must not be
+    /// Include ImageIO sources, their compatible aliases and the dedicated
+    /// JBIG2 decoder. An installed SVG/PDF viewer must not be
     /// displaced merely because public.image or public.data is a supertype.
     static func supportedImageTypes() -> [UTType] {
         let decoderIDs = Set(CGImageSourceCopyTypeIdentifiers() as! [String])
@@ -156,6 +156,9 @@ final class DefaultImageApplication {
             if let type = UTType(alias.identifier), !type.isDynamic, !isForbidden(type) {
                 result[type.identifier] = type
             }
+        }
+        for format in MediaFormats.associationFormats where format.id == "jbig2" {
+            for type in format.associationTypes where !isAbstractOrUnsafe(type) { result[type.identifier] = type }
         }
         return result.values.sorted { $0.identifier < $1.identifier }
     }

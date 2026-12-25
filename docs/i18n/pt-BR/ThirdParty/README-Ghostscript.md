@@ -43,3 +43,14 @@ LumaView executa o interpretador com `-dSAFER`, um arquivo específico de entrad
 ```
 
 As opções completas de construção estão em `tools/build-document-tools.sh`; nenhum patch foi aplicado ao arquivo de código-fonte. A execução nativa pode ser testada apenas para arquiteturas suportadas pelo host de construção. As verificações de liberação inspecionam ambas as fatias Mach-O e executam um EPS gerado contendo caminhos e texto através da fatia compatível com host, confirmando que a saída PDF ainda contém desenho vetorial e operadores de texto.
+
+## JBIG2
+
+O LumaView executa o jbig2dec 0.20 em um processo separado. O código-fonte sem alterações está no diretório `jbig2dec/` do mesmo pacote de código-fonte do Ghostscript. A memória alocada pelo decodificador e a saída são limitadas a 512 MiB cada. O tempo limite é de 90 segundos.
+
+`Resources/DocumentTools/jbig2dec` · AGPL-3.0-or-later · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`
+
+```sh
+./tools/build-jbig2dec.sh
+./build.sh
+```

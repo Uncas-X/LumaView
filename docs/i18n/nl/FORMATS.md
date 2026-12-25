@@ -5,17 +5,19 @@
 <!-- doc-navigation:end -->
 
 
-De formaatcatalogus van LumaView 1.7.2 bevat 72 groepen afbeeldingen, vectoren / documenten, video en audio. De catalogus dient voor bestandsherkenning en standaardapps, niet als afzonderlijk geteste compatibiliteitslijst. Dezelfde extensie kan andere coderingen bevatten; openen hangt af van inhoud, systeemmogelijkheden en ingebouwde decoders.
+De formaatcatalogus van LumaView 1.8.0 bevat 73 groepen afbeeldingen, vectoren / documenten, video en audio. De catalogus dient voor bestandsherkenning en standaardapps, niet als afzonderlijk geteste compatibiliteitslijst. Dezelfde extensie kan andere coderingen bevatten; openen hangt af van inhoud, systeemmogelijkheden en ingebouwde decoders.
 
 ## Afbeeldingen
 
 | Categorie | Formaatvoorbeelden |
 | --- | --- |
 | Gangbare afbeeldingen | JPEG, PNG / APNG, GIF, TIFF, BMP, HEIC / HEIF, WebP |
-| Overige afbeeldingen | AVIF, JPEG XL, JPEG 2000, ICO / CUR / ICNS, PSD / PSB, TGA, HDR / OpenEXR, Netpbm |
+| Overige afbeeldingen | AVIF, JPEG XL, JPEG 2000, ICO / CUR / ICNS, JBIG2, PSD / PSB, TGA, HDR / OpenEXR, Netpbm |
 | Camera-RAW | DNG, Canon CR2 / CR3 / CRW, Nikon NEF / NRW, Sony ARW / SR2 / SRF, plus ORF, RAF, RW2, PEF, SRW |
 
-macOS ImageIO decodeert afbeeldingen. De tabel noemt kandidaten uit de catalogus; met name RAW, nieuwe coderingen en professionele formaten variëren per systeemversie. Er is geen afzonderlijk gebundelde RAW-decoder. GIF ondersteunt animatie, TIFF meerdere pagina's; andere samengestelde formaten zonder paginering tonen alleen het eerste beeld.
+macOS ImageIO decodeert gangbare afbeeldingsindelingen. De tabel noemt kandidaten uit de catalogus; met name RAW, nieuwe coderingen en professionele formaten variëren per systeemversie. Er is geen afzonderlijk gebundelde RAW-decoder. GIF ondersteunt animatie, TIFF meerdere pagina's; andere samengestelde formaten zonder paginering tonen alleen het eerste beeld.
+
+**JBIG2** · jbig2dec 0.20 · Versie 1.8.0 opent JBIG2-bestanden met één of meer pagina’s (`.jbig2`, `.jb2`). U kunt miniaturen bekijken, zoomen, draaien, bladeren en de huidige pagina kopiëren. Heeft een uit een PDF geëxtraheerde `.jb2e`-gegevensstroom een `.jb2g`-woordenboek, bewaar dit dan in dezelfde map met dezelfde basisnaam. Het toegewezen decodergeheugen en de uitvoer zijn elk beperkt tot 512 MiB. De tijdslimiet is 90 seconden.
 
 Transparante delen van PNG / APNG, GIF, PSD / PSB en andere rasters tonen consequent de huidige achtergrond, zonder grijs-wit schaakbord. De schaduw volgt werkelijke pixeltransparantie, inclusief aparte zachte maskers en ieder animatieframe, zonder rechthoekige schaduw of rand aan leeg canvas. Dit geldt alleen voor bekijken; kopieën behouden oorspronkelijke transparantie zonder weergaveschaduw. PDF, SVG en andere vectordocumenten volgen het witte-papierbeleid hieronder.
 

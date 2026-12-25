@@ -35,3 +35,11 @@ Adobe-CMap-Copyrights.txt에 보존하며 원래 파일별 고지도
 ROM 리소스와 시스템 libSystem만 사용하므로 별도
 Ghostscript, fontconfig, Homebrew 설치가 필요 없습니다. 소스 패치는
 적용하지 않았으며 전체 구성 옵션은 동봉 빌드 스크립트에 있습니다.
+
+**jbig2dec 0.20 (AGPL-3.0-or-later)**
+
+Copyright (C) 2001-2023 Artifex Software, Inc.
+
+LumaView는 jbig2dec 0.20을 별도 프로세스로 실행합니다. 수정하지 않은 소스는 동일한 Ghostscript 소스 압축 파일의 `jbig2dec/` 디렉터리에 있습니다.
+
+`tools/build-jbig2dec.sh` · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`

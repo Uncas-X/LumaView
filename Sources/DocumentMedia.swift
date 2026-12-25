@@ -10,6 +10,10 @@ final class DocumentMedia {
     let pageCount: Int
     let isVector: Bool
     let format: String
+    var usesPageCopyLabel: Bool {
+        if case .jbig2 = source { return pageCount > 1 }
+        return ["pdf", "ai", "tif", "tiff"].contains(url.pathExtension.lowercased())
+    }
     private let source: Source
     fileprivate let drawLock = NSRecursiveLock()
     private let pageRequestLock = NSLock()
@@ -26,11 +30,12 @@ final class DocumentMedia {
         case pdf(CGPDFDocument)
         case image(NSImage)
         case tiff(CGImageSource)
+        case jbig2(JBIG2Document)
         case embeddedPreview(EmbeddedEPSPreview.Preview)
     }
 
     static func canOpen(_ url: URL) -> Bool {
-        ["pdf", "ai", "svg", "eps", "epsf", "ps", "tif", "tiff"].contains(url.pathExtension.lowercased())
+        JBIG2Document.canOpen(url) || ["pdf", "ai", "svg", "eps", "epsf", "ps", "tif", "tiff"].contains(url.pathExtension.lowercased())
     }
 
     @discardableResult
@@ -48,7 +53,13 @@ final class DocumentMedia {
         guard url.isFileURL, FileManager.default.isReadableFile(atPath: url.path) else { throw VectorRenderError.invalidDocument }
         self.url = url
         let ext = url.pathExtension.lowercased()
-        if ext == "svg" {
+        if JBIG2Document.canOpen(url) {
+            let book = try JBIG2Document.open(url, request: request)
+            source = .jbig2(book)
+            pageCount = book.pageCount
+            isVector = false
+            format = "JBIG2"
+        } else if ext == "svg" {
             let image = try VectorRenderer.validatedSVGImage(url: url)
             source = .image(image)
             pageCount = 1
@@ -114,6 +125,9 @@ final class DocumentMedia {
             return DocumentPage(document: self, index: index, size: image.size, content: .vectorImage(image))
         case .embeddedPreview(let preview):
             return DocumentPage(document: self, index: index, size: preview.size, content: .raster(preview.image))
+        case .jbig2(let book):
+            let page = try book.render(index, maxDimension: maxPixelDimension)
+            return DocumentPage(document: self, index: index, size: page.size, content: .raster(page.image))
         case .tiff(let source):
             guard let properties = CGImageSourceCopyPropertiesAtIndex(source, index, nil) as? [String: Any],
                   let width = properties[kCGImagePropertyPixelWidth as String] as? NSNumber,
@@ -185,7 +199,7 @@ final class DocumentMedia {
 final class DocumentPage {
     let document: DocumentMedia
     let index: Int
-    /// Oriented PDF points, SVG coordinates, or original TIFF pixels.
+    /// Oriented PDF points, SVG coordinates, or original raster pixels.
     let size: CGSize
     var isVector: Bool { document.isVector }
     var rasterImage: CGImage? { if case .raster(let image) = content { return image }; return nil }

@@ -35,6 +35,7 @@ enum MediaFormats {
         MediaFormat(id: "png", title: "PNG / APNG", extensions: ["png", "apng"], category: .image),
         MediaFormat(id: "gif", title: "GIF", extensions: ["gif"], category: .image),
         MediaFormat(id: "tiff", title: "TIFF", extensions: ["tif", "tiff"], category: .image),
+        MediaFormat(id: "jbig2", title: "JBIG2", extensions: ["jbig2", "jb2", "jb2e"], category: .image),
         MediaFormat(id: "bmp", title: "BMP", extensions: ["bmp", "dib"], category: .image),
         MediaFormat(id: "heif", title: "HEIF / HEIC", extensions: ["heic", "heif", "hif", "heics"], category: .image),
         MediaFormat(id: "webp", title: "WebP", extensions: ["webp"], category: .image),

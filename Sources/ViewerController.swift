@@ -626,7 +626,7 @@ final class ViewerController: NSWindowController, NSWindowDelegate, NSMenuItemVa
             revealChrome()
             return
         }
-        if MediaFormats.isVector(item.url) || ["tif", "tiff"].contains(item.url.pathExtension.lowercased()) {
+        if DocumentMedia.canOpen(item.url) {
             openDocument(item.url, request: request)
             revealChrome(); return
         }

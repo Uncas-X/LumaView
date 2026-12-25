@@ -430,6 +430,32 @@ func runDocumentSelfTests(_ viewer: ViewerController, output: URL) {
         check(viewer.currentURL == afterPS && viewer.loaded != nil && viewer.documentMedia == nil
               && viewer.canvas.documentPage == nil && remainsOpen(),
               "Cancelled PostScript completion cannot overwrite the newly selected PNG")
+        let annex = output.appendingPathComponent("annex-h.jbig2")
+        if FileManager.default.fileExists(atPath: annex.path) {
+            viewer.open([annex])
+            guard spin({ ready(annex, page: 0) && remainsOpen() }) else { throw failure("JBIG2 load failed") }
+            check(viewer.documentMedia?.format == "JBIG2" && viewer.documentMedia?.pageCount == 3
+                  && viewer.showsDocumentNavigation && viewer.canvas.image?.width == 64,
+                  "JBIG2 opens as a real raster with page navigation")
+            key(126); key(124)
+            check(spin { ready(annex, page: 1) && viewer.navigationFocus == .pages }, "Up and Right select JBIG2 page two")
+            key(124)
+            check(spin { ready(annex, page: 2) && viewer.pageCountLabel.stringValue == "3 / 3"
+                && viewer.canvas.image?.width == 37 }, "JBIG2 page three uses its own canvas size")
+            viewer.canvas.zoomBy(4)
+            check(spin { viewer.canvas.zoom > 1 && !viewer.canvas.isAnimating }, "JBIG2 raster zoom")
+            let board = NSPasteboard(name: .init("LumaView.JBIG2Test.\(UUID().uuidString)"))
+            let previous = viewer.contextActions.pasteboard
+            viewer.contextActions.pasteboard = board
+            defer { viewer.contextActions.pasteboard = previous; board.releaseGlobally() }
+            viewer.contextActions.copyCurrent()
+            check(spin {
+                guard let data = board.data(forType: .png), let bitmap = NSBitmapImageRep(data: data) else { return false }
+                return bitmap.pixelsWide == 37 && bitmap.pixelsHigh == 8 && board.data(forType: .tiff) != nil
+            }, "Copy uses the current JBIG2 page at native size on a private pasteboard")
+            key(125)
+            check(viewer.navigationFocus == .files && remainsOpen(), "Down returns focus to the file strip after JBIG2 copy")
+        }
         L10n.useLanguageForTesting(nil)
         NotificationCenter.default.post(name: L10n.languageDidChange, object: nil)
         viewer.closeViewer(); spin({ viewer.window?.isVisible == false }, timeout: 2)

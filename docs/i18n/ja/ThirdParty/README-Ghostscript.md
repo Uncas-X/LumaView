@@ -43,3 +43,14 @@ LumaView は `-dSAFER`、指定入力・出力、専用一時作業ディレク�
 ```
 
 全ビルドオプションは `tools/build-document-tools.sh` にあり、ソースアーカイブにパッチは適用していません。ネイティブ実行のテストはビルドホストが対応するアーキテクチャのみ可能です。リリース検査は両 Mach-O スライスを検査し、パスと文字を持つ生成 EPS をホスト対応スライスで処理し、PDF 出力にベクトル描画と文字演算子が残ることを確認します。
+
+## JBIG2
+
+LumaView は jbig2dec 0.20 を別プロセスで実行します。未変更のソースは同じ Ghostscript ソースアーカイブの `jbig2dec/` にあります。 デコーダーのメモリ割り当てと出力の上限はそれぞれ 512 MiB、タイムアウトは 90 秒です。
+
+`Resources/DocumentTools/jbig2dec` · AGPL-3.0-or-later · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`
+
+```sh
+./tools/build-jbig2dec.sh
+./build.sh
+```

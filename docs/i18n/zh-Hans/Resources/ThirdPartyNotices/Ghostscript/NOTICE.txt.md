@@ -33,3 +33,11 @@ Adobe CMap 版权和再分发声明保留于 Adobe-CMap-Copyrights.txt；
 解释器作为独立进程调用。构建使用内置 ROM 资源，
 只依赖系统 libSystem；无需另装 Ghostscript、fontconfig 或 Homebrew。
 没有对源码应用补丁。完整配置选项见随附的构建脚本。
+
+**jbig2dec 0.20 (AGPL-3.0-or-later)**
+
+Copyright (C) 2001-2023 Artifex Software, Inc.
+
+应用使用独立的 jbig2dec 0.20 进程解码。未经修改的源码位于同一 Ghostscript 源码包的 `jbig2dec/` 目录。
+
+`tools/build-jbig2dec.sh` · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`

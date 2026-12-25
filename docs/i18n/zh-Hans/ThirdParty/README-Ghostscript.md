@@ -43,3 +43,14 @@ LumaView 启动解释器时使用 `-dSAFER`、指定输入与输出文件、专�
 ```
 
 完整构建选项见 `tools/build-document-tools.sh`，源码归档未打补丁。只有构建主机支持的架构才能原生运行。发布检查会审视两个 Mach-O 分片，并在主机兼容分片中运行包含路径和文字的生成 EPS，确认输出 PDF 仍含矢量绘图和文字操作符。
+
+## JBIG2
+
+应用使用独立的 jbig2dec 0.20 进程解码。未经修改的源码位于同一 Ghostscript 源码包的 `jbig2dec/` 目录。 解码器内存和输出各限 512 MiB，超时为 90 秒。
+
+`Resources/DocumentTools/jbig2dec` · AGPL-3.0-or-later · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`
+
+```sh
+./tools/build-jbig2dec.sh
+./build.sh
+```

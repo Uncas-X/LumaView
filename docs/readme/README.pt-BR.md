@@ -1,4 +1,4 @@
-# LumaView 1.7.2
+# LumaView 1.8.0
 
 <!-- doc-navigation:start -->
 [Documentação](../i18n/pt-BR/INDEX.md) · [简体中文](../i18n/zh-Hans/README.md) · [繁體中文](../i18n/zh-Hant/README.md) · [English](../i18n/en/README.md) · [日本語](../i18n/ja/README.md) · [한국어](../i18n/ko/README.md) · [Français](../i18n/fr/README.md) · [Deutsch](../i18n/de/README.md) · [Español](../i18n/es/README.md) · [Italiano](../i18n/it/README.md) · **Português (Brasil)** · [Русский](../i18n/ru/README.md) · [العربية](../i18n/ar/README.md) · [हिन्दी](../i18n/hi/README.md) · [Türkçe](../i18n/tr/README.md) · [Nederlands](../i18n/nl/README.md) · [Polski](../i18n/pl/README.md)
@@ -10,6 +10,8 @@
 Requer macOS 13+. O mesmo pacote suporta Intel e Apple Silicon. Extraia o ZIP baixado e arraste `LumaView.app` para Aplicativos para instalá-lo.
 
 Um visualizador de mídia nativo do macOS inspirado nos hábitos de visualização rápida do Picasa Photo Viewer, com navegação na mesma pasta, zoom, movimento panorâmico, rotação, faixa de miniaturas, tela inteira e apresentações de slides. A versão 1.5 adicionou capas de áudio e formas de onda reais, navegação em documentos de várias páginas, uma tela vetorial redesenhada no zoom atual e configurações de idioma que seguem o sistema por padrão. Ele usa um nome independente e um ícone original e não pretende reproduzir todos os recursos ou interações de lançamentos históricos do Picasa.
+
+A versão 1.8.0 abre arquivos JBIG2 de uma ou várias páginas (`.jbig2`, `.jb2`) com miniaturas, zoom, rotação, navegação e cópia da página atual. Se um fluxo `.jb2e` extraído de um PDF tiver um dicionário `.jb2g`, mantenha-o na mesma pasta com o mesmo nome base. [1.8.0 · Resultados dos testes](../../Tests/JBIG2-1.8.0-results.txt)
 
 A versão 1.7.2 unifica a transparência da imagem: áreas transparentes de imagens raster como PNG, GIF e PSD / PSB revelam o plano de fundo da visualização atual. As sombras seguem o contorno e a opacidade reais da imagem; não há tabuleiro de xadrez ou sombra retangular ao redor de toda a tela transparente. Documentos como PDF mantêm um fundo de papel branco.
 
@@ -64,7 +66,7 @@ Os cabeçalhos padrão SVG 1.0/1.1 são analisados offline sem carregar DTDs ext
 
 O áudio mostra a capa incorporada na visualização principal, quando disponível. Caso contrário, as amostras reais serão analisadas de forma assíncrona para exibir uma forma de onda para a trilha completa. Um espaço reservado aparece durante a análise e a reprodução não precisa esperar. As miniaturas de áudio e vídeo usam o mesmo emblema `▶ duração` no canto inferior direito, com fonte, plano de fundo e posição correspondentes; antes que a duração esteja disponível, eles mostram `▶ –:––`. A capa vem de metadados de arquivo incorporados, sem pesquisar na rede ou em arquivos vizinhos.
 
-PDF, AI compatível com PDF e TIFF de várias páginas permitem navegar pelas páginas. Miniaturas de páginas menores, um controle deslizante de progresso da página e números de páginas atuais/totais aparecem acima da faixa de miniaturas do arquivo. Pressione `↑` para focar nas páginas e `↓` para focar nos arquivos. A miniatura selecionada na linha em foco possui uma borda laranja; a outra linha mantém sua seleção com uma borda cinza. Nenhum rótulo extra de páginas/arquivos é mostrado. `←` / `→`, `J` / `K` e `Home` / `End` atuam no foco atual. Clicar em uma linha também a focaliza. A navegação da página para na primeira e na última página sem passar inesperadamente para outro arquivo. Os botões inferiores de arquivo anterior/seguinte sempre alteram os arquivos. A navegação de página permanece disponível quando a faixa de miniaturas do arquivo está oculta.
+PDF, AI compatível com PDF e TIFF / JBIG2 de várias páginas permitem navegar pelas páginas. Miniaturas de páginas menores, um controle deslizante de progresso da página e números de páginas atuais/totais aparecem acima da faixa de miniaturas do arquivo. Pressione `↑` para focar nas páginas e `↓` para focar nos arquivos. A miniatura selecionada na linha em foco possui uma borda laranja; a outra linha mantém sua seleção com uma borda cinza. Nenhum rótulo extra de páginas/arquivos é mostrado. `←` / `→`, `J` / `K` e `Home` / `End` atuam no foco atual. Clicar em uma linha também a focaliza. A navegação da página para na primeira e na última página sem passar inesperadamente para outro arquivo. Os botões inferiores de arquivo anterior/seguinte sempre alteram os arquivos. A navegação de página permanece disponível quando a faixa de miniaturas do arquivo está oculta.
 
 PDF, SVG e AI compatível com PDF desenham a região visível das instruções do vetor original no zoom atual, em vez de ampliar uma visualização fixa. As regiões de documentos transparentes usam papel branco comum, sem tabuleiro de xadrez. Ao trocar de página, a nova página é preparada por inteiro e então aparece com uma transição suave de entrada; o desenho de detalhes vetoriais de fundo não deixa blocos em branco aparecendo um de cada vez. As fotos incorporadas e outros bitmaps permanecem limitados pela resolução original.
 
@@ -150,6 +152,7 @@ FFmpeg é construído sob LGPL 2.1 ou posterior, e dav1d vinculado estaticamente
 ./Tests/run-default-preferences-tests.sh
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
+./Tests/run-jbig2-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

@@ -1,4 +1,4 @@
-# LumaView 1.7.2
+# LumaView 1.8.0
 
 <!-- doc-navigation:start -->
 [Dokumentacja](INDEX.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · [English](../en/README.md) · [日本語](../ja/README.md) · [한국어](../ko/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Türkçe](../tr/README.md) · [Nederlands](../nl/README.md) · **Polski**
@@ -10,6 +10,8 @@
 Wymagany macOS 13+; ten sam pakiet obsługuje Intel i Apple Silicon. Rozpakuj pobrany ZIP i przeciągnij `LumaView.app` do folderu Aplikacje.
 
 Natywna przeglądarka multimediów dla macOS, inspirowana szybkim przeglądaniem w Picasa Photo Viewer: przeglądanie tego samego folderu, powiększanie, przesuwanie, obracanie, pasek miniatur, pełny ekran i pokaz slajdów. Wersja 1.5 dodała okładki i rzeczywiste przebiegi dźwięku, nawigację po dokumentach wielostronicowych, płótno wektorowe przerysowywane przy zmianie skali oraz wielojęzyczne ustawienia domyślnie zgodne z systemem. Aplikacja ma własną nazwę i oryginalną ikonę; nie deklaruje pełnej zgodności ze wszystkimi funkcjami i interakcjami dawnej Picasy.
+
+Wersja 1.8.0 otwiera jedno- i wielostronicowe pliki JBIG2 (`.jbig2`, `.jb2`). Można wyświetlać miniatury, zmieniać powiększenie, obracać obraz, przechodzić między stronami i kopiować bieżącą stronę. Jeśli strumień `.jb2e` wyodrębniony z PDF ma słownik `.jb2g`, umieść oba pliki w tym samym folderze pod tą samą nazwą z różnymi rozszerzeniami. [1.8.0 · Wyniki testów](../../../Tests/JBIG2-1.8.0-results.txt)
 
 1.7.2 ujednolica przezroczystość: PNG, GIF, PSD / PSB i inne obrazy rastrowe pokazują bieżące tło przeglądarki, a cień podąża za rzeczywistym konturem i przezroczystością. Nie ma już szaro-białej szachownicy ani prostokątnego cienia całego przezroczystego płótna. PDF i inne dokumenty zachowują biały papier.
 
@@ -64,7 +66,7 @@ Standardowe nagłówki SVG 1.0/1.1 są analizowane offline, bez zewnętrznego DT
 
 Gdy audio ma osadzoną okładkę, główny widok preferuje ją; w przeciwnym razie rzeczywiste próbki są analizowane asynchronicznie i pokazywany jest przebieg całego nagrania. Podczas analizy widać symbol zastępczy, odtwarzanie nie czeka. Audio i wideo mają jednakowe `▶ Czas trwania` w prawym dolnym rogu miniatury, z tym samym fontem, tłem i pozycją; przed odczytem jest `▶ –:––`. Okładka pochodzi wyłącznie z osadzonych metadanych, nie z sieci ani sąsiednich plików.
 
-PDF, AI zgodne z PDF i wielostronicowy TIFF pozwalają przeglądać strony. Mniejsze miniatury stron, pasek postępu stron i bieżąca / łączna liczba stron są nad paskiem plików. `↑` ustawia fokus stron, `↓` plików; pomarańczowa ramka zaznaczonej miniatury wskazuje aktywny rząd, szara zachowuje zaznaczenie drugiego. Nie ma etykiet „Strony / Pliki”. `←` / `→`, `J` / `K` oraz `Home` / `End` działają na bieżący fokus. Kliknięcie rzędu również go aktywuje. Pierwsza/ostatnia strona zatrzymuje nawigację bez przypadkowego przejścia do pliku. Dolne przyciski poprzedniego / następnego pliku zawsze zmieniają plik. Nawigacja stron pozostaje po ukryciu paska plików.
+PDF, AI zgodne z PDF i wielostronicowy TIFF / JBIG2 pozwalają przeglądać strony. Mniejsze miniatury stron, pasek postępu stron i bieżąca / łączna liczba stron są nad paskiem plików. `↑` ustawia fokus stron, `↓` plików; pomarańczowa ramka zaznaczonej miniatury wskazuje aktywny rząd, szara zachowuje zaznaczenie drugiego. Nie ma etykiet „Strony / Pliki”. `←` / `→`, `J` / `K` oraz `Home` / `End` działają na bieżący fokus. Kliknięcie rzędu również go aktywuje. Pierwsza/ostatnia strona zatrzymuje nawigację bez przypadkowego przejścia do pliku. Dolne przyciski poprzedniego / następnego pliku zawsze zmieniają plik. Nawigacja stron pozostaje po ukryciu paska plików.
 
 PDF, SVG i AI zgodne z PDF rysują widoczny obszar oryginalnymi instrukcjami wektorowymi w bieżącej skali zamiast powiększać stały podgląd. Przezroczyste obszary dokumentu są białym papierem bez szachownicy. Przy zmianie stron najpierw gotowa jest cała nowa strona, potem następuje płynne pojawienie całości; rysowanie detali wektorowych w tle nie zostawia pustych kafelków pojawiających się kolejno. Osadzone zdjęcia i inne bitmapy ogranicza rozdzielczość źródła.
 
@@ -150,6 +152,7 @@ FFmpeg zbudowano na LGPL 2.1 lub nowszej, statyczny dav1d używa BSD 2-Clause. O
 ./Tests/run-default-preferences-tests.sh
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
+./Tests/run-jbig2-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

@@ -64,7 +64,7 @@ enum ImageLibrary {
 
     static func isSupported(_ url: URL) -> Bool {
         guard url.isFileURL else { return false }
-        if isVideo(url) || MediaFormats.isAudio(url) || MediaFormats.isVector(url) { return true }
+        if isVideo(url) || MediaFormats.isAudio(url) || MediaFormats.isVector(url) || JBIG2Document.canOpen(url) { return true }
         if let identifier = knownExtensions[url.pathExtension.lowercased()] { return sourceTypes.contains(identifier) }
         guard let type = UTType(filenameExtension: url.pathExtension) else { return false }
         return sourceTypes.contains(type.identifier)
@@ -146,6 +146,16 @@ final class LoadedImage {
     fileprivate init(url: URL, isCancelled: () -> Bool = { false }) throws {
         self.url = url
         guard FileManager.default.isReadableFile(atPath: url.path) else { throw ImageLoadError.unreadable(url) }
+        if JBIG2Document.canOpen(url) {
+            let book = try JBIG2Document.open(url, isCancelled: isCancelled)
+            let page = try book.render(0, maxDimension: 8192)
+            image = page.image; pixelSize = page.size; source = nil; frameCount = 1; isVectorPreview = false
+            previewMaximumDimension = max(image.width, image.height)
+            metadata = [("文件名", url.lastPathComponent), ("格式", "JBIG2"),
+                        ("尺寸", String(format: "%.0f × %.0f 像素", pixelSize.width, pixelSize.height)),
+                        ("页面", "第 1 页，共 \(book.pageCount) 页")]
+            return
+        }
         if PhotoshopImage.isPhotoshop(url) {
             let header = try PhotoshopImage.inspect(url: url, isCancelled: isCancelled)
             // PSB's layer section can dwarf its flattened image. Our header has
@@ -440,7 +450,9 @@ final class ImageLoader {
                     return
                 }
                 var result: CGImage?
-                if MediaFormats.isVector(url) {
+                if JBIG2Document.canOpen(url) {
+                    result = try? JBIG2Document.open(url, request: request).render(0, maxDimension: 256).image
+                } else if MediaFormats.isVector(url) {
                     result = (try? VectorRenderer.render(url: url, maxPixelDimension: 256, request: request))?.image
                 } else if PhotoshopImage.isPhotoshop(url) {
                     result = (try? PhotoshopImage.thumbnail(url: url, maxPixelDimension: 256,
@@ -475,7 +487,7 @@ final class ImageLoader {
                 guard let self = self, operation?.isCancelled == false, self.currentGeneration() == token else { return }
                 // Prefetch is optional: avoid allocating a second very large image
                 // while the current full-resolution image is on screen.
-                guard !PhotoshopImage.isPhotoshop(url),
+                guard !PhotoshopImage.isPhotoshop(url), !JBIG2Document.canOpen(url),
                       let source = CGImageSourceCreateWithURL(url as CFURL, nil),
                       let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [String: Any],
                       let width = properties[kCGImagePropertyPixelWidth as String] as? NSNumber,
@@ -590,7 +602,10 @@ final class ImageLoader {
 
     private func cacheKey(_ url: URL) -> String {
         let values = try? url.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey])
-        return "\(url.standardizedFileURL.path)|\(values?.contentModificationDate?.timeIntervalSince1970 ?? 0)|\(values?.fileSize ?? 0)"
+        let dictionary = JBIG2Document.globals(for: url)
+        let sidecar = try? dictionary?.resourceValues(forKeys: [.contentModificationDateKey, .fileSizeKey])
+        let extra = dictionary.map { "|\($0.path)|\(sidecar?.contentModificationDate?.timeIntervalSince1970 ?? 0)|\(sidecar?.fileSize ?? 0)" } ?? ""
+        return "\(url.standardizedFileURL.path)|\(values?.contentModificationDate?.timeIntervalSince1970 ?? 0)|\(values?.fileSize ?? 0)\(extra)"
     }
 
     private func cachedImage(_ key: String) -> LoadedImage? {

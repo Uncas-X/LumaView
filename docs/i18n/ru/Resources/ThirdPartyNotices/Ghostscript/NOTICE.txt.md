@@ -35,3 +35,11 @@ OpenJPEG, libtiff и libpng. Их оригинальные лицензионн�
 ROM-ресурсы и только системную libSystem; отдельная установка
 Ghostscript, fontconfig или Homebrew не требуется. Патчи исходников
 не применяются. Все параметры настройки есть в прилагаемом скрипте сборки.
+
+**jbig2dec 0.20 (AGPL-3.0-or-later)**
+
+Copyright (C) 2001-2023 Artifex Software, Inc.
+
+LumaView запускает jbig2dec 0.20 в отдельном процессе. Неизменённый исходный код находится в каталоге `jbig2dec/` того же архива исходников Ghostscript.
+
+`tools/build-jbig2dec.sh` · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`

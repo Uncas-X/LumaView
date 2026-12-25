@@ -43,3 +43,14 @@ LumaView start de interpreter met `-dSAFER`, specifieke invoer/uitvoer, een eige
 ```
 
 Volledige opties staan in `tools/build-document-tools.sh`; het bronarchief is niet gepatcht. Native uitvoering kan alleen worden getest op architecturen die de bouwhost ondersteunt. Releasecontroles inspecteren beide Mach-O-slices en voeren een gegenereerde EPS met paden en tekst uit via de hostgeschikte slice, om vector- en tekstoperators in de PDF te bevestigen.
+
+## JBIG2
+
+LumaView voert jbig2dec 0.20 uit als een afzonderlijk proces. De ongewijzigde broncode staat in de map `jbig2dec/` in hetzelfde Ghostscript-bronarchief. Het toegewezen decodergeheugen en de uitvoer zijn elk beperkt tot 512 MiB. De tijdslimiet is 90 seconden.
+
+`Resources/DocumentTools/jbig2dec` · AGPL-3.0-or-later · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`
+
+```sh
+./tools/build-jbig2dec.sh
+./build.sh
+```

@@ -5,17 +5,19 @@
 <!-- doc-navigation:end -->
 
 
-O catálogo de formato LumaView 1.7.2 contém 72 grupos de opções de imagem, vetor/documento, vídeo e áudio. Ele é usado para descobrir arquivos e escolher associações de abertura padrão, não como uma lista de compatibilidade testada individualmente. Arquivos com a mesma extensão podem conter codificações diferentes; se eles abrem depende do conteúdo do arquivo, dos recursos do sistema e dos decodificadores incluídos.
+O catálogo de formato LumaView 1.8.0 contém 73 grupos de opções de imagem, vetor/documento, vídeo e áudio. Ele é usado para descobrir arquivos e escolher associações de abertura padrão, não como uma lista de compatibilidade testada individualmente. Arquivos com a mesma extensão podem conter codificações diferentes; se eles abrem depende do conteúdo do arquivo, dos recursos do sistema e dos decodificadores incluídos.
 
 ## Imagens
 
 | Categoria | Formatos de exemplo |
 | --- | --- |
 | Imagens comuns | JPEG, PNG / APNG, GIF, TIFF, BMP, HEIC / HEIF, WebP |
-| Outras imagens | AVIF, JPEG XL, JPEG 2000, ICO / CUR / ICNS, PSD / PSB, TGA, HDR / OpenEXR, Netpbm |
+| Outras imagens | AVIF, JPEG XL, JPEG 2000, ICO / CUR / ICNS, JBIG2, PSD / PSB, TGA, HDR / OpenEXR, Netpbm |
 | Câmera RAW | DNG, Canon CR2 / CR3 / CRW, Nikon NEF / NRW, Sony ARW / SR2 / SRF, e ORF, RAF, RW2, PEF, SRW |
 
-macOS ImageIO decodifica imagens. A tabela lista os candidatos do catálogo de formatos; o suporte para RAW, codificações de imagem mais recentes e formatos profissionais, em particular, varia de acordo com a versão do sistema. O aplicativo não inclui um decodificador RAW separado. GIF suporta animação; TIFF oferece suporte à navegação em várias páginas. Formatos de imagem compostos sem paginação implementada mostram apenas a primeira imagem.
+O macOS ImageIO decodifica os formatos de imagem mais comuns. A tabela lista os candidatos do catálogo de formatos; o suporte para RAW, codificações de imagem mais recentes e formatos profissionais, em particular, varia de acordo com a versão do sistema. O aplicativo não inclui um decodificador RAW separado. GIF suporta animação; TIFF oferece suporte à navegação em várias páginas. Formatos de imagem compostos sem paginação implementada mostram apenas a primeira imagem.
+
+**JBIG2** · jbig2dec 0.20 · A versão 1.8.0 abre arquivos JBIG2 de uma ou várias páginas (`.jbig2`, `.jb2`) com miniaturas, zoom, rotação, navegação e cópia da página atual. Se um fluxo `.jb2e` extraído de um PDF tiver um dicionário `.jb2g`, mantenha-o na mesma pasta com o mesmo nome base. A memória alocada pelo decodificador e a saída são limitadas a 512 MiB cada. O tempo limite é de 90 segundos.
 
 Regiões transparentes de imagens raster como PNG / APNG, GIF e PSD / PSB revelam consistentemente o plano de fundo atual do visualizador, sem um tabuleiro de xadrez. As sombras seguem a opacidade real dos pixels, incluindo máscaras suaves separadas e cada quadro de uma animação, sem colocar uma sombra retangular ou borda ao redor de uma tela vazia. Isto se aplica apenas à visualização; as cópias preservam a transparência original e não contêm sombra exibida. Documentos vetoriais como PDF e SVG usam a regra de papel branco abaixo.
 

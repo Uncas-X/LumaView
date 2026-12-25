@@ -33,6 +33,9 @@ struct MediaDeclarationTests {
             check(frozen[suffix] == identifier && declared.contains(identifier),
                   "Canonical .\(suffix) uses and declares \(identifier)")
         }
+        check(["jbig2", "jb2", "jb2e"].allSatisfy { suffix in
+            MediaFormats.imageExtensions.contains(suffix) && frozen[suffix].map(declared.contains) == true
+        } && frozen["jb2g"] == nil, "JBIG2 image streams are selectable and global dictionaries are excluded")
         check(!declared.isEmpty && declared.isDisjoint(with: MediaFormats.forbiddenAssociationIdentifiers),
               "Document declarations contain concrete formats without abstract category handlers")
         check(runtimeTypes.allSatisfy { !$0.isDynamic }, "Runtime associations contain no dynamic guessed types")

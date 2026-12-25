@@ -35,3 +35,11 @@ De interpreter wordt als apart proces aangeroepen. De build gebruikt interne
 ROM-resources en alleen systeem-libSystem; een aparte installatie van
 Ghostscript, fontconfig of Homebrew is niet nodig. Er worden geen broncodepatches
 toegepast. Alle configuratieopties staan in het bijgevoegde bouwscript.
+
+**jbig2dec 0.20 (AGPL-3.0-or-later)**
+
+Copyright (C) 2001-2023 Artifex Software, Inc.
+
+LumaView voert jbig2dec 0.20 uit als een afzonderlijk proces. De ongewijzigde broncode staat in de map `jbig2dec/` in hetzelfde Ghostscript-bronarchief.
+
+`tools/build-jbig2dec.sh` · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`

@@ -1,4 +1,4 @@
-# LumaView 1.7.2
+# LumaView 1.8.0
 
 <!-- doc-navigation:start -->
 [Dokumentation](INDEX.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · [English](../en/README.md) · [日本語](../ja/README.md) · [한국어](../ko/README.md) · [Français](../fr/README.md) · **Deutsch** · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Türkçe](../tr/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md)
@@ -10,6 +10,8 @@
 Erfordert macOS 13+. Das gleiche Paket unterstützt Intel und Apple Silicon. Extrahieren Sie die heruntergeladene ZIP-Datei und ziehen Sie `LumaView.app` in „Programme“, um sie zu installieren.
 
 Ein nativer macOS-Medienbetrachter, der von den Schnellansichtsgewohnheiten des Picasa Photo Viewer inspiriert ist und das Durchsuchen, Zoomen, Schwenken, Drehen, einen Filmstreifen, Vollbild und Diashows im gleichen Ordner ermöglicht. Version 1.5 fügte Audio-Cover und echte Wellenformen, mehrseitige Dokumentnavigation, eine mit dem aktuellen Zoom neu gezeichnete Vektor-Leinwand und Spracheinstellungen hinzu, die standardmäßig dem System folgen. Es verwendet einen unabhängigen Namen und ein Originalsymbol und erhebt nicht den Anspruch, alle Funktionen oder Interaktionen historischer Picasa-Versionen zu reproduzieren.
+
+Version 1.8.0 öffnet ein- und mehrseitige JBIG2-Dateien (`.jbig2`, `.jb2`) mit Miniaturansichten, Zoom, Drehung, Seitenwechsel und Kopieren der aktuellen Seite. Bei einem aus einer PDF-Datei extrahierten `.jb2e`-Datenstrom gehört das zugehörige `.jb2g`-Wörterbuch, sofern vorhanden, unter demselben Basisnamen in denselben Ordner. [1.8.0 · Testergebnisse](../../../Tests/JBIG2-1.8.0-results.txt)
 
 Version 1.7.2 vereinheitlicht die Bildtransparenz: Transparente Bereiche von Rasterbildern wie PNG, GIF und PSD / PSB zeigen den aktuellen Betrachtungshintergrund. Schatten folgen dem tatsächlichen Bildumriss und der Deckkraft; Es gibt kein Schachbrettmuster oder einen rechteckigen Schatten um die gesamte transparente Leinwand herum. Dokumente wie PDF behalten einen weißen Papierhintergrund.
 
@@ -64,7 +66,7 @@ Standard-Header SVG 1.0/1.1 werden offline analysiert, ohne dass externe DTDs ge
 
 Audio zeigt eingebettete Cover in der Hauptansicht, sofern verfügbar. Andernfalls werden tatsächliche Samples asynchron analysiert, um eine Wellenform für die gesamte Spur anzuzeigen. Während der Analyse wird ein Platzhalter angezeigt und die Wiedergabe muss nicht warten. Audio- und Video-Miniaturansichten verwenden unten rechts das gleiche `▶ Dauer`-Logo mit übereinstimmender Schriftart, Hintergrund und Position. Bevor die Dauer verfügbar ist, wird `▶ –:––` angezeigt. Das Cover stammt aus eingebetteten Dateimetadaten, ohne dass das Netzwerk oder benachbarte Dateien durchsucht werden müssen.
 
-PDF, PDF-kompatibles AI und mehrseitiges TIFF unterstützen das Durchsuchen von Seiten. Oberhalb des Dateifilmstreifens werden kleinere Miniaturansichten der Seiten, ein Schieberegler für den Seitenfortschritt und die aktuelle/gesamte Seitenzahl angezeigt. Drücken Sie `↑`, um Seiten zu fokussieren, und `↓`, um Dateien zu fokussieren. Das ausgewählte Miniaturbild in der fokussierten Zeile hat einen orangefarbenen Rand; Die andere Zeile behält ihre Auswahl mit einem grauen Rand. Es werden keine zusätzlichen Seiten-/Dateibezeichnungen angezeigt. `←` / `→`, `J` / `K` und `Home` / `End` wirken sich auf den aktuellen Fokus aus. Wenn Sie auf eine Zeile klicken, wird diese ebenfalls fokussiert. Die Seitennavigation stoppt auf der ersten und letzten Seite, ohne dass unerwartet zu einer anderen Datei gewechselt wird. Mit den unteren Schaltflächen „Vorherige/nächste Datei“ wechseln Sie immer zwischen Dateien. Die Seitennavigation bleibt verfügbar, wenn der Dateifilmstreifen ausgeblendet ist.
+PDF, PDF-kompatibles AI und mehrseitiges TIFF / JBIG2 unterstützen das Durchsuchen von Seiten. Oberhalb des Dateifilmstreifens werden kleinere Miniaturansichten der Seiten, ein Schieberegler für den Seitenfortschritt und die aktuelle/gesamte Seitenzahl angezeigt. Drücken Sie `↑`, um Seiten zu fokussieren, und `↓`, um Dateien zu fokussieren. Das ausgewählte Miniaturbild in der fokussierten Zeile hat einen orangefarbenen Rand; Die andere Zeile behält ihre Auswahl mit einem grauen Rand. Es werden keine zusätzlichen Seiten-/Dateibezeichnungen angezeigt. `←` / `→`, `J` / `K` und `Home` / `End` wirken sich auf den aktuellen Fokus aus. Wenn Sie auf eine Zeile klicken, wird diese ebenfalls fokussiert. Die Seitennavigation stoppt auf der ersten und letzten Seite, ohne dass unerwartet zu einer anderen Datei gewechselt wird. Mit den unteren Schaltflächen „Vorherige/nächste Datei“ wechseln Sie immer zwischen Dateien. Die Seitennavigation bleibt verfügbar, wenn der Dateifilmstreifen ausgeblendet ist.
 
 PDF, SVG und PDF-kompatibles AI zeichnen den sichtbaren Bereich aus Originalvektoranweisungen im aktuellen Zoom, anstatt eine feste Vorschau zu vergrößern. Transparente Dokumentbereiche verwenden einfaches weißes Papier ohne Schachbrettmuster. Beim Seitenwechsel wird die vollständige neue Seite vorbereitet und anschließend als Ganzes sanft eingeblendet. Beim Zeichnen mit Vektordetails im Hintergrund werden keine leeren Kacheln einzeln angezeigt. Eingebettete Fotos und andere Bitmaps bleiben durch ihre ursprüngliche Auflösung begrenzt.
 
@@ -150,6 +152,7 @@ FFmpeg wurde unter LGPL 2.1 oder höher erstellt und statisch verknüpftes dav1d
 ./Tests/run-default-preferences-tests.sh
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
+./Tests/run-jbig2-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

@@ -43,3 +43,14 @@ LumaView 使用 `-dSAFER`、指定的輸入與輸出檔案、私有暫存工作�
 ```
 
 完整建置選項位於 `tools/build-document-tools.sh`；原始碼封存檔未套用修補。原生執行只能在建置主機支援的架構上測試。發行檢查會檢驗兩個 Mach-O 架構區段，並透過與主機相容的區段處理一份程式產生且含路徑與文字的 EPS，確認輸出的 PDF 仍含向量繪圖與文字運算子。
+
+## JBIG2
+
+應用程式以獨立的 jbig2dec 0.20 程序解碼。未經修改的原始碼位於同一 Ghostscript 原始碼套件的 `jbig2dec/` 目錄。 解碼器記憶體和輸出各限 512 MiB，逾時為 90 秒。
+
+`Resources/DocumentTools/jbig2dec` · AGPL-3.0-or-later · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`
+
+```sh
+./tools/build-jbig2dec.sh
+./build.sh
+```

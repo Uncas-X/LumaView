@@ -35,3 +35,11 @@ El intérprete se ejecuta como un proceso independiente. La compilación usa rec
 ROM internos y únicamente libSystem del sistema; no requiere una instalación aparte
 de Ghostscript, fontconfig ni Homebrew. No se aplican parches al código fuente.
 Todas las opciones de configuración figuran en el script de compilación adjunto.
+
+**jbig2dec 0.20 (AGPL-3.0-or-later)**
+
+Copyright (C) 2001-2023 Artifex Software, Inc.
+
+LumaView ejecuta jbig2dec 0.20 en un proceso independiente. El código fuente sin modificar está en el directorio `jbig2dec/` del mismo archivo de fuentes de Ghostscript.
+
+`tools/build-jbig2dec.sh` · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`

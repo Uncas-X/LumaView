@@ -1,4 +1,4 @@
-# LumaView 1.7.2
+# LumaView 1.8.0
 
 <!-- language-navigation:start -->
 **简体中文** · [English](docs/readme/README.en.md) · [繁體中文](docs/readme/README.zh-Hant.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Français](docs/readme/README.fr.md) · [Deutsch](docs/readme/README.de.md) · [Español](docs/readme/README.es.md) · [Italiano](docs/readme/README.it.md) · [Português (Brasil)](docs/readme/README.pt-BR.md) · [Русский](docs/readme/README.ru.md) · [العربية](docs/readme/README.ar.md) · [हिन्दी](docs/readme/README.hi.md) · [Türkçe](docs/readme/README.tr.md) · [Nederlands](docs/readme/README.nl.md) · [Polski](docs/readme/README.pl.md)
@@ -9,6 +9,8 @@
 支持 macOS 13+，同一个安装包兼容 Intel 与 Apple Silicon。下载 ZIP 后解压，将 `LumaView.app` 拖入“应用程序”即可安装。
 
 一款 macOS 原生媒体查看器，以 Picasa Photo Viewer 的快捷看图习惯为参考，支持同文件夹浏览、缩放、拖动、旋转、胶片带、全屏和幻灯片。1.5 加入音频封面与真实波形、多页文档导航、随缩放绘制的矢量画布，以及默认跟随系统的多语言设置。采用独立名称与原创图标，不宣称与历史版 Picasa 的全部功能和交互完全一致。
+
+1.8.0 支持单页和多页 JBIG2（`.jbig2`、`.jb2`），可查看缩略图、缩放、旋转、翻页和复制当前页。打开从 PDF 导出的 `.jb2e` 时，如果有同名 `.jb2g` 字典，请把它放在同一文件夹。 [1.8.0 · 验证记录](Tests/JBIG2-1.8.0-results.txt)
 
 1.7.2 统一图片透明区域的显示：PNG、GIF、PSD / PSB 等栅格图片直接露出当前查看背景，阴影随实际图像轮廓和透明度变化，不再显示灰白格或整张透明画布的矩形阴影。PDF 等文档仍按白色纸面显示。
 
@@ -63,7 +65,7 @@
 
 音频有内嵌封面时，主画面优先显示封面；没有可用封面时，异步分析实际采样并显示整段音频的波形。分析期间先显示占位图，播放无需等待波形完成。音频和视频的胶片带右下角统一显示 `▶ 时长`，使用相同的字体、底色和位置；尚未读出时显示 `▶ –:––`。封面来自文件内嵌元数据，不从网络或同目录搜索图片。
 
-PDF、PDF 兼容 AI 和多页 TIFF 支持内页浏览。较小的内页缩略图、页码进度条及当前页 / 总页数位于文件胶片带上方。按 `↑` 聚焦内页，按 `↓` 聚焦文件；当前层选中缩略图的橙色边框标出焦点，另一层以灰色边框保留选中状态；不额外显示“内页 / 文件”标签。`←` / `→`、`J` / `K` 和 `Home` / `End` 操作当前焦点。点击某一层也会聚焦该层。内页到达首尾会停住，不会意外跳到其他文件。下方上一 / 下一文件按钮始终切换文件。隐藏文件胶片带时，内页导航仍保留。
+PDF、PDF 兼容 AI 和多页 TIFF / JBIG2 支持内页浏览。较小的内页缩略图、页码进度条及当前页 / 总页数位于文件胶片带上方。按 `↑` 聚焦内页，按 `↓` 聚焦文件；当前层选中缩略图的橙色边框标出焦点，另一层以灰色边框保留选中状态；不额外显示“内页 / 文件”标签。`←` / `→`、`J` / `K` 和 `Home` / `End` 操作当前焦点。点击某一层也会聚焦该层。内页到达首尾会停住，不会意外跳到其他文件。下方上一 / 下一文件按钮始终切换文件。隐藏文件胶片带时，内页导航仍保留。
 
 PDF、SVG 以及 PDF 兼容 AI 使用原始矢量指令按当前缩放绘制可见区域，不再放大固定预览图。透明文档区域显示纯白纸面，没有棋盘格。切换内页时，完整新页准备好后再做整页淡入过渡，后台矢量细节绘制不会留下逐块出现的空白。文件内部嵌入的照片等位图仍受其原始分辨率限制。
 
@@ -149,6 +151,7 @@ FFmpeg 按 LGPL 2.1 或更新版本构建，静态链接的 dav1d 使用 BSD 2-C
 ./Tests/run-default-preferences-tests.sh
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
+./Tests/run-jbig2-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

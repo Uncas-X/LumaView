@@ -26,7 +26,7 @@ xcrun swiftc -swift-version 5 -O -target "$(uname -m)-apple-macosx13.0" \
   -module-cache-path "$TEST_BUILD_DIR/module-cache" \
   -framework AppKit -framework AVFoundation -framework ImageIO -framework UniformTypeIdentifiers \
   "$PROJECT_ROOT/Sources/Localization.swift" "$PROJECT_ROOT/Sources/ThumbnailRequest.swift" \
-  "$PROJECT_ROOT/Sources/PostScriptDocument.swift" "$PROJECT_ROOT/Sources/VectorRenderer.swift" \
+  "$PROJECT_ROOT/Sources/JBIG2Document.swift" "$PROJECT_ROOT/Sources/PostScriptDocument.swift" "$PROJECT_ROOT/Sources/VectorRenderer.swift" \
   "$PROJECT_ROOT/Sources/DocumentMedia.swift" "$PROJECT_ROOT/Sources/PhotoshopImage.swift" \
   "$PROJECT_ROOT/Sources/PhotoCanvas.swift" "$PROJECT_ROOT/Tests/TransparencyTests.swift" \
   -o "$TEST_APP/Contents/MacOS/TransparencyTests"

@@ -1,4 +1,4 @@
-# LumaView 1.7.2
+# LumaView 1.8.0
 
 <!-- doc-navigation:start -->
 [Documentation](INDEX.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · **English** · [日本語](../ja/README.md) · [한국어](../ko/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Türkçe](../tr/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md)
@@ -10,6 +10,8 @@
 Requires macOS 13+. The same package supports Intel and Apple Silicon. Extract the downloaded ZIP and drag `LumaView.app` into Applications to install it.
 
 A native macOS media viewer inspired by the quick-viewing habits of Picasa Photo Viewer, with same-folder browsing, zooming, panning, rotation, a filmstrip, fullscreen, and slideshows. Version 1.5 added audio artwork and real waveforms, multi-page document navigation, a vector canvas redrawn at the current zoom, and language settings that follow the system by default. It uses an independent name and original icon and does not claim to reproduce every feature or interaction of historical Picasa releases.
+
+Version 1.8.0 opens single-page and multipage JBIG2 files (`.jbig2`, `.jb2`) with thumbnails, zoom, rotation, page navigation and copying of the current page. For a `.jb2e` stream extracted from a PDF, keep any matching `.jb2g` dictionary beside it with the same base name. [1.8.0 · Test results](../../../Tests/JBIG2-1.8.0-results.txt)
 
 Version 1.7.2 unifies image transparency: transparent areas of raster images such as PNG, GIF, and PSD / PSB reveal the current viewing background. Shadows follow the actual image outline and opacity; there is no checkerboard or rectangular shadow around the entire transparent canvas. Documents such as PDF retain a white paper background.
 
@@ -64,7 +66,7 @@ Standard SVG 1.0/1.1 headers are parsed offline without loading external DTDs. V
 
 Audio uses embedded artwork in the main view when available. Otherwise, actual samples are analyzed asynchronously to display a waveform for the full track. A placeholder appears during analysis, and playback does not need to wait. Audio and video thumbnails use the same `▶ duration` badge at the lower right, with matching font, background, and position; before duration is available, they show `▶ –:––`. Artwork comes from embedded file metadata, without searching the network or neighboring files.
 
-PDF, PDF-compatible AI, and multi-page TIFF support page browsing. Smaller page thumbnails, a page-progress slider, and current / total page numbers appear above the file filmstrip. Press `↑` to focus pages and `↓` to focus files. The selected thumbnail in the focused row has an orange border; the other row retains its selection with a gray border. No extra Pages / Files labels are shown. `←` / `→`, `J` / `K`, and `Home` / `End` act on the current focus. Clicking a row also focuses it. Page navigation stops at the first and last pages without unexpectedly moving to another file. The lower previous / next file buttons always change files. Page navigation remains available when the file filmstrip is hidden.
+PDF, PDF-compatible AI, and multi-page TIFF / JBIG2 support page browsing. Smaller page thumbnails, a page-progress slider, and current / total page numbers appear above the file filmstrip. Press `↑` to focus pages and `↓` to focus files. The selected thumbnail in the focused row has an orange border; the other row retains its selection with a gray border. No extra Pages / Files labels are shown. `←` / `→`, `J` / `K`, and `Home` / `End` act on the current focus. Clicking a row also focuses it. Page navigation stops at the first and last pages without unexpectedly moving to another file. The lower previous / next file buttons always change files. Page navigation remains available when the file filmstrip is hidden.
 
 PDF, SVG, and PDF-compatible AI draw the visible region from original vector instructions at the current zoom, instead of enlarging a fixed preview. Transparent document regions use plain white paper, without a checkerboard. Changing pages waits for the complete new page before a whole-page fade; background vector-detail drawing does not leave blank tiles appearing one at a time. Embedded photos and other bitmaps remain limited by their original resolution.
 
@@ -150,6 +152,7 @@ FFmpeg is built under LGPL 2.1 or later, and statically linked dav1d uses BSD 2-
 ./Tests/run-default-preferences-tests.sh
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
+./Tests/run-jbig2-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

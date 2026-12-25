@@ -38,6 +38,16 @@
   },
   {
     "category": "image",
+    "id": "jbig2",
+    "title": "JBIG2",
+    "extensions": [
+      "jbig2",
+      "jb2",
+      "jb2e"
+    ]
+  },
+  {
+    "category": "image",
     "id": "bmp",
     "title": "BMP",
     "extensions": [

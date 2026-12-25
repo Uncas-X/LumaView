@@ -24,7 +24,7 @@ xcrun swiftc -swift-version 5 -target "${ARCH}-apple-macosx13.0" \
   -module-cache-path "$TEST_BUILD_DIR/module-cache" \
   -framework AppKit -framework AVFoundation \
   "$PROJECT_ROOT/Sources/Localization.swift" \
-  "$PROJECT_ROOT/Sources/ThumbnailRequest.swift" "$PROJECT_ROOT/Sources/PostScriptDocument.swift" "$PROJECT_ROOT/Sources/VectorRenderer.swift" "$PROJECT_ROOT/Sources/DocumentMedia.swift" "$PROJECT_ROOT/Sources/PhotoCanvas.swift" "$PROJECT_ROOT/Tests/CanvasTests.swift" \
+  "$PROJECT_ROOT/Sources/ThumbnailRequest.swift" "$PROJECT_ROOT/Sources/JBIG2Document.swift" "$PROJECT_ROOT/Sources/PostScriptDocument.swift" "$PROJECT_ROOT/Sources/VectorRenderer.swift" "$PROJECT_ROOT/Sources/DocumentMedia.swift" "$PROJECT_ROOT/Sources/PhotoCanvas.swift" "$PROJECT_ROOT/Tests/CanvasTests.swift" \
   -o "$TEST_APP/Contents/MacOS/CanvasTests"
 # A normal app launch is needed for real WindowServer presentation/completion checks.
 open -n -W "$TEST_APP" --stdout "$TEST_BUILD_DIR/result.log" --stderr "$TEST_BUILD_DIR/error.log"

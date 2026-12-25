@@ -43,3 +43,14 @@ LumaView yorumlayıcıyı `-dSAFER`, belirli giriş/çıkış, özel geçici ça
 ```
 
 Tüm seçenekler `tools/build-document-tools.sh` içindedir; kaynak arşivi yamalanmaz. Yerel yürütme yalnız derleme bilgisayarının desteklediği mimarilerde denenebilir. Sürüm kontrolleri iki Mach-O dilimini inceler ve yol/metin içeren üretilmiş EPS'yi ana makineyle uyumlu dilimde çalıştırarak PDF'nin vektör çizim ve metin operatörlerini koruduğunu doğrular.
+
+## JBIG2
+
+LumaView, jbig2dec 0.20 aracını ayrı bir işlemde çalıştırır. Değiştirilmemiş kaynak kodu aynı Ghostscript kaynak arşivinin `jbig2dec/` dizinindedir. Kod çözücüye ayrılan bellek ve çıktı boyutu ayrı ayrı 512 MiB ile sınırlıdır. Zaman aşımı 90 saniyedir.
+
+`Resources/DocumentTools/jbig2dec` · AGPL-3.0-or-later · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`
+
+```sh
+./tools/build-jbig2dec.sh
+./build.sh
+```

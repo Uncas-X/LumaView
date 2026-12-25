@@ -92,8 +92,13 @@ done
 if [[ ! -x "$SOURCE_ROOT/Resources/DocumentTools/gs" ]]; then
   echo "Missing bundled Ghostscript. See ThirdParty/README-Ghostscript.md." >&2; exit 1
 fi
+if [[ ! -x "$SOURCE_ROOT/Resources/DocumentTools/jbig2dec" ]]; then
+  "$SOURCE_ROOT/tools/build-jbig2dec.sh"
+fi
 ditto "$SOURCE_ROOT/Resources/DocumentTools" "$APP_PATH/Contents/Resources/DocumentTools"
-codesign --force --sign - "$APP_PATH/Contents/Resources/DocumentTools/gs"
+for TOOL in gs jbig2dec; do
+  codesign --force --sign - "$APP_PATH/Contents/Resources/DocumentTools/$TOOL"
+done
 ditto "$SOURCE_ROOT/Resources/MediaTools" "$APP_PATH/Contents/Resources/MediaTools"
 ditto "$SOURCE_ROOT/Resources/Localizations" "$APP_PATH/Contents/Resources/Localizations"
 ditto "$SOURCE_ROOT/Resources/ThirdPartyNotices" "$APP_PATH/Contents/Resources/ThirdPartyNotices"

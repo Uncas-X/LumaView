@@ -57,6 +57,10 @@ private final class DefaultPreferencesTestDelegate: NSObject, NSApplicationDeleg
             check(rows().first { $0.identifier?.rawValue == "jpeg" }?.visibleRect.isEmpty == false,
                   "Initial list scroll position shows the first image family")
             snapshot("default-preferences-initial.png")
+            search.stringValue = ".jb2e"
+            preferences.controlTextDidChange(Notification(name: NSText.didChangeNotification, object: search))
+            check(rows().count == 1 && rows().first?.identifier?.rawValue == "jbig2"
+                  && rows().first?.title.contains(".jbig2") == true, "JBIG2 and embedded streams share an image row")
             search.stringValue = ".jpg"
             preferences.controlTextDidChange(Notification(name: NSText.didChangeNotification, object: search))
             check(rows().count == 1 && rows().first?.identifier?.rawValue == "jpeg", "Extension search accepts a leading dot")

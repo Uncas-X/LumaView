@@ -43,3 +43,14 @@ LumaView uruchamia interpreter z `-dSAFER`, konkretnym wejściem/wyjściem, pryw
 ```
 
 Pełne opcje są w `tools/build-document-tools.sh`; źródło nie jest łatane. Natywne uruchomienie można sprawdzić tylko dla architektur hosta. Kontrole wydania analizują obie części Mach-O i przepuszczają wygenerowany EPS ze ścieżkami i tekstem przez część zgodną z hostem, potwierdzając operatory wektorowe i tekstowe w PDF.
+
+## JBIG2
+
+LumaView uruchamia jbig2dec 0.20 jako oddzielny proces. Niezmieniony kod źródłowy znajduje się w katalogu `jbig2dec/` tego samego archiwum źródeł Ghostscript. Limit pamięci przydzielanej przez dekoder i rozmiaru danych wyjściowych wynosi po 512 MiB. Limit czasu to 90 sekund.
+
+`Resources/DocumentTools/jbig2dec` · AGPL-3.0-or-later · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`
+
+```sh
+./tools/build-jbig2dec.sh
+./build.sh
+```

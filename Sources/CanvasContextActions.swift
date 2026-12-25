@@ -98,7 +98,7 @@ final class CanvasContextActions: NSObject {
             let label: String, id: String
             switch content {
             case .video: label = "复制当前帧"; id = "copy-video-frame"
-            case .page(let page) where ["pdf", "ai", "tif", "tiff"].contains(page.document.url.pathExtension.lowercased()):
+            case .page(let page) where page.document.usesPageCopyLabel:
                 label = "复制当前页"; id = "copy-page"
             default: label = "复制图片"; id = "copy-image"
             }
@@ -206,7 +206,7 @@ final class CanvasContextActions: NSObject {
             let message: String
             switch context.content {
             case .video: message = "已复制当前帧"
-            case .page(let page) where ["pdf", "ai", "tif", "tiff"].contains(page.document.url.pathExtension.lowercased()): message = "已复制当前页"
+            case .page(let page) where page.document.usesPageCopyLabel: message = "已复制当前页"
             default: message = "已复制图片"
             }
             self.onMessage?(L10n.tr(message))

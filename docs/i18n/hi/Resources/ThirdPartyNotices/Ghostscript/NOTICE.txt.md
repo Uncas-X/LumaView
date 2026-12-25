@@ -34,3 +34,11 @@ Adobe CMap के कॉपीराइट और पुनर्वितरण
 केवल सिस्टम का libSystem इस्तेमाल होता है; अलग से Ghostscript,
 fontconfig या Homebrew स्थापित करने की आवश्यकता नहीं है। स्रोत कोड में कोई पैच नहीं लगाया गया है।
 सभी कॉन्फ़िगरेशन विकल्प साथ दी गई बिल्ड स्क्रिप्ट में हैं।
+
+**jbig2dec 0.20 (AGPL-3.0-or-later)**
+
+Copyright (C) 2001-2023 Artifex Software, Inc.
+
+LumaView अलग प्रक्रिया में jbig2dec 0.20 चलाता है। मूल सोर्स कोड बिना बदलाव के उसी Ghostscript सोर्स आर्काइव की `jbig2dec/` डायरेक्टरी में है।
+
+`tools/build-jbig2dec.sh` · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`

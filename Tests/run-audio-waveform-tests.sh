@@ -11,7 +11,7 @@ xcrun swiftc -swift-version 5 -O -target "$TEST_ARCH-apple-macosx13.0" \
   "$TEST_SOURCE_ROOT/Sources/Localization.swift" \
   "$TEST_SOURCE_ROOT/Sources/MediaFormats.swift" \
   "$TEST_SOURCE_ROOT/Sources/DocumentMedia.swift" \
-  "$TEST_SOURCE_ROOT/Sources/PostScriptDocument.swift" "$TEST_SOURCE_ROOT/Sources/VectorRenderer.swift" \
+  "$TEST_SOURCE_ROOT/Sources/JBIG2Document.swift" "$TEST_SOURCE_ROOT/Sources/PostScriptDocument.swift" "$TEST_SOURCE_ROOT/Sources/VectorRenderer.swift" \
   "$TEST_SOURCE_ROOT/Sources/AudioWaveform.swift" \
   "$TEST_SOURCE_ROOT/Sources/AudioArtwork.swift" \
   "$TEST_SOURCE_ROOT/Sources/ThumbnailRequest.swift" "$TEST_SOURCE_ROOT/Sources/CompatibilityMedia.swift" \

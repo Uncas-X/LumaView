@@ -59,7 +59,7 @@ xcrun swiftc -swift-version 5 -target "${ARCH}-apple-macosx13.0" \
   -framework AppKit -framework QuartzCore -framework ImageIO -framework UniformTypeIdentifiers -framework AVFoundation \
   "$PROJECT_ROOT/Sources/Localization.swift" "$PROJECT_ROOT/Sources/AudioWaveform.swift" \
   "$PROJECT_ROOT/Sources/AudioArtwork.swift" "$PROJECT_ROOT/Sources/MediaFormats.swift" \
-  "$PROJECT_ROOT/Sources/PostScriptDocument.swift" "$PROJECT_ROOT/Sources/VectorRenderer.swift" "$PROJECT_ROOT/Sources/CompatibilityMedia.swift" \
+  "$PROJECT_ROOT/Sources/JBIG2Document.swift" "$PROJECT_ROOT/Sources/PostScriptDocument.swift" "$PROJECT_ROOT/Sources/VectorRenderer.swift" "$PROJECT_ROOT/Sources/CompatibilityMedia.swift" \
   ${EXTRA_SOURCES[@]+"${EXTRA_SOURCES[@]}"} "$PROJECT_ROOT/Sources/PhotoshopImage.swift" "$TEST_BUILD_DIR/ImageLibrary.swift" "$TEST_BUILD_DIR/Filmstrip.swift" \
   "$PROJECT_ROOT/Tests/ThumbnailTests.swift" -o "$TEST_APP/Contents/MacOS/ThumbnailTests"
 open -n -W "$TEST_APP" --stdout "$RUN_OUTPUT/result.log" --stderr "$RUN_OUTPUT/error.log" --args "$RUN_OUTPUT"

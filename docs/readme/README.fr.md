@@ -1,4 +1,4 @@
-# LumaView 1.7.2
+# LumaView 1.8.0
 
 <!-- doc-navigation:start -->
 [Documentation](../i18n/fr/INDEX.md) · [简体中文](../i18n/zh-Hans/README.md) · [繁體中文](../i18n/zh-Hant/README.md) · [English](../i18n/en/README.md) · [日本語](../i18n/ja/README.md) · [한국어](../i18n/ko/README.md) · **Français** · [Deutsch](../i18n/de/README.md) · [Español](../i18n/es/README.md) · [Italiano](../i18n/it/README.md) · [Português (Brasil)](../i18n/pt-BR/README.md) · [Русский](../i18n/ru/README.md) · [العربية](../i18n/ar/README.md) · [हिन्दी](../i18n/hi/README.md) · [Türkçe](../i18n/tr/README.md) · [Nederlands](../i18n/nl/README.md) · [Polski](../i18n/pl/README.md)
@@ -10,6 +10,8 @@
 Compatible avec macOS 13+ ; le même paquet prend en charge Intel et Apple Silicon. Décompressez le ZIP téléchargé et faites glisser `LumaView.app` dans « Applications » pour l’installer.
 
 Visionneuse multimédia native pour macOS, inspirée des habitudes de consultation rapide de Picasa Photo Viewer : navigation dans un dossier, zoom, déplacement, rotation, bande de vignettes, plein écran et diaporama. La version 1.5 ajoute les pochettes et formes d’onde audio réelles, la navigation dans les documents multipages, un canevas vectoriel redessiné au niveau de zoom courant et des langues d’interface qui suivent le système par défaut. Son nom et son icône sont originaux ; elle ne prétend pas reproduire toutes les fonctions et interactions du Picasa historique.
+
+La version 1.8.0 ouvre les fichiers JBIG2 d’une ou plusieurs pages (`.jbig2`, `.jb2`) avec vignettes, zoom, rotation, navigation et copie de la page affichée. Pour un flux `.jb2e` extrait d’un PDF, laissez le dictionnaire `.jb2g` éventuel dans le même dossier, avec le même nom de base. [1.8.0 · Résultats des tests](../../Tests/JBIG2-1.8.0-results.txt)
 
 La version 1.7.2 unifie l’affichage des zones transparentes : les images matricielles PNG, GIF, PSD / PSB, etc. laissent apparaître le fond de consultation ; l’ombre suit le contour et l’opacité de l’image, sans damier gris et blanc ni ombre rectangulaire entourant tout le canevas transparent. Les documents PDF conservent leur papier blanc.
 
@@ -64,7 +66,7 @@ Les en-têtes SVG 1.0/1.1 standard sont analysés hors ligne, sans charger de DT
 
 La zone principale privilégie la pochette incorporée au fichier audio ; sans pochette utilisable, les échantillons réels sont analysés de façon asynchrone pour afficher la forme d’onde du morceau entier. Un substitut apparaît pendant l’analyse, sans retarder la lecture. Les vignettes audio et vidéo affichent toutes `▶ durée` en bas à droite, avec les mêmes police, fond et position ; avant lecture de la durée, elles affichent `▶ –:––`. La pochette provient des métadonnées incorporées, sans recherche sur le réseau ou dans le dossier.
 
-PDF, AI compatibles PDF et TIFF multipages permettent la navigation interne. Les petites vignettes de pages, la barre de progression et le compteur page courante / total se trouvent au-dessus de la bande des fichiers. `↑` donne le focus aux pages et `↓` aux fichiers ; une bordure orange indique la sélection de la rangée active, tandis qu’une bordure grise conserve la sélection de l’autre rangée, sans étiquettes « Pages / Fichiers ». `←` / `→`, `J` / `K` et `Home` / `End` agissent sur le focus courant. Cliquer dans une rangée lui donne aussi le focus. La navigation s’arrête à la première ou dernière page sans passer involontairement à un autre fichier. Les boutons inférieur précédent / suivant changent toujours de fichier. La navigation interne subsiste lorsque la bande des fichiers est masquée.
+PDF, AI compatibles PDF et TIFF / JBIG2 multipages permettent la navigation interne. Les petites vignettes de pages, la barre de progression et le compteur page courante / total se trouvent au-dessus de la bande des fichiers. `↑` donne le focus aux pages et `↓` aux fichiers ; une bordure orange indique la sélection de la rangée active, tandis qu’une bordure grise conserve la sélection de l’autre rangée, sans étiquettes « Pages / Fichiers ». `←` / `→`, `J` / `K` et `Home` / `End` agissent sur le focus courant. Cliquer dans une rangée lui donne aussi le focus. La navigation s’arrête à la première ou dernière page sans passer involontairement à un autre fichier. Les boutons inférieur précédent / suivant changent toujours de fichier. La navigation interne subsiste lorsque la bande des fichiers est masquée.
 
 PDF, SVG et AI compatibles PDF dessinent la zone visible à partir des instructions vectorielles originales au zoom courant, au lieu d’agrandir un aperçu fixe. Les zones transparentes des documents utilisent du papier blanc uni, sans damier. Au changement de page, une transition en fondu de la page entière attend que celle-ci soit prête ; le dessin des détails vectoriels en arrière-plan ne laisse plus apparaître des blancs tuile par tuile. Les photos et autres images matricielles incorporées restent limitées par leur résolution d’origine.
 
@@ -150,6 +152,7 @@ FFmpeg est compilé sous LGPL 2.1 ou ultérieure ; dav1d, lié statiquement, uti
 ./Tests/run-default-preferences-tests.sh
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
+./Tests/run-jbig2-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

@@ -35,3 +35,11 @@ Yorumlayıcı ayrı süreç olarak çağrılır. Derleme iç
 ROM kaynakları ve yalnız sistem libSystem kullanır; ayrı
 Ghostscript, fontconfig veya Homebrew kurulumu gerekmez. Kaynak kod yamaları
 uygulanmaz. Tam yapılandırma seçenekleri eşlik eden derleme betiğindedir.
+
+**jbig2dec 0.20 (AGPL-3.0-or-later)**
+
+Copyright (C) 2001-2023 Artifex Software, Inc.
+
+LumaView, jbig2dec 0.20 aracını ayrı bir işlemde çalıştırır. Değiştirilmemiş kaynak kodu aynı Ghostscript kaynak arşivinin `jbig2dec/` dizinindedir.
+
+`tools/build-jbig2dec.sh` · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`

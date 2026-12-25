@@ -1,4 +1,4 @@
-# LumaView 1.7.2
+# LumaView 1.8.0
 
 <!-- doc-navigation:start -->
 [Documentatie](../i18n/nl/INDEX.md) · [简体中文](../i18n/zh-Hans/README.md) · [繁體中文](../i18n/zh-Hant/README.md) · [English](../i18n/en/README.md) · [日本語](../i18n/ja/README.md) · [한국어](../i18n/ko/README.md) · [Français](../i18n/fr/README.md) · [Deutsch](../i18n/de/README.md) · [Español](../i18n/es/README.md) · [Italiano](../i18n/it/README.md) · [Português (Brasil)](../i18n/pt-BR/README.md) · [Русский](../i18n/ru/README.md) · [العربية](../i18n/ar/README.md) · [हिन्दी](../i18n/hi/README.md) · [Türkçe](../i18n/tr/README.md) · **Nederlands** · [Polski](../i18n/pl/README.md)
@@ -10,6 +10,8 @@
 Voor macOS 13+; hetzelfde pakket ondersteunt Intel en Apple Silicon. Pak de gedownloade ZIP uit en sleep `LumaView.app` naar ‘Apps’.
 
 Een native mediaviewer voor macOS, geïnspireerd op het snelle bekijken met Picasa Photo Viewer, met bladeren binnen dezelfde map, zoomen, slepen, draaien, filmstrip, volledig scherm en diavoorstelling. Versie 1.5 voegde audiohoezen en echte golfvormen, navigatie door documenten met meerdere pagina's, een bij zoomen opnieuw getekend vectorcanvas en meertalige instellingen toe die standaard het systeem volgen. De app heeft een eigen naam en oorspronkelijk pictogram; er wordt geen volledige overeenkomst met alle functies en interacties van de vroegere Picasa geclaimd.
+
+Versie 1.8.0 opent JBIG2-bestanden met één of meer pagina’s (`.jbig2`, `.jb2`). U kunt miniaturen bekijken, zoomen, draaien, bladeren en de huidige pagina kopiëren. Heeft een uit een PDF geëxtraheerde `.jb2e`-gegevensstroom een `.jb2g`-woordenboek, bewaar dit dan in dezelfde map met dezelfde basisnaam. [1.8.0 · Testresultaten](../../Tests/JBIG2-1.8.0-results.txt)
 
 1.7.2 maakt transparantie consistent: PNG, GIF, PSD / PSB en andere rasterafbeeldingen laten de huidige achtergrond zien; de schaduw volgt de werkelijke vorm en transparantie. Het grijs-witte schaakbord en de rechthoekige schaduw van het volledige transparante canvas verdwijnen. Documenten zoals PDF behouden hun witte papier.
 
@@ -64,7 +66,7 @@ Standaard SVG 1.0/1.1-headers worden offline gelezen zonder externe DTD. 1.7 bun
 
 Bij ingesloten audiohoes toont het hoofdbeeld die eerst; anders worden echte samples asynchroon geanalyseerd voor de golfvorm van de volledige audio. Tijdens analyse staat een tijdelijke afbeelding; afspelen hoeft niet te wachten. Audio en video tonen rechtsonder in de filmstrip hetzelfde `▶ Duur`, met hetzelfde lettertype, vlak en positie; vóór uitlezen verschijnt `▶ –:––`. Hoezen komen uit ingesloten metadata, niet van internet of afbeeldingen in dezelfde map.
 
-PDF, PDF-compatibele AI en meerbladige TIFF ondersteunen pagina's. Kleinere paginaminiaturen, een paginabalk en huidige / totale pagina staan boven de bestandsfilmstrip. `↑` focust pagina's en `↓` bestanden. Een oranje rand markeert de geselecteerde miniatuur in de gefocuste rij; de andere rij behoudt een grijze selectierand. Er zijn geen extra labels ‘Pagina's / Bestanden’. `←` / `→`, `J` / `K` en `Home` / `End` bedienen de huidige focus. Klikken op een rij focust die ook. Aan de eerste/laatste pagina stopt navigatie zonder onverwacht van bestand te wisselen. De onderste vorige-/volgende-bestandsknoppen wisselen altijd bestanden. Paginanavigatie blijft bestaan als de bestandsfilmstrip verborgen is.
+PDF, PDF-compatibele AI en meerbladige TIFF / JBIG2 ondersteunen pagina's. Kleinere paginaminiaturen, een paginabalk en huidige / totale pagina staan boven de bestandsfilmstrip. `↑` focust pagina's en `↓` bestanden. Een oranje rand markeert de geselecteerde miniatuur in de gefocuste rij; de andere rij behoudt een grijze selectierand. Er zijn geen extra labels ‘Pagina's / Bestanden’. `←` / `→`, `J` / `K` en `Home` / `End` bedienen de huidige focus. Klikken op een rij focust die ook. Aan de eerste/laatste pagina stopt navigatie zonder onverwacht van bestand te wisselen. De onderste vorige-/volgende-bestandsknoppen wisselen altijd bestanden. Paginanavigatie blijft bestaan als de bestandsfilmstrip verborgen is.
 
 PDF, SVG en PDF-compatibele AI tekenen het zichtbare gebied met oorspronkelijke vectorinstructies op de huidige schaal, in plaats van een vast voorbeeld te vergroten. Transparante documentgebieden tonen wit papier zonder schaakbord. Bij paginawisseling wordt eerst de hele nieuwe pagina voorbereid en daarna als geheel ingevloeid; vectorverfijning op de achtergrond laat geen blokken met lege gebieden verschijnen. Ingesloten foto's en andere bitmaps blijven beperkt tot hun bronresolutie.
 
@@ -150,6 +152,7 @@ FFmpeg is gebouwd onder LGPL 2.1 of later; statisch gekoppelde dav1d gebruikt BS
 ./Tests/run-default-preferences-tests.sh
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
+./Tests/run-jbig2-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

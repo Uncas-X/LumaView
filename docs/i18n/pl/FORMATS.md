@@ -5,17 +5,19 @@
 <!-- doc-navigation:end -->
 
 
-Katalog LumaView 1.7.2 zawiera 72 grupy obrazów, wektorów / dokumentów, filmów i dźwięków. Służy do wykrywania plików i wyboru domyślnej aplikacji, nie jest listą osobno zweryfikowanej zgodności. Identyczne rozszerzenia mogą zawierać różne kodowania; otwarcie zależy od treści, systemu i wbudowanych dekoderów.
+Katalog LumaView 1.8.0 zawiera 73 grupy obrazów, wektorów / dokumentów, filmów i dźwięków. Służy do wykrywania plików i wyboru domyślnej aplikacji, nie jest listą osobno zweryfikowanej zgodności. Identyczne rozszerzenia mogą zawierać różne kodowania; otwarcie zależy od treści, systemu i wbudowanych dekoderów.
 
 ## Obrazy
 
 | Kategoria | Przykłady formatów |
 | --- | --- |
 | Popularne obrazy | JPEG, PNG / APNG, GIF, TIFF, BMP, HEIC / HEIF, WebP |
-| Pozostałe obrazy | AVIF, JPEG XL, JPEG 2000, ICO / CUR / ICNS, PSD / PSB, TGA, HDR / OpenEXR, Netpbm |
+| Pozostałe obrazy | AVIF, JPEG XL, JPEG 2000, ICO / CUR / ICNS, JBIG2, PSD / PSB, TGA, HDR / OpenEXR, Netpbm |
 | RAW aparatów | DNG, Canon CR2 / CR3 / CRW, Nikon NEF / NRW, Sony ARW / SR2 / SRF oraz ORF, RAF, RW2, PEF, SRW |
 
-Obrazy dekoduje macOS ImageIO. Tabela wymienia kandydatów katalogu; zwłaszcza RAW, nowe kodowania i profesjonalne formaty zależą od wersji systemu. Nie ma osobnego dekodera RAW. GIF obsługuje animację, TIFF wiele stron; inne formaty złożone bez podziału stron pokazują pierwszy obraz.
+Typowe formaty obrazów dekoduje macOS ImageIO. Tabela wymienia kandydatów katalogu; zwłaszcza RAW, nowe kodowania i profesjonalne formaty zależą od wersji systemu. Nie ma osobnego dekodera RAW. GIF obsługuje animację, TIFF wiele stron; inne formaty złożone bez podziału stron pokazują pierwszy obraz.
+
+**JBIG2** · jbig2dec 0.20 · Wersja 1.8.0 otwiera jedno- i wielostronicowe pliki JBIG2 (`.jbig2`, `.jb2`). Można wyświetlać miniatury, zmieniać powiększenie, obracać obraz, przechodzić między stronami i kopiować bieżącą stronę. Jeśli strumień `.jb2e` wyodrębniony z PDF ma słownik `.jb2g`, umieść oba pliki w tym samym folderze pod tą samą nazwą z różnymi rozszerzeniami. Limit pamięci przydzielanej przez dekoder i rozmiaru danych wyjściowych wynosi po 512 MiB. Limit czasu to 90 sekund.
 
 Przezroczystość PNG / APNG, GIF, PSD / PSB i innych rastrów jednolicie pokazuje bieżące tło, bez szaro-białej szachownicy. Cień wynika z rzeczywistej przezroczystości pikseli, obejmuje osobne miękkie maski i każdą klatkę animacji; nie dodaje prostokątnej ramki/cienia przy pustym brzegu płótna. Efekt dotyczy tylko oglądania, kopia zachowuje przezroczystość bez cienia widoku. Dokumenty wektorowe PDF, SVG itd. stosują opisany niżej biały papier.
 

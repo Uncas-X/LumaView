@@ -43,3 +43,14 @@ LumaView runs the interpreter with `-dSAFER`, a specific input and output file, 
 ```
 
 The complete build options are in `tools/build-document-tools.sh`; the source archive is not patched. Native execution can be tested only for architectures supported by the build host. The release checks inspect both Mach-O slices and run a generated EPS containing paths and text through the host-compatible slice, confirming the output PDF still contains vector drawing and text operators.
+
+## JBIG2
+
+LumaView runs jbig2dec 0.20 in a separate process. The unmodified source is in the `jbig2dec/` directory of the same Ghostscript source archive. Decoder allocations and output are each limited to 512 MiB, with a 90-second timeout.
+
+`Resources/DocumentTools/jbig2dec` · AGPL-3.0-or-later · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`
+
+```sh
+./tools/build-jbig2dec.sh
+./build.sh
+```

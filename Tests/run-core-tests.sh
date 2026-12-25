@@ -9,6 +9,6 @@ xcrun swiftc -swift-version 5 -target "${ARCH}-apple-macosx13.0" \
   -module-cache-path "$TEST_BUILD_DIR/module-cache" \
   -framework AppKit -framework ImageIO -framework UniformTypeIdentifiers -framework AVFoundation \
   "$PROJECT_ROOT/Sources/Localization.swift" \
-  "$PROJECT_ROOT/Sources/AudioWaveform.swift" "$PROJECT_ROOT/Sources/AudioArtwork.swift" "$PROJECT_ROOT/Sources/MediaFormats.swift" "$PROJECT_ROOT/Sources/PostScriptDocument.swift" "$PROJECT_ROOT/Sources/VectorRenderer.swift" "$PROJECT_ROOT/Sources/ThumbnailRequest.swift" "$PROJECT_ROOT/Sources/CompatibilityMedia.swift" "$PROJECT_ROOT/Sources/PhotoshopImage.swift" "$PROJECT_ROOT/Sources/ImageLibrary.swift" "$PROJECT_ROOT/Tests/CoreTests.swift" \
+  "$PROJECT_ROOT/Sources/AudioWaveform.swift" "$PROJECT_ROOT/Sources/AudioArtwork.swift" "$PROJECT_ROOT/Sources/MediaFormats.swift" "$PROJECT_ROOT/Sources/JBIG2Document.swift" "$PROJECT_ROOT/Sources/PostScriptDocument.swift" "$PROJECT_ROOT/Sources/VectorRenderer.swift" "$PROJECT_ROOT/Sources/ThumbnailRequest.swift" "$PROJECT_ROOT/Sources/CompatibilityMedia.swift" "$PROJECT_ROOT/Sources/PhotoshopImage.swift" "$PROJECT_ROOT/Sources/ImageLibrary.swift" "$PROJECT_ROOT/Tests/CoreTests.swift" \
   -o "$TEST_BUILD_DIR/core-tests"
 "$TEST_BUILD_DIR/core-tests"

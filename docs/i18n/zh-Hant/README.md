@@ -1,4 +1,4 @@
-# LumaView 1.7.2
+# LumaView 1.8.0
 
 <!-- doc-navigation:start -->
 [文件目錄](INDEX.md) · [简体中文](../zh-Hans/README.md) · **繁體中文** · [English](../en/README.md) · [日本語](../ja/README.md) · [한국어](../ko/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Türkçe](../tr/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md)
@@ -10,6 +10,8 @@
 支援 macOS 13+，同一個安裝包兼容 Intel 與 Apple Silicon。下載 ZIP 後解壓，將 `LumaView.app` 拖入“應用程式”即可安裝。
 
 一款 macOS 原生媒體查看器，以 Picasa Photo Viewer 的快捷看圖習慣為參考，支援同資料夾瀏覽、縮放、拖動、旋轉、膠片帶、全屏和幻燈片。1.5 加入音訊封面與真實波形、多頁文檔導航、隨縮放繪制的矢量畫布，以及預設跟隨系統的多語言設定。採用獨立名稱與原創圖標，不宣稱與歷史版 Picasa 的全部功能和交互完全一致。
+
+1.8.0 支援單頁和多頁 JBIG2（`.jbig2`、`.jb2`），可檢視縮圖、縮放、旋轉、翻頁和複製目前頁面。開啟從 PDF 匯出的 `.jb2e` 時，如有同名的 `.jb2g` 字典，請將它放在同一資料夾。 [1.8.0 · 驗證紀錄](../../../Tests/JBIG2-1.8.0-results.txt)
 
 1.7.2 統一圖片透明區域的顯示：PNG、GIF、PSD / PSB 等柵格圖片直接露出當前查看背景，陰影隨實際圖像輪廓和透明度變化，不再顯示灰白格或整張透明畫布的矩形陰影。PDF 等文檔仍按白色紙面顯示。
 
@@ -64,7 +66,7 @@
 
 音訊有內嵌封面時，主畫面優先顯示封面；沒有可用封面時，異步分析實際採樣並顯示整段音訊的波形。分析期間先顯示佔位圖，播放無需等待波形完成。音訊和影片的膠片帶右下角統一顯示 `▶ 時長`，使用相同的字體、底色和位置；尚未讀出時顯示 `▶ –:––`。封面來自檔案內嵌元資料，不從網路或同目錄搜索圖片。
 
-PDF、PDF 兼容 AI 和多頁 TIFF 支援內頁瀏覽。較小的內頁縮略圖、頁碼進度條及當前頁 / 總頁數位於檔案膠片帶上方。按 `↑` 聚焦內頁，按 `↓` 聚焦檔案；當前層選中縮略圖的橙色邊框標出焦點，另一層以灰色邊框保留選中狀態；不額外顯示“內頁 / 檔案”標籤。`←` / `→`、`J` / `K` 和 `Home` / `End` 操作當前焦點。點擊某一層也會聚焦該層。內頁到達首尾會停住，不會意外跳到其他檔案。下方上一 / 下一檔案按鈕始終切換檔案。隱藏檔案膠片帶時，內頁導航仍保留。
+PDF、PDF 兼容 AI 和多頁 TIFF / JBIG2 支援內頁瀏覽。較小的內頁縮略圖、頁碼進度條及當前頁 / 總頁數位於檔案膠片帶上方。按 `↑` 聚焦內頁，按 `↓` 聚焦檔案；當前層選中縮略圖的橙色邊框標出焦點，另一層以灰色邊框保留選中狀態；不額外顯示“內頁 / 檔案”標籤。`←` / `→`、`J` / `K` 和 `Home` / `End` 操作當前焦點。點擊某一層也會聚焦該層。內頁到達首尾會停住，不會意外跳到其他檔案。下方上一 / 下一檔案按鈕始終切換檔案。隱藏檔案膠片帶時，內頁導航仍保留。
 
 PDF、SVG 以及 PDF 兼容 AI 使用原始矢量指令按當前縮放繪制可見區域，不再放大固定預覽圖。透明文檔區域顯示純白紙面，沒有棋盤格。切換內頁時，完整新頁準備好後再做整頁淡入過渡，後台矢量細節繪制不會留下逐塊出現的空白。檔案內部嵌入的照片等位圖仍受其原始分辨率限制。
 
@@ -150,6 +152,7 @@ FFmpeg 按 LGPL 2.1 或更新版本構建，靜態鏈接的 dav1d 使用 BSD 2-C
 ./Tests/run-default-preferences-tests.sh
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
+./Tests/run-jbig2-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

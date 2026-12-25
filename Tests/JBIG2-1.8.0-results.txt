@@ -1,0 +1,198 @@
+LumaView 1.8.0 (15) | macOS 15.7.9 | Intel x86_64
+
+JBIG2-test-results.txt
+PASS T.88 Annex H opens as three raster pages
+PASS Exact black/white pixels of both 64 × 56 pages
+PASS Exact 37 × 8 page including last column and row padding
+PASS Invalid page indices fail safely
+PASS Bounded preview keeps source geometry
+PASS Rotated page copy supports PNG and TIFF
+PASS Page filmstrip renders noninitial page
+PASS Single-page uppercase alias and Unicode path
+PASS Image loader and file filmstrip
+PASS Fatal missing-dictionary diagnostic rejects bogus blank output
+PASS Paired PDF image stream and global dictionary
+PASS Self-contained embedded stream
+PASS Discovery selects the page and excludes .jb2g
+PASS Cancellation also suppresses a cache hit
+PASS Truncated multipage file never appears as a complete document
+PASS Malformed file is rejected
+PASS Source unchanged
+PASS: 17 JBIG2 checks
+
+document-core-test-results.txt
+PASS: 56 document/vector checks
+
+document-test-results.txt
+PASS Three-page PDF expands neighboring media files without flattening pages into files
+PASS PDF displays internal-page thumbnails and page seek slider
+PASS Initial current/total page counter is correct
+PASS Page strip sits above file strip and uses smaller thumbnails
+PASS PDF row replaces media transport without showing audio/video controls
+PASS Document initially highlights selected file and leaves page selection inactive
+PASS Document hides welcome text, open button, and empty-state layer
+PASS PDF canvas retains vector instructions in tiled layer
+PASS Document dock has no page/file focus text buttons
+PASS Rendered current-file border is gray when page navigation has focus
+PASS Rendered current-page border is orange when page navigation has focus
+PASS Up arrow focuses pages and transfers active thumbnail border from files to pages
+PASS Right arrow in page focus switches internal page while retaining file
+PASS New page arrives with a complete visible image before asynchronous vector tiles
+PASS Fit-to-window page uses its complete screen-resolution image without tile-by-tile reveal
+PASS Page arrival uses one whole-page opacity transition
+PASS Page counter and slider track keyboard page switch
+PASS Left arrow in page focus switches previous internal page
+PASS First-page boundary never crosses to previous file
+PASS Last-page boundary never crosses to next file
+PASS Real mouse click selects page thumbnail without closing viewer
+PASS Page thumbnail click sets page-navigation focus
+PASS Real page-slider click seeks to final internal page
+PASS Page-slider completion restores keyboard navigation to canvas
+PASS Page-slider release snaps thumb to the selected integer page
+PASS Clicking selected file thumbnail activates file navigation without needing text labels
+PASS File thumbnail click highlights file border while page border becomes inactive
+PASS Clicking selected page thumbnail activates internal-page navigation without text labels
+PASS Page thumbnail click highlights page border while file border becomes inactive
+PASS Down arrow returns active thumbnail border to files
+PASS Rendered current-file border returns to orange after Down arrow
+PASS Rendered current-page border becomes gray after Down arrow
+PASS Right arrow in file focus advances to adjacent SVG file
+PASS Single-page SVG hides unnecessary internal-page controls
+PASS SVG retains live vector tiles at 3200% zoom
+PASS High zoom keeps native vector drawing above complete page fallback on solid white paper
+PASS Rotation keeps SVG vector drawing active
+PASS Returning to PDF remembers its selected internal page
+PASS Real lower-file-strip click opens multipage TIFF without closing viewer
+PASS TIFF exposes two internal pages with file focus initially
+PASS TIFF page navigation selects second stored image
+PASS TIFF second page preserves its own raster dimensions
+PASS Rapid page selection only displays newest page callback
+PASS Page callbacks cannot replace a subsequently selected SVG
+PASS Late old-document callbacks remain discarded after completion
+PASS Pending PDF page cannot overwrite a newly selected ordinary image
+PASS Ordinary image removes page and media navigation rows
+PASS PDF close completes animation
+PASS Closed canvas releases active document rendering layer
+PASS Reopening restores selected PDF page as vector source
+PASS Window reopen restores vector layer rather than preview bitmap
+PASS Close during pending page load cancels asynchronous presentation
+PASS Reopen during pending page transition keeps visible page and selected index synchronized
+PASS Reopened page counter, slider and rendered page agree
+PASS Changing language immediately refreshes page-thumbnail navigation tooltip
+PASS English language refresh updates application menu
+PASS Page-navigation tooltip retains directional keyboard guidance in selected language
+PASS Existing zoom control tooltip refreshes with language
+PASS Language refresh preserves current file, page, and keyboard focus
+PASS Language preferences opens a dedicated popup window
+PASS Language popup includes all supported languages plus Follow System
+PASS Japanese language refresh updates application menu immediately
+PASS Open language preferences refreshes its title and selected language
+PASS Language preferences closes without closing media viewer
+PASS Closing preferences preserves active document viewer
+PASS Language tests leave user's saved preference unchanged
+PASS EPS opens as live vector instructions instead of an embedded preview bitmap
+PASS EPS keeps native vector drawing at 3200 percent zoom
+PASS Multipage PostScript uses the existing page thumbnails and current-total indicator
+PASS Up then Right navigates the next PostScript page with page focus
+PASS Left returns to the previous PostScript page and updates its counter
+PASS Down then Right returns to file navigation and opens the adjacent PNG
+PASS Unfinished PostScript conversion leaves the native viewer responsive
+PASS Selecting PNG while PostScript is converting cancels the old document request
+PASS Cancelled PostScript completion cannot overwrite the newly selected PNG
+PASS JBIG2 opens as a real raster with page navigation
+PASS Up and Right select JBIG2 page two
+PASS JBIG2 page three uses its own canvas size
+PASS JBIG2 raster zoom
+PASS Copy uses the current JBIG2 page at native size on a private pasteboard
+PASS Down returns focus to the file strip after JBIG2 copy
+
+81 passed, 0 failed
+
+context-menu-test-results.txt
+PASS Native canvas right-click menu exposes image copy, Open With and Finder actions
+PASS Control-click follows the same canvas context-menu path
+PASS Context-menu opening preserves zoom, rotation, current file and viewer lifetime
+PASS Image copy dispatches through native menu target/action
+PASS Copied image retains complete native pixels and visible quarter-turn despite zoom
+PASS Copied image preserves transparent pixels without checkerboard, backdrop or controls
+PASS Private pasteboard publishes both PNG and TIFF image representations
+PASS Open With deduplicates applications and omits LumaView itself
+PASS Open With also offers an application chooser
+PASS Finder action retains file from the menu snapshot without launching Finder in tests
+PASS Open With retains menu file and selected application through a later selection change
+PASS Stale image menu cannot overwrite clipboard after switching files
+PASS An in-flight old copy is discarded before the new selection publishes exactly one image
+PASS Right-click on an embedded PDF image offers image and page as distinct copy actions
+PASS Text-only PDF region does not masquerade as an embedded image
+PASS PDF embedded image copies original image pixels rather than a screenshot of the page
+PASS Canvas PDF hit testing accounts for displayed rotation and zoom
+PASS Embedded PDF image copy follows the visible page quarter-turn
+PASS Copy current page produces a complete high-resolution rotated page independently from embedded-image copy
+PASS Page change invalidates an earlier PDF image menu
+PASS Audio context menu never offers fake video-frame or cover-image copying
+PASS Audio retains Open With and Finder actions
+PASS Video has a dedicated copy-current-frame menu action
+PASS Video menu copies the red frame visible when menu opened, despite later blue playback time
+PASS Video clipboard image includes view rotation at original video resolution
+PASS Context-menu frame copy does not alter pause or playback position (playing=false, rate=0.0, time=1.25)
+PASS Closing during video copy prevents a late clipboard replacement
+PASS Copy completion feedback is delivered through context action message callback
+
+28 passed, 0 failed
+
+default-preferences-test-results.txt
+PASS Opening preferences is unchecked and performs no writes
+PASS All catalog format families have selectable rows
+PASS Initial list scroll position shows the first image family
+PASS JBIG2 and embedded streams share an image row
+PASS Extension search accepts a leading dot
+PASS Extension search filters the relevant format family
+PASS Checking a format enables Apply without writing defaults
+PASS Search changes retain selection
+PASS Clear selection disables Apply
+PASS Category Select All selects only video rows
+PASS Category Clear clears only its selected rows
+PASS Multiple selections still perform no association writes
+PASS Apply disables duplicate submission and selection edits
+PASS Mixed selected batch completes through the fake backend
+PASS Apply writes exactly the selected concrete format aliases once
+PASS Partial results remain visible in the preferences window
+PASS Per-format failure details are selectable and visible
+PASS Finished batch rereads successful and failed defaults instead of keeping an unverified draft
+PASS Closing preferences adds no association writes
+PASS New controller restores verified system defaults after reopening
+PASS Reopening and detecting persisted defaults add no association writes
+PASS Partial-state fixture contains multiple distinct type aliases
+PASS Returning to the application detects partial default associations as mixed
+PASS Partial row tooltip explains the exact number of associated aliases
+PASS Clicking a mixed row selects all its aliases in one action
+PASS Activation refresh updates untouched defaults while preserving an unapplied user draft
+PASS Unapplied choices are identified as drafts in row details
+PASS Clearing checked system defaults only clears the draft and never removes an association
+PASS Reopening discards unapplied clearing and restores actual complete and partial defaults
+PASS Global Select All is available while searching and makes no system changes
+PASS Global Select All includes every image, vector, video and audio format outside the search results
+PASS Batch application disables all selection controls
+PASS All-format fake association batch completes
+PASS Global selection applies every concrete catalog type exactly once and no abstract categories
+PASS Global batch readback keeps successful formats checked and leaves rejected SVG unchecked
+35 passed, 0 failed
+
+media-declaration-test-results.txt
+PASS The app contains a frozen extension-to-UTI map
+PASS Frozen map covers exactly the selectable catalog extensions
+PASS Canonical .jpg uses and declares public.jpeg
+PASS Canonical .mp3 uses and declares public.mp3
+PASS Canonical .mp4 uses and declares public.mpeg-4
+PASS Canonical .pdf uses and declares com.adobe.pdf
+PASS Canonical .png uses and declares public.png
+PASS JBIG2 image streams are selectable and global dictionaries are excluded
+PASS Document declarations contain concrete formats without abstract category handlers
+PASS Runtime associations contain no dynamic guessed types
+PASS Every runtime selection type is declared by this exact app bundle
+PASS Frozen mapping and document declarations stay in exact agreement
+PASS Runtime resolution honors every shipped mapping instead of reselecting system aliases
+PASS All four document categories remain alternate viewers and do not claim automatic defaults
+PASS Every custom mapping has one matching imported UTI declaration
+PASS Imported declarations retain each extension and its expected media category
+16 passed, 0 failed

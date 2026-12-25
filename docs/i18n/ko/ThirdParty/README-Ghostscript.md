@@ -43,3 +43,14 @@ LumaView는 `-dSAFER`, 지정 입력·출력, 비공개 임시 작업 폴더, �
 ```
 
 전체 빌드 옵션은 `tools/build-document-tools.sh`에 있으며 소스 압축 파일은 패치하지 않습니다. 네이티브 실행 테스트는 빌드 호스트가 지원하는 아키텍처에서만 가능합니다. 배포 검사는 두 Mach-O 슬라이스를 검사하고 경로와 텍스트가 있는 생성 EPS를 호스트 호환 슬라이스로 처리하여 PDF에 벡터 그리기와 텍스트 연산자가 남는지 확인합니다.
+
+## JBIG2
+
+LumaView는 jbig2dec 0.20을 별도 프로세스로 실행합니다. 수정하지 않은 소스는 동일한 Ghostscript 소스 압축 파일의 `jbig2dec/` 디렉터리에 있습니다. 디코더 메모리 할당량과 출력은 각각 최대 512 MiB이며 제한 시간은 90초입니다.
+
+`Resources/DocumentTools/jbig2dec` · AGPL-3.0-or-later · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`
+
+```sh
+./tools/build-jbig2dec.sh
+./build.sh
+```

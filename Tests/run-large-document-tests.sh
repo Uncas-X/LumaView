@@ -50,7 +50,7 @@ ARCH="$(uname -m)"
 xcrun swiftc -swift-version 5 -target "${ARCH}-apple-macosx13.0" \
   -module-cache-path "$TEST_BUILD_DIR/module-cache" \
   -framework AppKit -framework ImageIO -framework QuartzCore -framework AVFoundation \
-  "$TEST_SOURCE_ROOT/Sources/Localization.swift" "$TEST_SOURCE_ROOT/Sources/ThumbnailRequest.swift" "$TEST_SOURCE_ROOT/Sources/PostScriptDocument.swift" "$TEST_SOURCE_ROOT/Sources/VectorRenderer.swift" \
+  "$TEST_SOURCE_ROOT/Sources/Localization.swift" "$TEST_SOURCE_ROOT/Sources/ThumbnailRequest.swift" "$TEST_SOURCE_ROOT/Sources/JBIG2Document.swift" "$TEST_SOURCE_ROOT/Sources/PostScriptDocument.swift" "$TEST_SOURCE_ROOT/Sources/VectorRenderer.swift" \
   "$TEST_BUILD_DIR/DocumentMedia.swift" "$TEST_SOURCE_ROOT/Sources/PhotoCanvas.swift" \
   "$TEST_SOURCE_ROOT/Tests/LargeDocumentTests.swift" -o "$TEST_APP/Contents/MacOS/LargeDocumentTests"
 # Keep the helper's file access inside its temporary test directory; copy final

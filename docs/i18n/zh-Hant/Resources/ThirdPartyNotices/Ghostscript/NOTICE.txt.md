@@ -35,3 +35,11 @@ OpenJPEG、libtiff 與 libpng。其原始授權聲明均重現
 ROM 資源與系統 libSystem；不需要另外安裝
 Ghostscript、fontconfig 或 Homebrew。未套用原始碼修補。
 完整設定選項位於隨附的建置指令碼中。
+
+**jbig2dec 0.20 (AGPL-3.0-or-later)**
+
+Copyright (C) 2001-2023 Artifex Software, Inc.
+
+應用程式以獨立的 jbig2dec 0.20 程序解碼。未經修改的原始碼位於同一 Ghostscript 原始碼套件的 `jbig2dec/` 目錄。
+
+`tools/build-jbig2dec.sh` · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`

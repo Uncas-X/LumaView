@@ -1,4 +1,4 @@
-# LumaView 1.7.2
+# LumaView 1.8.0
 
 <!-- doc-navigation:start -->
 [Belgeler](../i18n/tr/INDEX.md) · [简体中文](../i18n/zh-Hans/README.md) · [繁體中文](../i18n/zh-Hant/README.md) · [English](../i18n/en/README.md) · [日本語](../i18n/ja/README.md) · [한국어](../i18n/ko/README.md) · [Français](../i18n/fr/README.md) · [Deutsch](../i18n/de/README.md) · [Español](../i18n/es/README.md) · [Italiano](../i18n/it/README.md) · [Português (Brasil)](../i18n/pt-BR/README.md) · [Русский](../i18n/ru/README.md) · [العربية](../i18n/ar/README.md) · [हिन्दी](../i18n/hi/README.md) · **Türkçe** · [Nederlands](../i18n/nl/README.md) · [Polski](../i18n/pl/README.md)
@@ -10,6 +10,8 @@
 macOS 13+ gerekir; aynı paket Intel ve Apple Silicon ile uyumludur. ZIP'i indirip açın, ardından `LumaView.app` dosyasını Uygulamalar'a sürükleyin.
 
 Picasa Photo Viewer'ın hızlı görüntüleme alışkanlıklarından esinlenen yerel bir macOS medya görüntüleyicisi: aynı klasörde gezinme, yakınlaştırma, sürükleme, döndürme, film şeridi, tam ekran ve slayt gösterisi sunar. 1.5; ses kapakları ve gerçek dalga biçimleri, çok sayfalı belge gezintisi, ölçeğe göre yeniden çizilen vektör tuvali ve varsayılan olarak sistemi izleyen çok dilli ayarlar ekledi. Kendi adı ve özgün simgesi kullanılır; eski Picasa'nın tüm işlev ve etkileşimleriyle birebir aynı olduğu ileri sürülmez.
+
+1.8.0 sürümü, tek ve çok sayfalı JBIG2 dosyalarında (`.jbig2`, `.jb2`) küçük resimleri, yakınlaştırmayı, döndürmeyi, sayfalar arasında gezinmeyi ve geçerli sayfayı kopyalamayı destekler. PDF’den çıkarılan `.jb2e` akışının bir `.jb2g` sözlüğü varsa aynı klasörde, uzantı dışında aynı adla saklayın. [1.8.0 · Test sonuçları](../../Tests/JBIG2-1.8.0-results.txt)
 
 1.7.2 saydam görüntü alanlarını birleştirir: PNG, GIF, PSD / PSB gibi raster görüntüler mevcut görüntüleme arka planını doğrudan gösterir; gölge gerçek görüntü konturu ve saydamlığına uyar. Gri-beyaz dama veya tüm saydam tuvalin dikdörtgen gölgesi artık gösterilmez. PDF gibi belgeler beyaz kâğıt üzerinde kalır.
 
@@ -64,7 +66,7 @@ Standart SVG 1.0/1.1 başlıkları dış DTD yüklemeden çevrimdışı ayrışt
 
 Ses dosyasında gömülü kapak varsa ana görünüm onu tercih eder; yoksa gerçek örnekler eşzamansız analiz edilir ve tüm sesin dalga biçimi gösterilir. Analiz sırasında yer tutucu görünür, oynatma dalganın tamamlanmasını beklemez. Ses ve video film şeridinin sağ altında aynı yazı tipi, zemin ve konumda `▶ Süre` görünür; henüz okunmadıysa `▶ –:––` gösterilir. Kapak yalnız gömülü metaveriden alınır; ağda veya aynı klasörde aranmaz.
 
-PDF, PDF uyumlu AI ve çok sayfalı TIFF iç sayfa gezinmesini destekler. Daha küçük sayfa küçük resimleri, sayfa ilerleme çubuğu ve geçerli / toplam sayfa sayısı dosya şeridinin üstündedir. `↑` sayfalara, `↓` dosyalara odaklanır; etkin katmanın seçili küçük resmi turuncu, diğer katmanın seçimi gri çerçevelidir. Ek “Sayfalar / Dosyalar” etiketi yoktur. `←` / `→`, `J` / `K` ve `Home` / `End` mevcut odağı yönetir. Katmana tıklamak da odağı oraya taşır. İlk ve son sayfada gezinme durur, başka dosyaya yanlışlıkla geçmez. Alt önceki / sonraki dosya düğmeleri her zaman dosya değiştirir. Dosya şeridi gizlenince sayfa gezintisi kalır.
+PDF, PDF uyumlu AI ve çok sayfalı TIFF / JBIG2 iç sayfa gezinmesini destekler. Daha küçük sayfa küçük resimleri, sayfa ilerleme çubuğu ve geçerli / toplam sayfa sayısı dosya şeridinin üstündedir. `↑` sayfalara, `↓` dosyalara odaklanır; etkin katmanın seçili küçük resmi turuncu, diğer katmanın seçimi gri çerçevelidir. Ek “Sayfalar / Dosyalar” etiketi yoktur. `←` / `→`, `J` / `K` ve `Home` / `End` mevcut odağı yönetir. Katmana tıklamak da odağı oraya taşır. İlk ve son sayfada gezinme durur, başka dosyaya yanlışlıkla geçmez. Alt önceki / sonraki dosya düğmeleri her zaman dosya değiştirir. Dosya şeridi gizlenince sayfa gezintisi kalır.
 
 PDF, SVG ve PDF uyumlu AI, sabit önizlemeyi büyütmek yerine görünür alanı özgün vektör komutlarıyla mevcut ölçekte çizer. Saydam belge alanları dama olmadan beyaz kâğıt görünür. Sayfa değiştirirken yeni sayfanın tamamı hazırlanır, sonra tüm sayfa yumuşakça belirir; arka plandaki vektör ayrıntı çizimi parça parça beliren boşluk bırakmaz. Gömülü fotoğraflar gibi rasterler özgün çözünürlükleriyle sınırlıdır.
 
@@ -150,6 +152,7 @@ FFmpeg LGPL 2.1 veya sonrası altında derlenir, statik bağlı dav1d BSD 2-Clau
 ./Tests/run-default-preferences-tests.sh
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
+./Tests/run-jbig2-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

@@ -35,3 +35,11 @@ https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/tag/gs10080
 وlibSystem الخاصة بالنظام فقط؛ ولا يحتاج تثبيتًا منفصلًا لـ
 Ghostscript أوfontconfig أوHomebrew. لا تُطبّق رقع على المصدر.
 توجد خيارات التهيئة الكاملة في برنامج البناء المرافق.
+
+**jbig2dec 0.20 (AGPL-3.0-or-later)**
+
+Copyright (C) 2001-2023 Artifex Software, Inc.
+
+يشغّل LumaView برنامج jbig2dec 0.20 في عملية مستقلة. توجد الشفرة المصدرية الأصلية دون تعديل في مجلد `jbig2dec/` ضمن أرشيف مصدر Ghostscript نفسه.
+
+`tools/build-jbig2dec.sh` · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`
