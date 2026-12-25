@@ -43,3 +43,7 @@ Copyright (C) 2001-2023 Artifex Software, Inc.
 LumaView は jbig2dec 0.20 を別プロセスで実行します。未変更のソースは同じ Ghostscript ソースアーカイブの `jbig2dec/` にあります。
 
 `tools/build-jbig2dec.sh` · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`
+
+2 つの独立した Finder 機能拡張は jbig2dec 0.20 を直接リンクし、AGPL-3.0-or-later の下で無保証で配布されます。完全なソースコードとビルドスクリプトは本リリースに含まれます。
+
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-El catálogo de formato LumaView 1.8.0 contiene 73 grupos de opciones de imagen, vector/documento, vídeo y audio. Se utiliza para descubrir archivos y elegir asociaciones de apertura predeterminadas, no como una lista de compatibilidad probada individualmente. Los archivos con la misma extensión pueden contener codificaciones diferentes; si se abren depende del contenido del archivo, las capacidades del sistema y los decodificadores incluidos.
+El catálogo de formato LumaView 1.8.1 contiene 73 grupos de opciones de imagen, vector/documento, vídeo y audio. Se utiliza para descubrir archivos y elegir asociaciones de apertura predeterminadas, no como una lista de compatibilidad probada individualmente. Los archivos con la misma extensión pueden contener codificaciones diferentes; si se abren depende del contenido del archivo, las capacidades del sistema y los decodificadores incluidos.
 
 ## Imágenes
 
@@ -18,6 +18,8 @@ El catálogo de formato LumaView 1.8.0 contiene 73 grupos de opciones de imagen,
 macOS ImageIO decodifica los formatos de imagen habituales. La tabla enumera candidatos del catálogo de formatos; La compatibilidad con RAW, codificaciones de imágenes más nuevas y formatos profesionales en particular varía según la versión del sistema. La aplicación no incluye un decodificador RAW independiente. GIF admite animación; TIFF admite la navegación de varias páginas. Los formatos de imágenes compuestas sin paginación implementada muestran solo su primera imagen.
 
 **JBIG2** · jbig2dec 0.20 · La versión 1.8.0 abre archivos JBIG2 de una o varias páginas (`.jbig2`, `.jb2`) con miniaturas, zoom, rotación, navegación y copia de la página actual. Si un flujo `.jb2e` extraído de un PDF tiene un diccionario `.jb2g`, guárdalo en la misma carpeta con el mismo nombre base. La memoria asignada al decodificador y la salida se limitan a 512 MiB cada una. El tiempo máximo es de 90 segundos.
+
+**Finder · Quick Look** · La versión 1.8.1 muestra la primera página de los archivos JBIG2 como miniatura en el Finder. Selecciona un archivo y pulsa la barra espaciadora para previsualizarlo y recorrer sus páginas. Si persiste el icono anterior tras la instalación, cierra la sesión y vuelve a iniciarla. Abre en LumaView los archivos `.jb2e` que requieran un diccionario externo.
 
 Las regiones transparentes de imágenes rasterizadas como PNG/APNG, GIF y PSD/PSB revelan constantemente el fondo actual del visor, sin un tablero de ajedrez. Las sombras siguen la opacidad real de los píxeles, incluidas máscaras suaves separadas y cada cuadro de una animación, sin colocar una sombra rectangular o un borde alrededor de un lienzo vacío. Esto se aplica sólo a la visualización; Las copias conservan la transparencia original y no contienen ninguna sombra mostrada. Los documentos vectoriales como PDF y SVG utilizan la regla de papel blanco descrita a continuación.
 

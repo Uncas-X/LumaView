@@ -54,3 +54,7 @@ LumaView は jbig2dec 0.20 を別プロセスで実行します。未変更の�
 ./tools/build-jbig2dec.sh
 ./build.sh
 ```
+
+2 つの独立した Finder 機能拡張は jbig2dec 0.20 を直接リンクし、AGPL-3.0-or-later の下で無保証で配布されます。完全なソースコードとビルドスクリプトは本リリースに含まれます。
+
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

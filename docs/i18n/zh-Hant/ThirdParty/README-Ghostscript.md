@@ -54,3 +54,7 @@ LumaView 使用 `-dSAFER`、指定的輸入與輸出檔案、私有暫存工作�
 ./tools/build-jbig2dec.sh
 ./build.sh
 ```
+
+兩個獨立的 Finder 延伸功能直接連結 jbig2dec 0.20，均以 AGPL-3.0-or-later 發布，不提供擔保。此版本包含完整原始碼和建置指令碼。
+
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

@@ -108,6 +108,9 @@ done
 cp "$SOURCE_ROOT/Resources/AppIcon.icns" "$APP_PATH/Contents/Resources/AppIcon.icns"
 printf 'APPL????' > "$APP_PATH/Contents/PkgInfo"
 chmod +x "$APP_PATH/Contents/MacOS/LumaView"
+if [[ "$TEST_BUILD" == "0" ]]; then
+  "$SOURCE_ROOT/tools/build-quicklook.sh" "$APP_PATH" "${ARCHITECTURES[@]}"
+fi
 codesign --force --sign - "$APP_PATH"
 codesign --verify --strict "$APP_PATH"
 echo "Built: $APP_PATH"

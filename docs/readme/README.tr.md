@@ -1,4 +1,4 @@
-# LumaView 1.8.0
+# LumaView 1.8.1
 
 <!-- doc-navigation:start -->
 [Belgeler](../i18n/tr/INDEX.md) · [简体中文](../i18n/zh-Hans/README.md) · [繁體中文](../i18n/zh-Hant/README.md) · [English](../i18n/en/README.md) · [日本語](../i18n/ja/README.md) · [한국어](../i18n/ko/README.md) · [Français](../i18n/fr/README.md) · [Deutsch](../i18n/de/README.md) · [Español](../i18n/es/README.md) · [Italiano](../i18n/it/README.md) · [Português (Brasil)](../i18n/pt-BR/README.md) · [Русский](../i18n/ru/README.md) · [العربية](../i18n/ar/README.md) · [हिन्दी](../i18n/hi/README.md) · **Türkçe** · [Nederlands](../i18n/nl/README.md) · [Polski](../i18n/pl/README.md)
@@ -10,6 +10,8 @@
 macOS 13+ gerekir; aynı paket Intel ve Apple Silicon ile uyumludur. ZIP'i indirip açın, ardından `LumaView.app` dosyasını Uygulamalar'a sürükleyin.
 
 Picasa Photo Viewer'ın hızlı görüntüleme alışkanlıklarından esinlenen yerel bir macOS medya görüntüleyicisi: aynı klasörde gezinme, yakınlaştırma, sürükleme, döndürme, film şeridi, tam ekran ve slayt gösterisi sunar. 1.5; ses kapakları ve gerçek dalga biçimleri, çok sayfalı belge gezintisi, ölçeğe göre yeniden çizilen vektör tuvali ve varsayılan olarak sistemi izleyen çok dilli ayarlar ekledi. Kendi adı ve özgün simgesi kullanılır; eski Picasa'nın tüm işlev ve etkileşimleriyle birebir aynı olduğu ileri sürülmez.
+
+1.8.1 sürümünde Finder, JBIG2 dosyalarının ilk sayfasını küçük resim olarak gösterir. Dosyayı seçip boşluk tuşuna basarak önizlemede sayfalar arasında gezinebilirsiniz. Kurulumdan sonra eski simge görünmeye devam ederse oturumu kapatıp yeniden açın. Harici sözlük gerektiren `.jb2e` dosyalarını LumaView’da açın.
 
 1.8.0 sürümü, tek ve çok sayfalı JBIG2 dosyalarında (`.jbig2`, `.jb2`) küçük resimleri, yakınlaştırmayı, döndürmeyi, sayfalar arasında gezinmeyi ve geçerli sayfayı kopyalamayı destekler. PDF’den çıkarılan `.jb2e` akışının bir `.jb2g` sözlüğü varsa aynı klasörde, uzantı dışında aynı adla saklayın. [1.8.0 · Test sonuçları](../../Tests/JBIG2-1.8.0-results.txt)
 
@@ -153,6 +155,7 @@ FFmpeg LGPL 2.1 veya sonrası altında derlenir, statik bağlı dav1d BSD 2-Clau
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
 ./Tests/run-jbig2-tests.sh
+./Tests/run-quicklook-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

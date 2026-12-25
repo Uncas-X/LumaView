@@ -43,3 +43,7 @@ Copyright (C) 2001-2023 Artifex Software, Inc.
 O LumaView executa o jbig2dec 0.20 em um processo separado. O código-fonte sem alterações está no diretório `jbig2dec/` do mesmo pacote de código-fonte do Ghostscript.
 
 `tools/build-jbig2dec.sh` · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`
+
+As duas extensões independentes do Finder são vinculadas diretamente ao jbig2dec 0.20 e distribuídas sob a licença AGPL-3.0-or-later sem garantia. Esta versão inclui o código-fonte completo e os scripts de compilação.
+
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

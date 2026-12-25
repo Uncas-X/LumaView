@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-Der LumaView-Formatkatalog 1.8.0 enthält 73 Gruppen von Bild-, Vektor-/Dokument-, Video- und Audiooptionen. Es dient zum Erkennen von Dateien und zum Auswählen von Standardöffnungszuordnungen und nicht als individuell getestete Kompatibilitätsliste. Dateien mit derselben Erweiterung können unterschiedliche Kodierungen enthalten; Ob sie geöffnet werden, hängt vom Dateiinhalt, den Systemfunktionen und den mitgelieferten Decodern ab.
+Der LumaView-Formatkatalog 1.8.1 enthält 73 Gruppen von Bild-, Vektor-/Dokument-, Video- und Audiooptionen. Es dient zum Erkennen von Dateien und zum Auswählen von Standardöffnungszuordnungen und nicht als individuell getestete Kompatibilitätsliste. Dateien mit derselben Erweiterung können unterschiedliche Kodierungen enthalten; Ob sie geöffnet werden, hängt vom Dateiinhalt, den Systemfunktionen und den mitgelieferten Decodern ab.
 
 ## Bilder
 
@@ -18,6 +18,8 @@ Der LumaView-Formatkatalog 1.8.0 enthält 73 Gruppen von Bild-, Vektor-/Dokument
 macOS ImageIO dekodiert gängige Bildformate. Die Tabelle listet Kandidaten aus dem Formatkatalog auf; Insbesondere die Unterstützung für RAW, neuere Bildkodierungen und professionelle Formate variiert je nach Systemversion. Die App enthält keinen separaten RAW-Decoder. GIF unterstützt Animation; TIFF unterstützt das Durchsuchen mehrerer Seiten. Bei zusammengesetzten Bildformaten ohne implementierte Paginierung wird nur das erste Bild angezeigt.
 
 **JBIG2** · jbig2dec 0.20 · Version 1.8.0 öffnet ein- und mehrseitige JBIG2-Dateien (`.jbig2`, `.jb2`) mit Miniaturansichten, Zoom, Drehung, Seitenwechsel und Kopieren der aktuellen Seite. Bei einem aus einer PDF-Datei extrahierten `.jb2e`-Datenstrom gehört das zugehörige `.jb2g`-Wörterbuch, sofern vorhanden, unter demselben Basisnamen in denselben Ordner. Speicherzuweisungen des Decoders und Ausgabe sind auf jeweils 512 MiB begrenzt. Das Zeitlimit beträgt 90 Sekunden.
+
+**Finder · Quick Look** · Ab Version 1.8.1 zeigt der Finder die erste Seite von JBIG2-Dateien als Miniatur an. Wählen Sie eine Datei aus und drücken Sie die Leertaste, um durch die Vorschau zu blättern. Bleibt nach der Installation das alte Symbol sichtbar, melden Sie sich ab und wieder an. Öffnen Sie `.jb2e`-Dateien mit externem Wörterbuch in LumaView.
 
 Transparente Bereiche von Rasterbildern wie PNG / APNG, GIF und PSD / PSB zeigen durchgängig den aktuellen Hintergrund des Betrachters ohne Schachbrettmuster. Schatten folgen der tatsächlichen Pixelopazität, einschließlich separater weicher Masken und jedes Frames einer Animation, ohne einen rechteckigen Schatten oder Rand um eine leere Leinwand zu platzieren. Dies gilt nur für die Anzeige; Kopien behalten die ursprüngliche Transparenz bei und enthalten keinen angezeigten Schatten. Vektordokumente wie PDF und SVG verwenden die unten stehende Regel für weißen Papierhintergrund.
 

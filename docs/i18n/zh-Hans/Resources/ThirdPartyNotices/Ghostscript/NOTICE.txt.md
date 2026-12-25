@@ -41,3 +41,7 @@ Copyright (C) 2001-2023 Artifex Software, Inc.
 应用使用独立的 jbig2dec 0.20 进程解码。未经修改的源码位于同一 Ghostscript 源码包的 `jbig2dec/` 目录。
 
 `tools/build-jbig2dec.sh` · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`
+
+两个独立的 Finder 扩展直接链接 jbig2dec 0.20，均以 AGPL-3.0-or-later 发布，不提供担保。完整源码和构建脚本随本版提供。
+
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

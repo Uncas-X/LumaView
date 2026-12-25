@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-Le catalogue de LumaView 1.8.0 contient 73 groupes d’images, vecteurs / documents, vidéos et fichiers audio. Il sert à découvrir les fichiers et choisir leur application par défaut ; ce n’est pas une liste de compatibilité intégralement testée. Une même extension peut contenir différents encodages ; l’ouverture dépend du contenu, des capacités du système et des décodeurs intégrés.
+Le catalogue de LumaView 1.8.1 contient 73 groupes d’images, vecteurs / documents, vidéos et fichiers audio. Il sert à découvrir les fichiers et choisir leur application par défaut ; ce n’est pas une liste de compatibilité intégralement testée. Une même extension peut contenir différents encodages ; l’ouverture dépend du contenu, des capacités du système et des décodeurs intégrés.
 
 ## Images
 
@@ -18,6 +18,8 @@ Le catalogue de LumaView 1.8.0 contient 73 groupes d’images, vecteurs / docume
 Les formats d’image courants sont décodés par macOS ImageIO. Le tableau énumère les candidats du catalogue ; la prise en charge des RAW, nouveaux encodages et formats professionnels varie particulièrement selon la version du système. Aucun décodeur RAW supplémentaire n’est intégré. GIF permet l’animation et TIFF la navigation multipage ; les autres formats composites sans pagination implémentée affichent seulement la première image.
 
 **JBIG2** · jbig2dec 0.20 · La version 1.8.0 ouvre les fichiers JBIG2 d’une ou plusieurs pages (`.jbig2`, `.jb2`) avec vignettes, zoom, rotation, navigation et copie de la page affichée. Pour un flux `.jb2e` extrait d’un PDF, laissez le dictionnaire `.jb2g` éventuel dans le même dossier, avec le même nom de base. La mémoire allouée au décodeur et la sortie sont limitées à 512 Mio chacune. Le délai maximal est de 90 secondes.
+
+**Finder · Quick Look** · La version 1.8.1 affiche la première page des fichiers JBIG2 en vignette dans le Finder. Sélectionnez un fichier et appuyez sur Espace pour le prévisualiser et parcourir ses pages. Si l’ancienne icône persiste après l’installation, fermez puis rouvrez votre session. Ouvrez les fichiers `.jb2e` nécessitant un dictionnaire externe dans LumaView.
 
 Les zones transparentes des images matricielles PNG / APNG, GIF, PSD / PSB, etc. laissent uniformément apparaître le fond courant, sans damier gris et blanc. L’ombre suit l’opacité réelle des pixels, y compris les masques doux distincts et chaque image d’une animation, sans ombre rectangulaire ni bordure sur les marges vides du canevas. Cet effet concerne uniquement l’affichage : une copie conserve la transparence d’origine, sans ombre d’affichage. PDF, SVG et autres documents vectoriels suivent la règle du papier blanc décrite plus bas.
 

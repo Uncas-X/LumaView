@@ -1,4 +1,4 @@
-# LumaView 1.8.0
+# LumaView 1.8.1
 
 <!-- doc-navigation:start -->
 [ドキュメント一覧](INDEX.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · [English](../en/README.md) · **日本語** · [한국어](../ko/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Türkçe](../tr/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md)
@@ -10,6 +10,8 @@
 macOS 13+ に対応し、1 つのパッケージで Intel と Apple Silicon をサポートします。ZIP をダウンロードして展開し、`LumaView.app` を「アプリケーション」にドラッグしてインストールします。
 
 Picasa Photo Viewer の手軽な閲覧操作を参考にした macOS ネイティブのメディアビューアです。同じフォルダ内の閲覧、ズーム、ドラッグ、回転、フィルムストリップ、フルスクリーン、スライドショーに対応します。1.5 では音声のカバー画像と実サンプルによる波形、複数ページ文書の操作、ズームに合わせて描画するベクトルキャンバス、既定でシステムに従う多言語設定を追加しました。独自の名前とオリジナルアイコンを採用しており、旧 Picasa の全機能や操作と完全に一致するとはしていません。
+
+1.8.1 では Finder に JBIG2 の先頭ページのサムネイルが表示されます。ファイルを選択してスペースキーを押すと、プレビューで各ページを閲覧できます。インストール後も古いアイコンが残る場合は、ログアウトして再度ログインしてください。外部辞書が必要な `.jb2e` は LumaView で開いてください。
 
 1.8.0 では単一ページと複数ページの JBIG2（`.jbig2`、`.jb2`）に対応し、サムネイル表示、拡大縮小、回転、ページ移動、現在のページのコピーができます。PDF から抽出した `.jb2e` に同名の `.jb2g` 辞書がある場合は、同じフォルダに置いてください。 [1.8.0 · テスト結果](../../../Tests/JBIG2-1.8.0-results.txt)
 
@@ -153,6 +155,7 @@ FFmpeg は LGPL 2.1 以降、静的リンクした dav1d は BSD 2-Clause ライ
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
 ./Tests/run-jbig2-tests.sh
+./Tests/run-quicklook-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

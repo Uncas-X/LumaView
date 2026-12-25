@@ -54,3 +54,7 @@ c20492bc8ebb96c87fa2e52a0926e1cda8cde95d66145e018ac713fed5da38cf
 ./tools/build-jbig2dec.sh
 ./build.sh
 ```
+
+ترتبط إضافتا Finder المستقلتان مباشرة بمكتبة jbig2dec 0.20 وتُوزّعان بموجب ترخيص AGPL-3.0-or-later دون ضمان. يشمل هذا الإصدار الشفرة المصدرية الكاملة ونصوص البناء.
+
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

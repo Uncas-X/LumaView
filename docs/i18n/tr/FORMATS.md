@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-LumaView 1.8.0 biçim kataloğunda görüntü, vektör / belge, video ve ses için 73 grup vardır. Katalog dosya bulma ve varsayılan açma seçimi içindir, tek tek sınanmış uyumluluk listesi değildir. Aynı uzantı farklı kodlamalar taşıyabilir; açılabilirlik içerik, sistem yetenekleri ve yerleşik çözücülere bağlıdır.
+LumaView 1.8.1 biçim kataloğunda görüntü, vektör / belge, video ve ses için 73 grup vardır. Katalog dosya bulma ve varsayılan açma seçimi içindir, tek tek sınanmış uyumluluk listesi değildir. Aynı uzantı farklı kodlamalar taşıyabilir; açılabilirlik içerik, sistem yetenekleri ve yerleşik çözücülere bağlıdır.
 
 ## Görüntüler
 
@@ -18,6 +18,8 @@ LumaView 1.8.0 biçim kataloğunda görüntü, vektör / belge, video ve ses iç
 Yaygın görüntü biçimleri macOS ImageIO ile çözülür. Tablo katalogdaki adayları listeler; özellikle RAW, yeni kodlamalar ve profesyonel biçimlerin desteği sistem sürümüne bağlıdır. Ayrı RAW çözücüsü paketlenmez. GIF hareketlidir; TIFF çok sayfalıdır; sayfalaması uygulanmamış diğer bileşik görüntüler yalnız ilk görüntüyü gösterir.
 
 **JBIG2** · jbig2dec 0.20 · 1.8.0 sürümü, tek ve çok sayfalı JBIG2 dosyalarında (`.jbig2`, `.jb2`) küçük resimleri, yakınlaştırmayı, döndürmeyi, sayfalar arasında gezinmeyi ve geçerli sayfayı kopyalamayı destekler. PDF’den çıkarılan `.jb2e` akışının bir `.jb2g` sözlüğü varsa aynı klasörde, uzantı dışında aynı adla saklayın. Kod çözücüye ayrılan bellek ve çıktı boyutu ayrı ayrı 512 MiB ile sınırlıdır. Zaman aşımı 90 saniyedir.
+
+**Finder · Quick Look** · 1.8.1 sürümünde Finder, JBIG2 dosyalarının ilk sayfasını küçük resim olarak gösterir. Dosyayı seçip boşluk tuşuna basarak önizlemede sayfalar arasında gezinebilirsiniz. Kurulumdan sonra eski simge görünmeye devam ederse oturumu kapatıp yeniden açın. Harici sözlük gerektiren `.jb2e` dosyalarını LumaView’da açın.
 
 PNG / APNG, GIF, PSD / PSB gibi rasterlerin saydam alanları, gri-beyaz dama eklenmeden mevcut arka planı gösterir. Gölge gerçek piksel saydamlığından oluşur; bağımsız yumuşak maskeleri ve animasyonun her karesini kapsar, boş tuval kenarına dikdörtgen gölge veya çerçeve eklemez. Etki yalnız görüntüleme içindir; kopya özgün saydamlığı korur ve gösterim gölgesini içermez. PDF, SVG gibi vektör belgeler aşağıdaki beyaz kâğıt kuralını izler.
 

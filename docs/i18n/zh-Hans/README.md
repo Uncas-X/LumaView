@@ -1,4 +1,4 @@
-# LumaView 1.8.0
+# LumaView 1.8.1
 
 <!-- doc-navigation:start -->
 [文档目录](INDEX.md) · **简体中文** · [繁體中文](../zh-Hant/README.md) · [English](../en/README.md) · [日本語](../ja/README.md) · [한국어](../ko/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Türkçe](../tr/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md)
@@ -10,6 +10,8 @@
 支持 macOS 13+，同一个安装包兼容 Intel 与 Apple Silicon。下载 ZIP 后解压，将 `LumaView.app` 拖入“应用程序”即可安装。
 
 一款 macOS 原生媒体查看器，以 Picasa Photo Viewer 的快捷看图习惯为参考，支持同文件夹浏览、缩放、拖动、旋转、胶片带、全屏和幻灯片。1.5 加入音频封面与真实波形、多页文档导航、随缩放绘制的矢量画布，以及默认跟随系统的多语言设置。采用独立名称与原创图标，不宣称与历史版 Picasa 的全部功能和交互完全一致。
+
+1.8.1 为 Finder 增加了 JBIG2 首页缩略图。选中文件按空格键即可快速查看，多页文件还能翻页。若安装后仍显示旧图标，请退出登录后重新登录。依赖外部字典的 `.jb2e` 请用 LumaView 打开。
 
 1.8.0 支持单页和多页 JBIG2（`.jbig2`、`.jb2`），可查看缩略图、缩放、旋转、翻页和复制当前页。打开从 PDF 导出的 `.jb2e` 时，如果有同名 `.jb2g` 字典，请把它放在同一文件夹。 [1.8.0 · 验证记录](../../../Tests/JBIG2-1.8.0-results.txt)
 
@@ -153,6 +155,7 @@ FFmpeg 按 LGPL 2.1 或更新版本构建，静态链接的 dav1d 使用 BSD 2-C
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
 ./Tests/run-jbig2-tests.sh
+./Tests/run-quicklook-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

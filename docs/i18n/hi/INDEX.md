@@ -2,7 +2,7 @@
 
 [简体中文](../zh-Hans/INDEX.md) · [繁體中文](../zh-Hant/INDEX.md) · [English](../en/INDEX.md) · [日本語](../ja/INDEX.md) · [한국어](../ko/INDEX.md) · [Français](../fr/INDEX.md) · [Deutsch](../de/INDEX.md) · [Español](../es/INDEX.md) · [Italiano](../it/INDEX.md) · [Português (Brasil)](../pt-BR/INDEX.md) · [Русский](../ru/INDEX.md) · [العربية](../ar/INDEX.md) · **हिन्दी** · [Türkçe](../tr/INDEX.md) · [Nederlands](../nl/INDEX.md) · [Polski](../pl/INDEX.md)
 
-- [LumaView 1.8.0](README.md)
+- [LumaView 1.8.1](README.md)
 - [प्रारूप और पूर्वावलोकन व्यवहार](FORMATS.md)
 - [LumaView 1.7.2 सत्यापन रिकॉर्ड](TEST-RESULTS.md)
 - [बंडल मीडिया उपकरण](ThirdParty/README.md)

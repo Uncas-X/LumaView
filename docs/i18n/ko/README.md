@@ -1,4 +1,4 @@
-# LumaView 1.8.0
+# LumaView 1.8.1
 
 <!-- doc-navigation:start -->
 [문서 목록](INDEX.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · [English](../en/README.md) · [日本語](../ja/README.md) · **한국어** · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Türkçe](../tr/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md)
@@ -10,6 +10,8 @@
 macOS 13+를 지원하며 하나의 패키지로 Intel과 Apple Silicon에서 실행됩니다. ZIP을 내려받아 압축을 풀고 `LumaView.app`을 “응용 프로그램”으로 드래그하면 설치됩니다.
 
 Picasa Photo Viewer의 빠른 보기 방식을 참고한 macOS 네이티브 미디어 뷰어입니다. 같은 폴더 탐색, 확대·축소, 드래그, 회전, 필름스트립, 전체 화면과 슬라이드쇼를 지원합니다. 1.5에서는 오디오 표지와 실제 샘플 기반 파형, 다중 페이지 문서 탐색, 확대율에 맞춰 그리는 벡터 캔버스, 기본적으로 시스템을 따르는 다국어 설정을 추가했습니다. 독립적인 이름과 자체 아이콘을 사용하며 과거 Picasa의 모든 기능과 조작이 완전히 같다고 주장하지 않습니다.
+
+1.8.1부터 Finder에 JBIG2 첫 페이지의 축소판이 표시됩니다. 파일을 선택하고 스페이스 바를 누르면 미리보기에서 페이지를 넘길 수 있습니다. 설치 후 이전 아이콘이 계속 보이면 로그아웃한 후 다시 로그인하세요. 외부 사전이 필요한 `.jb2e` 파일은 LumaView에서 여세요.
 
 1.8.0에서는 단일 및 여러 페이지의 JBIG2 파일(`.jbig2`, `.jb2`)에 대해 썸네일, 확대 및 축소, 회전, 페이지 이동과 현재 페이지 복사를 지원합니다. PDF에서 추출한 `.jb2e`에 같은 이름의 `.jb2g` 사전이 있으면 같은 폴더에 두세요. [1.8.0 · 테스트 결과](../../../Tests/JBIG2-1.8.0-results.txt)
 
@@ -153,6 +155,7 @@ FFmpeg는 LGPL 2.1 이상으로 빌드하고 정적 링크된 dav1d는 BSD 2-Cla
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
 ./Tests/run-jbig2-tests.sh
+./Tests/run-quicklook-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

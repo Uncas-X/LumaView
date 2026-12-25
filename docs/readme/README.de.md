@@ -1,4 +1,4 @@
-# LumaView 1.8.0
+# LumaView 1.8.1
 
 <!-- doc-navigation:start -->
 [Dokumentation](../i18n/de/INDEX.md) · [简体中文](../i18n/zh-Hans/README.md) · [繁體中文](../i18n/zh-Hant/README.md) · [English](../i18n/en/README.md) · [日本語](../i18n/ja/README.md) · [한국어](../i18n/ko/README.md) · [Français](../i18n/fr/README.md) · **Deutsch** · [Español](../i18n/es/README.md) · [Italiano](../i18n/it/README.md) · [Português (Brasil)](../i18n/pt-BR/README.md) · [Русский](../i18n/ru/README.md) · [العربية](../i18n/ar/README.md) · [हिन्दी](../i18n/hi/README.md) · [Türkçe](../i18n/tr/README.md) · [Nederlands](../i18n/nl/README.md) · [Polski](../i18n/pl/README.md)
@@ -10,6 +10,8 @@
 Erfordert macOS 13+. Das gleiche Paket unterstützt Intel und Apple Silicon. Extrahieren Sie die heruntergeladene ZIP-Datei und ziehen Sie `LumaView.app` in „Programme“, um sie zu installieren.
 
 Ein nativer macOS-Medienbetrachter, der von den Schnellansichtsgewohnheiten des Picasa Photo Viewer inspiriert ist und das Durchsuchen, Zoomen, Schwenken, Drehen, einen Filmstreifen, Vollbild und Diashows im gleichen Ordner ermöglicht. Version 1.5 fügte Audio-Cover und echte Wellenformen, mehrseitige Dokumentnavigation, eine mit dem aktuellen Zoom neu gezeichnete Vektor-Leinwand und Spracheinstellungen hinzu, die standardmäßig dem System folgen. Es verwendet einen unabhängigen Namen und ein Originalsymbol und erhebt nicht den Anspruch, alle Funktionen oder Interaktionen historischer Picasa-Versionen zu reproduzieren.
+
+Ab Version 1.8.1 zeigt der Finder die erste Seite von JBIG2-Dateien als Miniatur an. Wählen Sie eine Datei aus und drücken Sie die Leertaste, um durch die Vorschau zu blättern. Bleibt nach der Installation das alte Symbol sichtbar, melden Sie sich ab und wieder an. Öffnen Sie `.jb2e`-Dateien mit externem Wörterbuch in LumaView.
 
 Version 1.8.0 öffnet ein- und mehrseitige JBIG2-Dateien (`.jbig2`, `.jb2`) mit Miniaturansichten, Zoom, Drehung, Seitenwechsel und Kopieren der aktuellen Seite. Bei einem aus einer PDF-Datei extrahierten `.jb2e`-Datenstrom gehört das zugehörige `.jb2g`-Wörterbuch, sofern vorhanden, unter demselben Basisnamen in denselben Ordner. [1.8.0 · Testergebnisse](../../Tests/JBIG2-1.8.0-results.txt)
 
@@ -153,6 +155,7 @@ FFmpeg wurde unter LGPL 2.1 oder höher erstellt und statisch verknüpftes dav1d
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
 ./Tests/run-jbig2-tests.sh
+./Tests/run-quicklook-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

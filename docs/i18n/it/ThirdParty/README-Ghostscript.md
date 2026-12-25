@@ -54,3 +54,7 @@ LumaView esegue jbig2dec 0.20 in un processo separato. Il codice sorgente origin
 ./tools/build-jbig2dec.sh
 ./build.sh
 ```
+
+Le due estensioni autonome del Finder sono collegate direttamente a jbig2dec 0.20 e distribuite con licenza AGPL-3.0-or-later senza garanzie. Questa versione include il codice sorgente completo e gli script di compilazione.
+
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

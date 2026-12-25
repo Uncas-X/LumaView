@@ -1,4 +1,4 @@
-# LumaView 1.8.0
+# LumaView 1.8.1
 
 <!-- doc-navigation:start -->
 [Documentatie](INDEX.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · [English](../en/README.md) · [日本語](../ja/README.md) · [한국어](../ko/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Türkçe](../tr/README.md) · **Nederlands** · [Polski](../pl/README.md)
@@ -10,6 +10,8 @@
 Voor macOS 13+; hetzelfde pakket ondersteunt Intel en Apple Silicon. Pak de gedownloade ZIP uit en sleep `LumaView.app` naar ‘Apps’.
 
 Een native mediaviewer voor macOS, geïnspireerd op het snelle bekijken met Picasa Photo Viewer, met bladeren binnen dezelfde map, zoomen, slepen, draaien, filmstrip, volledig scherm en diavoorstelling. Versie 1.5 voegde audiohoezen en echte golfvormen, navigatie door documenten met meerdere pagina's, een bij zoomen opnieuw getekend vectorcanvas en meertalige instellingen toe die standaard het systeem volgen. De app heeft een eigen naam en oorspronkelijk pictogram; er wordt geen volledige overeenkomst met alle functies en interacties van de vroegere Picasa geclaimd.
+
+Vanaf versie 1.8.1 toont de Finder de eerste pagina van JBIG2-bestanden als miniatuur. Selecteer een bestand en druk op de spatiebalk om het te bekijken en door de pagina’s te bladeren. Blijft het oude symbool na installatie zichtbaar, log dan uit en weer in. Open `.jb2e`-bestanden die een extern woordenboek vereisen in LumaView.
 
 Versie 1.8.0 opent JBIG2-bestanden met één of meer pagina’s (`.jbig2`, `.jb2`). U kunt miniaturen bekijken, zoomen, draaien, bladeren en de huidige pagina kopiëren. Heeft een uit een PDF geëxtraheerde `.jb2e`-gegevensstroom een `.jb2g`-woordenboek, bewaar dit dan in dezelfde map met dezelfde basisnaam. [1.8.0 · Testresultaten](../../../Tests/JBIG2-1.8.0-results.txt)
 
@@ -153,6 +155,7 @@ FFmpeg is gebouwd onder LGPL 2.1 of later; statisch gekoppelde dav1d gebruikt BS
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
 ./Tests/run-jbig2-tests.sh
+./Tests/run-quicklook-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

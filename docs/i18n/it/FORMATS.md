@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-Il catalogo dei formati LumaView 1.8.0 contiene 73 gruppi di scelte di immagini, vettori/documenti, video e audio. Viene utilizzato per individuare file e scegliere associazioni di apertura predefinite, non come elenco di compatibilità testato individualmente. I file con la stessa estensione possono contenere codifiche diverse; se si aprono dipende dal contenuto del file, dalle capacità del sistema e dai decoder in bundle.
+Il catalogo dei formati LumaView 1.8.1 contiene 73 gruppi di scelte di immagini, vettori/documenti, video e audio. Viene utilizzato per individuare file e scegliere associazioni di apertura predefinite, non come elenco di compatibilità testato individualmente. I file con la stessa estensione possono contenere codifiche diverse; se si aprono dipende dal contenuto del file, dalle capacità del sistema e dai decoder in bundle.
 
 ## Immagini
 
@@ -18,6 +18,8 @@ Il catalogo dei formati LumaView 1.8.0 contiene 73 gruppi di scelte di immagini,
 macOS ImageIO decodifica i formati di immagine più comuni. La tabella elenca i candidati dal catalogo dei formati; il supporto per RAW, codifiche di immagini più recenti e formati professionali in particolare varia a seconda della versione del sistema. L'app non include un decoder RAW separato. GIF supporta l'animazione; TIFF supporta la navigazione su più pagine. I formati di immagine composti senza impaginazione implementata mostrano solo la prima immagine.
 
 **JBIG2** · jbig2dec 0.20 · La versione 1.8.0 apre file JBIG2 di una o più pagine (`.jbig2`, `.jb2`) con miniature, zoom, rotazione, navigazione e copia della pagina corrente. Se un flusso `.jb2e` estratto da un PDF ha un dizionario `.jb2g`, conservalo nella stessa cartella con lo stesso nome di base. La memoria allocata al decodificatore e i dati in uscita sono limitati a 512 MiB ciascuno. Il tempo massimo è di 90 secondi.
+
+**Finder · Quick Look** · Dalla versione 1.8.1 il Finder mostra una miniatura della prima pagina dei file JBIG2. Seleziona il file e premi la barra spaziatrice per visualizzare l’anteprima e sfogliare le pagine. Se dopo l’installazione vedi ancora la vecchia icona, esci dalla sessione e accedi di nuovo. Apri in LumaView i file `.jb2e` che richiedono un dizionario esterno.
 
 Le regioni trasparenti di immagini raster come PNG / APNG, GIF e PSD / PSB rivelano costantemente lo sfondo attuale del visualizzatore, senza una scacchiera. Le ombre seguono l'effettiva opacità dei pixel, comprese le maschere morbide separate e ogni fotogramma di un'animazione, senza posizionare un'ombra rettangolare o un bordo attorno a una tela vuota. Questo vale solo per la visualizzazione; le copie mantengono la trasparenza originale e non contengono ombre visualizzate. I documenti vettoriali come PDF e SVG utilizzano la regola dello sfondo di carta bianca riportata di seguito.
 

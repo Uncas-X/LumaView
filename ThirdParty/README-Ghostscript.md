@@ -54,3 +54,7 @@ LumaView runs jbig2dec 0.20 in a separate process. The unmodified source is in t
 ./tools/build-jbig2dec.sh
 ./build.sh
 ```
+
+Both standalone Finder extensions link jbig2dec 0.20 directly and are distributed under AGPL-3.0-or-later without warranty. This release includes their complete source and build scripts.
+
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

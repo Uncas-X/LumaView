@@ -1,4 +1,4 @@
-# LumaView 1.8.0
+# LumaView 1.8.1
 
 <!-- doc-navigation:start -->
 [فهرس الوثائق](INDEX.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · [English](../en/README.md) · [日本語](../ja/README.md) · [한국어](../ko/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md) · **العربية** · [हिन्दी](../hi/README.md) · [Türkçe](../tr/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md)
@@ -10,6 +10,8 @@
 يدعم macOS 13+، وتعمل الحزمة نفسها على Intel وApple Silicon. نزّل ZIP وفك ضغطه، ثم اسحب `LumaView.app` إلى «التطبيقات» لتثبيته.
 
 عارض وسائط أصلي لنظام macOS، يستلهم سهولة التصفح السريع في Picasa Photo Viewer. يدعم تصفح المجلد نفسه والتكبير والتحريك والتدوير وشريط الصور وملء الشاشة وعرض الشرائح. أضاف الإصدار 1.5 أغلفة الصوت وموجاته المستمدة من العينات الفعلية، والتنقل في المستندات متعددة الصفحات، ولوحة متجهات تُرسم حسب التكبير، وإعدادات لغات تتبع النظام افتراضيًا. يستخدم اسمًا مستقلًا وأيقونة أصلية، ولا يدّعي التطابق الكامل مع جميع وظائف وإجراءات Picasa القديم.
+
+يعرض الإصدار 1.8.1 صورة مصغّرة للصفحة الأولى من ملفات JBIG2 في Finder. حدّد الملف واضغط على مفتاح المسافة لمعاينته وتصفّح صفحاته. إذا بقيت الأيقونة القديمة بعد التثبيت، فسجّل الخروج ثم الدخول مجددًا. افتح ملفات `.jb2e` التي تحتاج إلى قاموس خارجي في LumaView.
 
 يدعم الإصدار 1.8.0 ملفات JBIG2 ذات الصفحة الواحدة أو الصفحات المتعددة (`.jbig2` و`.jb2`) مع الصور المصغّرة والتكبير والتصغير والتدوير والتنقل ونسخ الصفحة الحالية. إذا كان لتدفق `.jb2e` المستخرج من PDF قاموس `.jb2g`، فاحتفظ به في المجلد نفسه بالاسم الأساسي نفسه. [1.8.0 · نتائج الاختبارات](../../../Tests/JBIG2-1.8.0-results.txt)
 
@@ -153,6 +155,7 @@ open ../LumaView.app
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
 ./Tests/run-jbig2-tests.sh
+./Tests/run-quicklook-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

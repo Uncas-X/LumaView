@@ -1,4 +1,4 @@
-# LumaView 1.8.0
+# LumaView 1.8.1
 
 <!-- doc-navigation:start -->
 [Documentation](INDEX.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · **English** · [日本語](../ja/README.md) · [한국어](../ko/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Türkçe](../tr/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md)
@@ -10,6 +10,8 @@
 Requires macOS 13+. The same package supports Intel and Apple Silicon. Extract the downloaded ZIP and drag `LumaView.app` into Applications to install it.
 
 A native macOS media viewer inspired by the quick-viewing habits of Picasa Photo Viewer, with same-folder browsing, zooming, panning, rotation, a filmstrip, fullscreen, and slideshows. Version 1.5 added audio artwork and real waveforms, multi-page document navigation, a vector canvas redrawn at the current zoom, and language settings that follow the system by default. It uses an independent name and original icon and does not claim to reproduce every feature or interaction of historical Picasa releases.
+
+Version 1.8.1 adds first-page thumbnails for JBIG2 in Finder. Select a file and press Space to preview it and browse its pages. If an old icon persists after installation, sign out and back in. Open `.jb2e` files that need an external dictionary in LumaView.
 
 Version 1.8.0 opens single-page and multipage JBIG2 files (`.jbig2`, `.jb2`) with thumbnails, zoom, rotation, page navigation and copying of the current page. For a `.jb2e` stream extracted from a PDF, keep any matching `.jb2g` dictionary beside it with the same base name. [1.8.0 · Test results](../../../Tests/JBIG2-1.8.0-results.txt)
 
@@ -153,6 +155,7 @@ FFmpeg is built under LGPL 2.1 or later, and statically linked dav1d uses BSD 2-
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
 ./Tests/run-jbig2-tests.sh
+./Tests/run-quicklook-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

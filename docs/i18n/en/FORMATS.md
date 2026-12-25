@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-The LumaView 1.8.0 format catalog contains 73 groups of image, vector/document, video, and audio choices. It is used for discovering files and choosing default-opening associations, not as an individually tested compatibility list. Files with the same extension can contain different encodings; whether they open depends on file contents, system capabilities, and bundled decoders.
+The LumaView 1.8.1 format catalog contains 73 groups of image, vector/document, video, and audio choices. It is used for discovering files and choosing default-opening associations, not as an individually tested compatibility list. Files with the same extension can contain different encodings; whether they open depends on file contents, system capabilities, and bundled decoders.
 
 ## Images
 
@@ -18,6 +18,8 @@ The LumaView 1.8.0 format catalog contains 73 groups of image, vector/document, 
 macOS ImageIO decodes common image formats. The table lists candidates from the format catalog; support for RAW, newer image encodings, and professional formats in particular varies with system version. The app does not bundle a separate RAW decoder. GIF supports animation; TIFF supports multi-page browsing. Compound image formats without implemented pagination show their first image only.
 
 **JBIG2** · jbig2dec 0.20 · Version 1.8.0 opens single-page and multipage JBIG2 files (`.jbig2`, `.jb2`) with thumbnails, zoom, rotation, page navigation and copying of the current page. For a `.jb2e` stream extracted from a PDF, keep any matching `.jb2g` dictionary beside it with the same base name. Decoder allocations and output are each limited to 512 MiB, with a 90-second timeout.
+
+**Finder · Quick Look** · Version 1.8.1 adds first-page thumbnails for JBIG2 in Finder. Select a file and press Space to preview it and browse its pages. If an old icon persists after installation, sign out and back in. Open `.jb2e` files that need an external dictionary in LumaView.
 
 Transparent regions of raster images such as PNG / APNG, GIF, and PSD / PSB consistently reveal the viewer's current background, without a checkerboard. Shadows follow actual pixel opacity, including separate soft masks and every frame of an animation, without placing a rectangular shadow or border around an empty canvas. This applies only to viewing; copies preserve the original transparency and contain no displayed shadow. Vector documents such as PDF and SVG use the white-paper rule below.
 

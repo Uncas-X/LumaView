@@ -43,3 +43,7 @@ Copyright (C) 2001-2023 Artifex Software, Inc.
 應用程式以獨立的 jbig2dec 0.20 程序解碼。未經修改的原始碼位於同一 Ghostscript 原始碼套件的 `jbig2dec/` 目錄。
 
 `tools/build-jbig2dec.sh` · `jbig2dec-LICENSE.txt` · `jbig2dec-COPYING.txt`
+
+兩個獨立的 Finder 延伸功能直接連結 jbig2dec 0.20，均以 AGPL-3.0-or-later 發布，不提供擔保。此版本包含完整原始碼和建置指令碼。
+
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

@@ -1,4 +1,4 @@
-# LumaView 1.8.0
+# LumaView 1.8.1
 
 <!-- doc-navigation:start -->
 [Dokumentacja](../i18n/pl/INDEX.md) · [简体中文](../i18n/zh-Hans/README.md) · [繁體中文](../i18n/zh-Hant/README.md) · [English](../i18n/en/README.md) · [日本語](../i18n/ja/README.md) · [한국어](../i18n/ko/README.md) · [Français](../i18n/fr/README.md) · [Deutsch](../i18n/de/README.md) · [Español](../i18n/es/README.md) · [Italiano](../i18n/it/README.md) · [Português (Brasil)](../i18n/pt-BR/README.md) · [Русский](../i18n/ru/README.md) · [العربية](../i18n/ar/README.md) · [हिन्दी](../i18n/hi/README.md) · [Türkçe](../i18n/tr/README.md) · [Nederlands](../i18n/nl/README.md) · **Polski**
@@ -10,6 +10,8 @@
 Wymagany macOS 13+; ten sam pakiet obsługuje Intel i Apple Silicon. Rozpakuj pobrany ZIP i przeciągnij `LumaView.app` do folderu Aplikacje.
 
 Natywna przeglądarka multimediów dla macOS, inspirowana szybkim przeglądaniem w Picasa Photo Viewer: przeglądanie tego samego folderu, powiększanie, przesuwanie, obracanie, pasek miniatur, pełny ekran i pokaz slajdów. Wersja 1.5 dodała okładki i rzeczywiste przebiegi dźwięku, nawigację po dokumentach wielostronicowych, płótno wektorowe przerysowywane przy zmianie skali oraz wielojęzyczne ustawienia domyślnie zgodne z systemem. Aplikacja ma własną nazwę i oryginalną ikonę; nie deklaruje pełnej zgodności ze wszystkimi funkcjami i interakcjami dawnej Picasy.
+
+Od wersji 1.8.1 Finder wyświetla miniaturę pierwszej strony pliku JBIG2. Zaznacz plik i naciśnij spację, aby zobaczyć podgląd i przeglądać strony. Jeśli po instalacji nadal widzisz starą ikonę, wyloguj się i zaloguj ponownie. Pliki `.jb2e` wymagające zewnętrznego słownika otwieraj w LumaView.
 
 Wersja 1.8.0 otwiera jedno- i wielostronicowe pliki JBIG2 (`.jbig2`, `.jb2`). Można wyświetlać miniatury, zmieniać powiększenie, obracać obraz, przechodzić między stronami i kopiować bieżącą stronę. Jeśli strumień `.jb2e` wyodrębniony z PDF ma słownik `.jb2g`, umieść oba pliki w tym samym folderze pod tą samą nazwą z różnymi rozszerzeniami. [1.8.0 · Wyniki testów](../../Tests/JBIG2-1.8.0-results.txt)
 
@@ -153,6 +155,7 @@ FFmpeg zbudowano na LGPL 2.1 lub nowszej, statyczny dav1d używa BSD 2-Clause. O
 ./Tests/run-media-declaration-tests.sh
 ./Tests/run-document-tests.sh
 ./Tests/run-jbig2-tests.sh
+./Tests/run-quicklook-tests.sh
 ./Tests/run-vector-compatibility-tests.sh
 ./Tests/run-postscript-tests.sh
 ./Tests/run-photoshop-tests.sh

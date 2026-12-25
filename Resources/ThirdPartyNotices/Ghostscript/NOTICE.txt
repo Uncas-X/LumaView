@@ -37,3 +37,9 @@ LumaView also runs jbig2dec as a separate executable. Its unmodified
 source is in the jbig2dec/ directory of the same Ghostscript archive.
 Build: tools/build-jbig2dec.sh
 License: jbig2dec-LICENSE.txt and jbig2dec-COPYING.txt
+
+The two standalone Finder extensions link jbig2dec 0.20 directly.
+Both extensions are distributed under AGPL-3.0-or-later without warranty.
+Their complete source and build scripts are available in the same release.
+https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook
+QuickLook/ · tools/quicklook-decoder.sh · tools/build-quicklook.sh
