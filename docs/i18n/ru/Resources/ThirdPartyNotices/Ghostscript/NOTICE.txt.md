@@ -46,4 +46,4 @@ LumaView запускает jbig2dec 0.20 в отдельном процессе
 
 Оба автономных расширения Finder напрямую используют библиотеку jbig2dec 0.20 и распространяются по лицензии AGPL-3.0-or-later без гарантий. Полный исходный код и сценарии сборки включены в этот выпуск.
 
-[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.2/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

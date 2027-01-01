@@ -28,7 +28,7 @@ Requirements: macOS, Xcode Command Line Tools, the included source archive, and 
 ./build.sh
 ```
 
-The script verifies the source archive, builds Intel and Apple Silicon slices from separate source directories, strips local symbols and combines the slices into `Resources/DocumentTools/gs`. Both slices target macOS 13.0 or later. It does not run `make install` or write to a system package manager. `LUMAVIEW_DOCUMENT_BUILD` selects the intermediate build directory; `LUMAVIEW_DOCUMENT_JOBS` controls make parallelism (default 4). The optional argument `x86_64` or `arm64` builds only one architecture. The application build signs the copied executable together with the app.
+The script verifies the source archive, builds Intel and Apple Silicon slices from separate source directories, strips local symbols and combines the slices into `Resources/DocumentTools/gs`. Both slices target macOS Monterey 12.0 or later. It does not run `make install` or write to a system package manager. `LUMAVIEW_DOCUMENT_BUILD` selects the intermediate build directory; `LUMAVIEW_DOCUMENT_JOBS` controls make parallelism (default 4). The optional argument `x86_64` or `arm64` builds only one architecture. The application build signs the copied executable together with the app.
 
 The executable includes initialization code, bundled fonts, Adobe CMaps and ICC profiles in its internal `%rom%` filesystem. External default search paths are empty. Only the `pdfwrite` output device is enabled. Printing/CUPS, X11, GTK, fontconfig, D-Bus, Tesseract/OCR, dynamic drivers, external IJS and document extraction tools are disabled. All included decoder/color/font libraries are compiled from the corresponding source archive; dynamic linkage is limited to Apple system libraries. See the [official build documentation](https://ghostscript.readthedocs.io/en/gs10.08.0/Make.html) for the ROM filesystem and cross-compilation mechanisms.
 
@@ -57,4 +57,4 @@ LumaView runs jbig2dec 0.20 in a separate process. The unmodified source is in t
 
 Both standalone Finder extensions link jbig2dec 0.20 directly and are distributed under AGPL-3.0-or-later without warranty. This release includes their complete source and build scripts.
 
-[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.2/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

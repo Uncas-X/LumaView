@@ -53,7 +53,7 @@ if [[ -f "$PROJECT_ROOT/Sources/ThumbnailRequest.swift" ]]; then
   EXTRA_SOURCES+=("$PROJECT_ROOT/Sources/ThumbnailRequest.swift")
 fi
 if [[ -f "$TEST_BUILD_DIR/cancellable" ]]; then EXTRA_FLAGS+=(-D CANCELLABLE_THUMBNAILS); fi
-xcrun swiftc -swift-version 5 -target "${ARCH}-apple-macosx13.0" \
+xcrun swiftc -swift-version 5 -target "${ARCH}-apple-macosx12.0" \
   ${EXTRA_FLAGS[@]+"${EXTRA_FLAGS[@]}"} \
   -module-cache-path "$TEST_BUILD_DIR/module-cache" \
   -framework AppKit -framework QuartzCore -framework ImageIO -framework UniformTypeIdentifiers -framework AVFoundation \

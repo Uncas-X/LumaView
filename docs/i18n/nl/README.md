@@ -1,4 +1,4 @@
-# LumaView 1.8.1
+# LumaView 1.8.2
 
 <!-- doc-navigation:start -->
 [Documentatie](INDEX.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · [English](../en/README.md) · [日本語](../ja/README.md) · [한국어](../ko/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Türkçe](../tr/README.md) · **Nederlands** · [Polski](../pl/README.md)
@@ -7,9 +7,11 @@
 
 **[Download de macOS-app](https://github.com/Uncas-X/LumaView/releases/latest/download/LumaView-macOS.zip)** · [Versies en wijzigingsnotities](https://github.com/Uncas-X/LumaView/releases)
 
-Voor macOS 13+; hetzelfde pakket ondersteunt Intel en Apple Silicon. Pak de gedownloade ZIP uit en sleep `LumaView.app` naar ‘Apps’.
+Voor macOS Monterey 12.0+; hetzelfde pakket ondersteunt Intel en Apple Silicon. Pak de gedownloade ZIP uit en sleep `LumaView.app` naar ‘Apps’.
 
 Een native mediaviewer voor macOS, geïnspireerd op het snelle bekijken met Picasa Photo Viewer, met bladeren binnen dezelfde map, zoomen, slepen, draaien, filmstrip, volledig scherm en diavoorstelling. Versie 1.5 voegde audiohoezen en echte golfvormen, navigatie door documenten met meerdere pagina's, een bij zoomen opnieuw getekend vectorcanvas en meertalige instellingen toe die standaard het systeem volgen. De app heeft een eigen naam en oorspronkelijk pictogram; er wordt geen volledige overeenkomst met alle functies en interacties van de vroegere Picasa geclaimd.
+
+Vanaf versie 1.8.2 volstaat macOS Monterey 12.0 voor de app, de meegeleverde decoders en de Finder-extensies op Intel en Apple Silicon. Voor videominiaturen en het kopiëren van het huidige beeld wordt een asynchrone API gebruikt die beschikbaar is in Monterey.
 
 Vanaf versie 1.8.1 toont de Finder de eerste pagina van JBIG2-bestanden als miniatuur. Selecteer een bestand en druk op de spatiebalk om het te bekijken en door de pagina’s te bladeren. Blijft het oude symbool na installatie zichtbaar, log dan uit en weer in. Open `.jb2e`-bestanden die een extern woordenboek vereisen in LumaView.
 
@@ -21,7 +23,7 @@ De PSD / PSB-optimalisaties uit 1.7.1 blijven behouden: de filmstrip leest eerst
 
 ## Gebruik en installatie
 
-Vereist macOS 13 of nieuwer; ondersteunt Intel en Apple Silicon.
+Vereist macOS Monterey 12.0 of nieuwer; ondersteunt Intel en Apple Silicon.
 
 1. Download `LumaView-macOS.zip` via [Releases](https://github.com/Uncas-X/LumaView/releases), pak uit, sleep `LumaView.app` naar ‘Apps’ en open de app.
 2. Sleep afbeeldingen, video, audio of een map naar de app, of selecteer bestanden met `⌘O`. Eén geopend bestand toont de media in dezelfde map; een meervoudige selectie toont alleen die bestanden. Alleen het huidige mapniveau wordt doorzocht, niet de submappen.

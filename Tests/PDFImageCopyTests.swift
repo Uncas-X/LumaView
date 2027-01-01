@@ -116,6 +116,13 @@ struct PDFImageCopyTests {
         try check(try PDFImageCopy(url: blank, pageIndex: 0).image(at: CGPoint(x: 30, y: 40)) == nil, "vector shapes are not mislabeled as embedded images")
         let badResource = try fixture(root, "bad-resource", content: "/Missing Do q 0 0 0 0 0 0 cm /Im Do Q")
         try check(try PDFImageCopy(url: badResource, pageIndex: 0).image(at: CGPoint(x: 30, y: 40)) == nil, "missing resources and singular matrices fail safely")
+        let deepStack = try fixture(root, "deep-stack", content:
+            "q 80 0 0 60 10 20 cm /Im Do Q " + String(repeating: "q ", count: 129) +
+            String(repeating: "Q ", count: 129) + "q 50 0 0 30 120 20 cm /Im Do Q")
+        let aborted = try PDFImageCopy(url: deepStack, pageIndex: 0)
+        try check(aborted.image(at: CGPoint(x: 30, y: 40)) == nil &&
+                  aborted.image(at: CGPoint(x: 125, y: 30)) == nil,
+                  "an aborted scan discards previous images and ignores subsequent operators")
         let tooMany = try fixture(root, "operator-budget", content: String(repeating: "q Q ", count: 100_001) + "q 80 0 0 60 10 20 cm /Im Do Q")
         let budgetStart = ProcessInfo.processInfo.systemUptime
         try check(try PDFImageCopy(url: tooMany, pageIndex: 0).image(at: CGPoint(x: 30, y: 40)) == nil, "operator budget rejects incomplete image indexes")

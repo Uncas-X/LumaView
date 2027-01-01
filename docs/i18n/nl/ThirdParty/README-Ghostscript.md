@@ -28,7 +28,7 @@ Vereisten: macOS, Xcode Command Line Tools, meegeleverd bronarchief en standaard
 ./build.sh
 ```
 
-Het script verifieert het archief, bouwt Intel- en Apple Silicon-slices in aparte bronmappen, verwijdert lokale symbolen en combineert naar `Resources/DocumentTools/gs`. Beide richten zich op macOS 13.0 of later. Er wordt geen `make install` uitgevoerd en geen systeempakketbeheer gewijzigd. `LUMAVIEW_DOCUMENT_BUILD` kiest de tussenmap; `LUMAVIEW_DOCUMENT_JOBS` bepaalt make-parallellisme (standaard 4). Optioneel `x86_64` of `arm64` bouwt één architectuur. De appbuild ondertekent de gekopieerde executable samen met de app.
+Het script verifieert het archief, bouwt Intel- en Apple Silicon-slices in aparte bronmappen, verwijdert lokale symbolen en combineert naar `Resources/DocumentTools/gs`. Beide richten zich op macOS Monterey 12.0 of later. Er wordt geen `make install` uitgevoerd en geen systeempakketbeheer gewijzigd. `LUMAVIEW_DOCUMENT_BUILD` kiest de tussenmap; `LUMAVIEW_DOCUMENT_JOBS` bepaalt make-parallellisme (standaard 4). Optioneel `x86_64` of `arm64` bouwt één architectuur. De appbuild ondertekent de gekopieerde executable samen met de app.
 
 De executable bevat initialisatiecode, fonts, Adobe CMaps en ICC-profielen in het interne `%rom%`-bestandssysteem. Externe standaardzoekpaden zijn leeg. Alleen uitvoerapparaat `pdfwrite` is actief. Afdrukken/CUPS, X11, GTK, fontconfig, D-Bus, Tesseract/OCR, dynamische drivers, externe IJS en documentextractietools zijn uitgeschakeld. Alle decoder-/kleur-/fontbibliotheken komen uit het bijbehorende archief; dynamische koppeling beperkt zich tot Apple-systeembibliotheken. ROM en crosscompilatie staan in de [officiële bouwdocumentatie](https://ghostscript.readthedocs.io/en/gs10.08.0/Make.html).
 
@@ -57,4 +57,4 @@ LumaView voert jbig2dec 0.20 uit als een afzonderlijk proces. De ongewijzigde br
 
 Beide zelfstandige Finder-extensies zijn rechtstreeks gekoppeld aan jbig2dec 0.20 en worden zonder garantie verspreid onder AGPL-3.0-or-later. Deze versie bevat de volledige broncode en bouwscripts.
 
-[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.2/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

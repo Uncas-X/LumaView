@@ -44,4 +44,4 @@ Copyright (C) 2001-2023 Artifex Software, Inc.
 
 两个独立的 Finder 扩展直接链接 jbig2dec 0.20，均以 AGPL-3.0-or-later 发布，不提供担保。完整源码和构建脚本随本版提供。
 
-[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.2/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

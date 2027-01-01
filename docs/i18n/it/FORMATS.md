@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-Il catalogo dei formati LumaView 1.8.1 contiene 73 gruppi di scelte di immagini, vettori/documenti, video e audio. Viene utilizzato per individuare file e scegliere associazioni di apertura predefinite, non come elenco di compatibilità testato individualmente. I file con la stessa estensione possono contenere codifiche diverse; se si aprono dipende dal contenuto del file, dalle capacità del sistema e dai decoder in bundle.
+Il catalogo dei formati LumaView 1.8.2 contiene 73 gruppi di scelte di immagini, vettori/documenti, video e audio. Viene utilizzato per individuare file e scegliere associazioni di apertura predefinite, non come elenco di compatibilità testato individualmente. I file con la stessa estensione possono contenere codifiche diverse; se si aprono dipende dal contenuto del file, dalle capacità del sistema e dai decoder in bundle.
 
 ## Immagini
 

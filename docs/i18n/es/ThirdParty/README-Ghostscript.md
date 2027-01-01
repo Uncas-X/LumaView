@@ -28,7 +28,7 @@ Requisitos: macOS, herramientas de línea de comandos de Xcode, el archivo fuent
 ./build.sh
 ```
 
-El script verifica el archivo fuente, crea segmentos Intel y Apple Silicon a partir de directorios fuente separados, elimina los símbolos locales y combina los segmentos en `Resources/DocumentTools/gs`. Ambos sectores están destinados a macOS 13.0 o posterior. No ejecuta `make install` ni escribe en un administrador de paquetes del sistema. `LUMAVIEW_DOCUMENT_BUILD` selecciona el directorio de compilación intermedio; `LUMAVIEW_DOCUMENT_JOBS` controla el paralelismo de make (valor predeterminado: 4). El argumento opcional `x86_64` o `arm64` construye solo una arquitectura. La compilación de la aplicación firma el ejecutable copiado junto con la aplicación.
+El script verifica el archivo fuente, crea segmentos Intel y Apple Silicon a partir de directorios fuente separados, elimina los símbolos locales y combina los segmentos en `Resources/DocumentTools/gs`. Ambos sectores están destinados a macOS Monterey 12.0 o posterior. No ejecuta `make install` ni escribe en un administrador de paquetes del sistema. `LUMAVIEW_DOCUMENT_BUILD` selecciona el directorio de compilación intermedio; `LUMAVIEW_DOCUMENT_JOBS` controla el paralelismo de make (valor predeterminado: 4). El argumento opcional `x86_64` o `arm64` construye solo una arquitectura. La compilación de la aplicación firma el ejecutable copiado junto con la aplicación.
 
 El ejecutable incluye código de inicialización, fuentes empaquetadas, Adobe CMaps y perfiles ICC en su sistema de archivos interno `%rom%`. Las rutas de búsqueda externas predeterminadas están vacías. Sólo está habilitado el dispositivo de salida `pdfwrite`. La impresión/CUPS, X11, GTK, fontconfig, D-Bus, Tesseract/OCR, controladores dinámicos, IJS externo y herramientas de extracción de documentos están deshabilitados. Todas las bibliotecas de decodificadores/colores/fuentes incluidas se compilan a partir del archivo fuente correspondiente; El enlace dinámico está limitado a las bibliotecas del sistema Apple. Consulte la [documentación oficial de compilación](https://ghostscript.readthedocs.io/en/gs10.08.0/Make.html) para conocer el sistema de archivos ROM y los mecanismos de compilación cruzada.
 
@@ -57,4 +57,4 @@ LumaView ejecuta jbig2dec 0.20 en un proceso independiente. El código fuente si
 
 Las dos extensiones independientes del Finder se enlazan directamente con jbig2dec 0.20 y se distribuyen bajo AGPL-3.0-or-later sin garantía. Esta versión incluye todo su código fuente y los scripts de compilación.
 
-[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.2/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

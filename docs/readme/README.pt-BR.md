@@ -1,4 +1,4 @@
-# LumaView 1.8.1
+# LumaView 1.8.2
 
 <!-- doc-navigation:start -->
 [Documentação](../i18n/pt-BR/INDEX.md) · [简体中文](../i18n/zh-Hans/README.md) · [繁體中文](../i18n/zh-Hant/README.md) · [English](../i18n/en/README.md) · [日本語](../i18n/ja/README.md) · [한국어](../i18n/ko/README.md) · [Français](../i18n/fr/README.md) · [Deutsch](../i18n/de/README.md) · [Español](../i18n/es/README.md) · [Italiano](../i18n/it/README.md) · **Português (Brasil)** · [Русский](../i18n/ru/README.md) · [العربية](../i18n/ar/README.md) · [हिन्दी](../i18n/hi/README.md) · [Türkçe](../i18n/tr/README.md) · [Nederlands](../i18n/nl/README.md) · [Polski](../i18n/pl/README.md)
@@ -7,9 +7,11 @@
 
 **[Baixe o aplicativo macOS](https://github.com/Uncas-X/LumaView/releases/latest/download/LumaView-macOS.zip)** · [Versões e notas de versão](https://github.com/Uncas-X/LumaView/releases)
 
-Requer macOS 13+. O mesmo pacote suporta Intel e Apple Silicon. Extraia o ZIP baixado e arraste `LumaView.app` para Aplicativos para instalá-lo.
+Requer macOS Monterey 12.0+. O mesmo pacote suporta Intel e Apple Silicon. Extraia o ZIP baixado e arraste `LumaView.app` para Aplicativos para instalá-lo.
 
 Um visualizador de mídia nativo do macOS inspirado nos hábitos de visualização rápida do Picasa Photo Viewer, com navegação na mesma pasta, zoom, movimento panorâmico, rotação, faixa de miniaturas, tela inteira e apresentações de slides. A versão 1.5 adicionou capas de áudio e formas de onda reais, navegação em documentos de várias páginas, uma tela vetorial redesenhada no zoom atual e configurações de idioma que seguem o sistema por padrão. Ele usa um nome independente e um ícone original e não pretende reproduzir todos os recursos ou interações de lançamentos históricos do Picasa.
+
+A versão 1.8.2 reduz o requisito mínimo para macOS Monterey 12.0 no app, nos decodificadores integrados e nas extensões do Finder em Macs com Intel e Apple Silicon. As miniaturas de vídeo e a cópia do quadro atual usam uma API assíncrona disponível no Monterey.
 
 A versão 1.8.1 mostra a primeira página dos arquivos JBIG2 como miniatura no Finder. Selecione um arquivo e pressione a barra de espaço para pré-visualizá-lo e navegar pelas páginas. Se o ícone antigo persistir após a instalação, encerre a sessão e entre novamente. Abra no LumaView os arquivos `.jb2e` que exigem um dicionário externo.
 
@@ -21,7 +23,7 @@ As melhorias de visualização de PSD / PSB de 1.7.1 permanecem: a faixa de mini
 
 ## Uso e instalação
 
-Requer macOS 13 ou posterior, com suporte para Intel e Apple Silicon.
+Requer macOS Monterey 12.0 ou posterior, com suporte para Intel e Apple Silicon.
 
 1. Baixe `LumaView-macOS.zip` de [Releases](https://github.com/Uncas-X/LumaView/releases), extraia-o, arraste `LumaView.app` para Aplicativos e abra-o.
 2. Solte uma imagem, vídeo, arquivo de áudio ou pasta no aplicativo ou pressione `⌘O` para selecionar os arquivos. Abrir um arquivo lista a mídia na mesma pasta; selecionar vários arquivos navega nessa seleção. As verificações de pastas cobrem apenas o nível atual e não recorrem a subpastas.

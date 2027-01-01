@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-De formaatcatalogus van LumaView 1.8.1 bevat 73 groepen afbeeldingen, vectoren / documenten, video en audio. De catalogus dient voor bestandsherkenning en standaardapps, niet als afzonderlijk geteste compatibiliteitslijst. Dezelfde extensie kan andere coderingen bevatten; openen hangt af van inhoud, systeemmogelijkheden en ingebouwde decoders.
+De formaatcatalogus van LumaView 1.8.2 bevat 73 groepen afbeeldingen, vectoren / documenten, video en audio. De catalogus dient voor bestandsherkenning en standaardapps, niet als afzonderlijk geteste compatibiliteitslijst. Dezelfde extensie kan andere coderingen bevatten; openen hangt af van inhoud, systeemmogelijkheden en ingebouwde decoders.
 
 ## Afbeeldingen
 

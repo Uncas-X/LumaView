@@ -24,7 +24,7 @@ case "$MODE" in
   --host) ARCHITECTURES=("$(uname -m)") ;;
   -h|--help)
     echo "Usage: ./build.sh [--host]"
-    echo "Builds ../LumaView.app for Apple Silicon and Intel (macOS 13+)."
+    echo "Builds ../LumaView.app for Apple Silicon and Intel (macOS Monterey 12.0+)."
     echo "Use --host to compile only for the current Mac."
     echo "Set LUMAVIEW_TEST_BUILD=1 for an isolated test identity without file associations."
     exit 0
@@ -55,11 +55,12 @@ BINARIES=()
 for ARCH in "${ARCHITECTURES[@]}"; do
   BINARY_PATH="$BUILD_ROOT/LumaView-$ARCH"
   echo "Building LumaView for ${ARCH}..."
-  xcrun swiftc -swift-version 5 "$SWIFT_OPTIMIZATION" -sdk "$SDK_PATH" \
-    -target "$ARCH-apple-macosx13.0" \
+  # Relative input names keep #filePath in CLI fallbacks free of private build paths.
+  (cd "$SOURCE_ROOT" && xcrun swiftc -swift-version 5 "$SWIFT_OPTIMIZATION" -whole-module-optimization -sdk "$SDK_PATH" \
+    -target "$ARCH-apple-macosx12.0" \
     -module-cache-path "$BUILD_ROOT/swift-module-cache" \
     -framework AppKit -framework ImageIO -framework UniformTypeIdentifiers -framework AVFoundation \
-    "${SOURCES[@]}" -o "$BINARY_PATH"
+    Sources/*.swift -o "$BINARY_PATH")
   BINARIES+=("$BINARY_PATH")
 done
 
@@ -111,7 +112,8 @@ chmod +x "$APP_PATH/Contents/MacOS/LumaView"
 if [[ "$TEST_BUILD" == "0" ]]; then
   "$SOURCE_ROOT/tools/build-quicklook.sh" "$APP_PATH" "${ARCHITECTURES[@]}"
 fi
+python3 "$SOURCE_ROOT/tools/check-deployment.py" "$APP_PATH" "${ARCHITECTURES[@]}"
 codesign --force --sign - "$APP_PATH"
-codesign --verify --strict "$APP_PATH"
+codesign --verify --deep --strict "$APP_PATH"
 echo "Built: $APP_PATH"
 echo "Open with: open \"$APP_PATH\""

@@ -47,7 +47,7 @@ cat > "$TEST_APP/Contents/Info.plist" <<'PLIST'
 </dict></plist>
 PLIST
 ARCH="$(uname -m)"
-xcrun swiftc -swift-version 5 -target "${ARCH}-apple-macosx13.0" \
+xcrun swiftc -swift-version 5 -target "${ARCH}-apple-macosx12.0" \
   -module-cache-path "$TEST_BUILD_DIR/module-cache" \
   -framework AppKit -framework ImageIO -framework QuartzCore -framework AVFoundation \
   "$TEST_SOURCE_ROOT/Sources/Localization.swift" "$TEST_SOURCE_ROOT/Sources/ThumbnailRequest.swift" "$TEST_SOURCE_ROOT/Sources/JBIG2Document.swift" "$TEST_SOURCE_ROOT/Sources/PostScriptDocument.swift" "$TEST_SOURCE_ROOT/Sources/VectorRenderer.swift" \

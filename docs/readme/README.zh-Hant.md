@@ -1,4 +1,4 @@
-# LumaView 1.8.1
+# LumaView 1.8.2
 
 <!-- doc-navigation:start -->
 [文件目錄](../i18n/zh-Hant/INDEX.md) · [简体中文](../i18n/zh-Hans/README.md) · **繁體中文** · [English](../i18n/en/README.md) · [日本語](../i18n/ja/README.md) · [한국어](../i18n/ko/README.md) · [Français](../i18n/fr/README.md) · [Deutsch](../i18n/de/README.md) · [Español](../i18n/es/README.md) · [Italiano](../i18n/it/README.md) · [Português (Brasil)](../i18n/pt-BR/README.md) · [Русский](../i18n/ru/README.md) · [العربية](../i18n/ar/README.md) · [हिन्दी](../i18n/hi/README.md) · [Türkçe](../i18n/tr/README.md) · [Nederlands](../i18n/nl/README.md) · [Polski](../i18n/pl/README.md)
@@ -7,9 +7,11 @@
 
 **[下載 macOS 應用](https://github.com/Uncas-X/LumaView/releases/latest/download/LumaView-macOS.zip)** · [版本與更新說明](https://github.com/Uncas-X/LumaView/releases)
 
-支援 macOS 13+，同一個安裝包兼容 Intel 與 Apple Silicon。下載 ZIP 後解壓，將 `LumaView.app` 拖入“應用程式”即可安裝。
+支援 macOS Monterey 12.0+，同一個安裝包兼容 Intel 與 Apple Silicon。下載 ZIP 後解壓，將 `LumaView.app` 拖入“應用程式”即可安裝。
 
 一款 macOS 原生媒體查看器，以 Picasa Photo Viewer 的快捷看圖習慣為參考，支援同資料夾瀏覽、縮放、拖動、旋轉、膠片帶、全屏和幻燈片。1.5 加入音訊封面與真實波形、多頁文檔導航、隨縮放繪制的矢量畫布，以及預設跟隨系統的多語言設定。採用獨立名稱與原創圖標，不宣稱與歷史版 Picasa 的全部功能和交互完全一致。
+
+1.8.2 將最低系統版本降至 macOS Monterey 12.0。主程式、內建解碼工具和 Finder 延伸功能均提供 Intel 與 Apple Silicon 版本。影片縮圖和複製目前影格改用 Monterey 支援的非同步取幀方式。
 
 1.8.1 為 Finder 新增 JBIG2 首頁縮圖。選取檔案後按空白鍵即可快速查看，多頁檔案也能翻頁。若安裝後仍顯示舊圖示，請登出後再登入。需要外部字典的 `.jb2e` 請用 LumaView 開啟。
 
@@ -21,7 +23,7 @@
 
 ## 使用與安裝
 
-需要 macOS 13 或更新系統，支援 Intel 與 Apple Silicon。
+需要 macOS Monterey 12.0 或更新系統，支援 Intel 與 Apple Silicon。
 
 1. 從 [Releases](https://github.com/Uncas-X/LumaView/releases) 下載 `LumaView-macOS.zip`，解壓後將 `LumaView.app` 拖入“應用程式”資料夾並打開。
 2. 拖入圖片、影片、音訊或資料夾，也可以按 `⌘O` 選擇檔案。單獨打開一個檔案時會列出同資料夾的媒體，多選時瀏覽所選檔案。資料夾只掃描當前層，不遞歸掃描子資料夾。

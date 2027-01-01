@@ -383,9 +383,9 @@ final class VideoSession {
                         }
                     }
                     try Task.checkCancellation()
-                    let frame = try await generator.image(at: frameTime)
+                    let frame = try await generator.videoFrame(at: frameTime)
                     try Task.checkCancellation()
-                    result = .success(frame.image)
+                    result = .success(frame)
                 } catch {
                     guard !Task.isCancelled else { return }
                     result = .failure(error)

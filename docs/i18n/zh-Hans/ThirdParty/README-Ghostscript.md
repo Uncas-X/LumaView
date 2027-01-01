@@ -28,7 +28,7 @@ c20492bc8ebb96c87fa2e52a0926e1cda8cde95d66145e018ac713fed5da38cf
 ./build.sh
 ```
 
-脚本核验源码归档，分别在两个源码目录中构建 Intel 和 Apple Silicon 分片，移除本地符号，再合并为 `Resources/DocumentTools/gs`。两个分片均以 macOS 13.0 或更新版本为目标。它不执行 `make install`，也不写入系统包管理器。通过 `LUMAVIEW_DOCUMENT_BUILD` 指定中间构建目录，`LUMAVIEW_DOCUMENT_JOBS` 控制 make 并行度（默认 4）。可选参数 `x86_64` 或 `arm64` 只构建单一架构。应用构建会连同应用一起签署复制进去的可执行文件。
+脚本核验源码归档，分别在两个源码目录中构建 Intel 和 Apple Silicon 分片，移除本地符号，再合并为 `Resources/DocumentTools/gs`。两个分片均以 macOS Monterey 12.0 或更新版本为目标。它不执行 `make install`，也不写入系统包管理器。通过 `LUMAVIEW_DOCUMENT_BUILD` 指定中间构建目录，`LUMAVIEW_DOCUMENT_JOBS` 控制 make 并行度（默认 4）。可选参数 `x86_64` 或 `arm64` 只构建单一架构。应用构建会连同应用一起签署复制进去的可执行文件。
 
 可执行文件把初始化代码、随附字体、Adobe CMap 和 ICC 配置内置在 `%rom%` 文件系统中。外部默认搜索路径为空。只启用 `pdfwrite` 输出设备。打印/CUPS、X11、GTK、fontconfig、D-Bus、Tesseract/OCR、动态驱动、外部 IJS 和文档提取工具均已禁用。所有随附的解码、颜色与字体库均从对应源码归档编译；动态链接仅限 Apple 系统库。ROM 文件系统及交叉编译机制见[官方构建文档](https://ghostscript.readthedocs.io/en/gs10.08.0/Make.html)。
 
@@ -57,4 +57,4 @@ LumaView 启动解释器时使用 `-dSAFER`、指定输入与输出文件、专�
 
 两个独立的 Finder 扩展直接链接 jbig2dec 0.20，均以 AGPL-3.0-or-later 发布，不提供担保。完整源码和构建脚本随本版提供。
 
-[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.2/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

@@ -5,7 +5,7 @@ source "$PROJECT_ROOT/tools/work-paths.sh"
 TEST_BUILD_DIR="$(mktemp -d "$LUMAVIEW_WORK_ROOT/tmp/lumaview-photoshop-tests.XXXXXX")"
 trap 'rm -rf "$TEST_BUILD_DIR"' EXIT
 python3 "$PROJECT_ROOT/Tests/make-photoshop-fixtures.py" "$TEST_BUILD_DIR/fixtures"
-xcrun swiftc -swift-version 5 -Onone -target "$(uname -m)-apple-macosx13.0" \
+xcrun swiftc -swift-version 5 -Onone -target "$(uname -m)-apple-macosx12.0" \
   -module-cache-path "$TEST_BUILD_DIR/module-cache" -framework AppKit -framework ImageIO -framework AVFoundation -framework UniformTypeIdentifiers \
   "$PROJECT_ROOT/Sources/Localization.swift" "$PROJECT_ROOT/Sources/AudioWaveform.swift" \
   "$PROJECT_ROOT/Sources/AudioArtwork.swift" "$PROJECT_ROOT/Sources/MediaFormats.swift" \

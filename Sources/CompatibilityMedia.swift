@@ -3,6 +3,27 @@ import AVFoundation
 import CryptoKit
 import Darwin
 
+extension AVAssetImageGenerator {
+    // The single-time async image(at:) API requires Ventura. Requesting one
+    // time through the batch API also works on Monterey and stays cancellable.
+    func videoFrame(at time: CMTime) async throws -> CGImage {
+        try Task.checkCancellation()
+        return try await withCheckedThrowingContinuation { continuation in
+            generateCGImagesAsynchronously(forTimes: [NSValue(time: time)]) { _, image, _, result, error in
+                if result == .succeeded, let image {
+                    continuation.resume(returning: image)
+                } else if result == .cancelled {
+                    continuation.resume(throwing: CancellationError())
+                } else {
+                    continuation.resume(throwing: error ?? CompatibilityMediaError.unreadable)
+                }
+            }
+            // Cancellation may have raced with registering the request.
+            if Task.isCancelled { cancelAllCGImageGeneration() }
+        }
+    }
+}
+
 enum CompatibilityMediaError: LocalizedError {
     case toolsUnavailable, unreadable, noMedia, invalidOutput, timedOut, insufficientSpace
     case conversionFailed(String)

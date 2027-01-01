@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-LumaView 1.8.1 biçim kataloğunda görüntü, vektör / belge, video ve ses için 73 grup vardır. Katalog dosya bulma ve varsayılan açma seçimi içindir, tek tek sınanmış uyumluluk listesi değildir. Aynı uzantı farklı kodlamalar taşıyabilir; açılabilirlik içerik, sistem yetenekleri ve yerleşik çözücülere bağlıdır.
+LumaView 1.8.2 biçim kataloğunda görüntü, vektör / belge, video ve ses için 73 grup vardır. Katalog dosya bulma ve varsayılan açma seçimi içindir, tek tek sınanmış uyumluluk listesi değildir. Aynı uzantı farklı kodlamalar taşıyabilir; açılabilirlik içerik, sistem yetenekleri ve yerleşik çözücülere bağlıdır.
 
 ## Görüntüler
 

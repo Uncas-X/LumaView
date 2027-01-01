@@ -369,8 +369,22 @@ final class ViewerController: NSWindowController, NSWindowDelegate, NSMenuItemVa
         label.font = .systemFont(ofSize: size, weight: weight); label.textColor = color
         label.lineBreakMode = .byTruncatingMiddle
     }
+    // Keep controls visible on older SF Symbols catalogs.
+    private func toolbarIcon(_ symbol: String, label: String) -> NSImage? {
+        if let icon = NSImage(systemSymbolName: symbol, accessibilityDescription: label) { return icon }
+        let fallback: String
+        switch symbol {
+        case "play.rectangle.on.rectangle": fallback = "play.rectangle"
+        case "stop.rectangle": fallback = "stop.fill"
+        case "circle.lefthalf.filled": fallback = "circle.lefthalf.fill"
+        case "arrow.up.left.and.arrow.down.right.rectangle": fallback = "arrow.up.left.and.arrow.down.right"
+        default: return nil
+        }
+        return NSImage(systemSymbolName: fallback, accessibilityDescription: label)
+    }
+
     @discardableResult private func button(_ id: String, symbol: String, tip: String, target: NSView, action: Selector) -> NSButton {
-        let b = NSButton(image: NSImage(systemSymbolName: symbol, accessibilityDescription: L10n.tr(tip)) ?? NSImage(), target: self, action: action)
+        let b = NSButton(image: toolbarIcon(symbol, label: L10n.tr(tip)) ?? NSImage(), target: self, action: action)
         b.isBordered = false; b.bezelStyle = .regularSquare; b.contentTintColor = NSColor(white: 0.92, alpha: 1)
         buttonTooltipKeys[id] = tip
         b.toolTip = L10n.tr(tip); b.setAccessibilityLabel(L10n.tr(tip)); b.imageScaling = .scaleProportionallyDown
@@ -850,7 +864,7 @@ final class ViewerController: NSWindowController, NSWindowDelegate, NSMenuItemVa
         buttons["mediaPlay"]?.isEnabled = videoPrepared
         buttons["mediaStop"]?.isEnabled = videoPrepared
         let slideshowLabel = L10n.tr(isPlaying ? "停止幻灯片 / 连续播放" : "开始幻灯片 / 连续播放")
-        buttons["play"]?.image = NSImage(systemSymbolName: isPlaying ? "stop.rectangle" : "play.rectangle.on.rectangle", accessibilityDescription: slideshowLabel)
+        buttons["play"]?.image = toolbarIcon(isPlaying ? "stop.rectangle" : "play.rectangle.on.rectangle", label: slideshowLabel)
         buttons["play"]?.toolTip = slideshowLabel + " ⌘4"
         buttons["play"]?.setAccessibilityLabel(slideshowLabel)
         buttons["play"]?.contentTintColor = isPlaying ? .systemOrange : .white

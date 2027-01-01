@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-LumaView değiştirilmemiş FFmpeg 9.0.2 ve ffprobe'u ayrı yerel süreçler olarak çağırır. macOS 13 hedefiyle Intel ve Apple Silicon için kaynaktan derlenmiştir. AV1 çözmek için statik bağlı dav1d 1.5.3 ve yalnız sistem dinamik kitaplıklarını kullanırlar. Çalışırken Homebrew veya VLC gerekmez.
+LumaView değiştirilmemiş FFmpeg 9.0.2 ve ffprobe'u ayrı yerel süreçler olarak çağırır. macOS Monterey 12.0 hedefiyle Intel ve Apple Silicon için kaynaktan derlenmiştir. AV1 çözmek için statik bağlı dav1d 1.5.3 ve yalnız sistem dinamik kitaplıklarını kullanırlar. Çalışırken Homebrew veya VLC gerekmez.
 
 FFmpeg `--enable-gpl` veya `--enable-nonfree` olmadan LGPL 2.1 veya sonrası için yapılandırılır. dav1d BSD 2-Clause lisanslıdır. Tam lisans bildirimleri `Resources/ThirdPartyNotices` içindedir ve uygulama paketine kopyalanır. Tam eşleşen, değiştirilmemiş kaynak arşivleri SHA-256 değerleriyle `sources/` içindedir. Tüm yapılandırma seçenekleri ve adımlar `tools/build-media-tools.sh` içindedir. LumaView bu ayrı araçları değiştirme/değiştirilmiş olanla değiştirme veya böyle değişiklikleri ayıklamak için gereken tersine mühendisliğe ek kısıtlama getirmez.
 

@@ -1,4 +1,4 @@
-# LumaView 1.8.1
+# LumaView 1.8.2
 
 <!-- doc-navigation:start -->
 [Belgeler](INDEX.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · [English](../en/README.md) · [日本語](../ja/README.md) · [한국어](../ko/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · **Türkçe** · [Nederlands](../nl/README.md) · [Polski](../pl/README.md)
@@ -7,9 +7,11 @@
 
 **[macOS uygulamasını indir](https://github.com/Uncas-X/LumaView/releases/latest/download/LumaView-macOS.zip)** · [Sürümler ve değişiklikler](https://github.com/Uncas-X/LumaView/releases)
 
-macOS 13+ gerekir; aynı paket Intel ve Apple Silicon ile uyumludur. ZIP'i indirip açın, ardından `LumaView.app` dosyasını Uygulamalar'a sürükleyin.
+macOS Monterey 12.0+ gerekir; aynı paket Intel ve Apple Silicon ile uyumludur. ZIP'i indirip açın, ardından `LumaView.app` dosyasını Uygulamalar'a sürükleyin.
 
 Picasa Photo Viewer'ın hızlı görüntüleme alışkanlıklarından esinlenen yerel bir macOS medya görüntüleyicisi: aynı klasörde gezinme, yakınlaştırma, sürükleme, döndürme, film şeridi, tam ekran ve slayt gösterisi sunar. 1.5; ses kapakları ve gerçek dalga biçimleri, çok sayfalı belge gezintisi, ölçeğe göre yeniden çizilen vektör tuvali ve varsayılan olarak sistemi izleyen çok dilli ayarlar ekledi. Kendi adı ve özgün simgesi kullanılır; eski Picasa'nın tüm işlev ve etkileşimleriyle birebir aynı olduğu ileri sürülmez.
+
+1.8.2 sürümünde Intel ve Apple Silicon için uygulamanın, yerleşik kod çözücülerin ve Finder genişletmelerinin en düşük sistem gereksinimi macOS Monterey 12.0’a indirildi. Video küçük resimleri ve geçerli kareyi kopyalama işlevi artık Monterey’de bulunan eşzamansız bir API kullanıyor.
 
 1.8.1 sürümünde Finder, JBIG2 dosyalarının ilk sayfasını küçük resim olarak gösterir. Dosyayı seçip boşluk tuşuna basarak önizlemede sayfalar arasında gezinebilirsiniz. Kurulumdan sonra eski simge görünmeye devam ederse oturumu kapatıp yeniden açın. Harici sözlük gerektiren `.jb2e` dosyalarını LumaView’da açın.
 
@@ -21,7 +23,7 @@ Picasa Photo Viewer'ın hızlı görüntüleme alışkanlıklarından esinlenen 
 
 ## Kullanım ve kurulum
 
-macOS 13 veya sonrası gerekir; Intel ve Apple Silicon desteklenir.
+macOS Monterey 12.0 veya sonrası gerekir; Intel ve Apple Silicon desteklenir.
 
 1. [Releases](https://github.com/Uncas-X/LumaView/releases) üzerinden `LumaView-macOS.zip` dosyasını indirip açın; `LumaView.app` dosyasını Uygulamalar'a sürükleyip çalıştırın.
 2. Görüntü, video, ses veya klasör sürükleyin ya da `⌘O` ile dosya seçin. Tek dosya açılınca aynı klasördeki medyalar listelenir; çoklu seçimde yalnız seçilen dosyalarda gezinilir. Klasörün yalnız mevcut düzeyi taranır, alt klasörlere inilmez.

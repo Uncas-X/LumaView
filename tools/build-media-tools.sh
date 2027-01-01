@@ -2,7 +2,7 @@
 set -euo pipefail
 SOURCE_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$SOURCE_ROOT/tools/work-paths.sh"
-MEDIA_BUILD="${LUMAVIEW_MEDIA_BUILD:-$LUMAVIEW_WORK_ROOT/media-build-source}"
+MEDIA_BUILD="${LUMAVIEW_MEDIA_BUILD:-$LUMAVIEW_WORK_ROOT/media-build-source-12.0}"
 MEDIA_PYTHON="${LUMAVIEW_PYTHON:-python3}"
 MEDIA_ARCH="${1:-universal}"
 if [[ "$MEDIA_ARCH" == universal ]]; then
@@ -11,6 +11,7 @@ if [[ "$MEDIA_ARCH" == universal ]]; then
   mkdir -p "$SOURCE_ROOT/Resources/MediaTools"
   for TOOL in ffmpeg ffprobe; do
     xcrun lipo -create "$MEDIA_BUILD/ffmpeg-x86_64/$TOOL" "$MEDIA_BUILD/ffmpeg-arm64/$TOOL" -output "$SOURCE_ROOT/Resources/MediaTools/$TOOL"
+    codesign --force --sign - "$SOURCE_ROOT/Resources/MediaTools/$TOOL"
   done
   exit 0
 fi
@@ -37,8 +38,8 @@ endian = 'little'
 [properties]
 needs_exe_wrapper = true
 [built-in options]
-c_args = ['-arch', '$MEDIA_ARCH', '-mmacosx-version-min=13.0']
-c_link_args = ['-arch', '$MEDIA_ARCH', '-mmacosx-version-min=13.0']
+c_args = ['-arch', '$MEDIA_ARCH', '-mmacosx-version-min=12.0']
+c_link_args = ['-arch', '$MEDIA_ARCH', '-mmacosx-version-min=12.0']
 EOF
 "$MEDIA_PYTHON" -m mesonbuild.mesonmain setup "$MEDIA_BUILD/dav1d-$MEDIA_ARCH" "$MEDIA_BUILD/src/dav1d-1.5.3" \
   --prefix "$MEDIA_PREFIX" --cross-file "$MEDIA_BUILD/cross-$MEDIA_ARCH.ini" --buildtype release \
@@ -60,10 +61,10 @@ EOF
 chmod +x "$MEDIA_BUILD/pkg-config-$MEDIA_ARCH"
 cd "$MEDIA_BUILD/ffmpeg-$MEDIA_ARCH"
 "$MEDIA_BUILD/src/ffmpeg-9.0.2/configure" \
-  --prefix="$MEDIA_PREFIX" --cc='xcrun clang' --arch="$MEDIA_CPU" --target-os=darwin --enable-cross-compile \
-  --extra-cflags="-arch $MEDIA_ARCH -mmacosx-version-min=13.0" \
-  --extra-ldflags="-arch $MEDIA_ARCH -mmacosx-version-min=13.0" \
-  --pkg-config="$MEDIA_BUILD/pkg-config-$MEDIA_ARCH" --pkg-config-flags=--static \
+  --prefix=/lumaview-media-tools --cc='xcrun clang' --arch="$MEDIA_CPU" --target-os=darwin --enable-cross-compile \
+  --extra-cflags="-arch $MEDIA_ARCH -mmacosx-version-min=12.0" \
+  --extra-ldflags="-arch $MEDIA_ARCH -mmacosx-version-min=12.0" \
+  --pkg-config="../pkg-config-$MEDIA_ARCH" --pkg-config-flags=--static \
   --disable-autodetect --disable-doc --disable-debug --disable-shared --enable-static --enable-small \
   --disable-ffplay --disable-avdevice --disable-network --disable-protocols --enable-protocol=file,pipe \
   --disable-x86asm --enable-libdav1d --enable-videotoolbox --enable-audiotoolbox \

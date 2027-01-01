@@ -1,4 +1,4 @@
-# LumaView 1.8.1
+# LumaView 1.8.2
 
 <!-- doc-navigation:start -->
 [Documentation](../i18n/fr/INDEX.md) · [简体中文](../i18n/zh-Hans/README.md) · [繁體中文](../i18n/zh-Hant/README.md) · [English](../i18n/en/README.md) · [日本語](../i18n/ja/README.md) · [한국어](../i18n/ko/README.md) · **Français** · [Deutsch](../i18n/de/README.md) · [Español](../i18n/es/README.md) · [Italiano](../i18n/it/README.md) · [Português (Brasil)](../i18n/pt-BR/README.md) · [Русский](../i18n/ru/README.md) · [العربية](../i18n/ar/README.md) · [हिन्दी](../i18n/hi/README.md) · [Türkçe](../i18n/tr/README.md) · [Nederlands](../i18n/nl/README.md) · [Polski](../i18n/pl/README.md)
@@ -7,9 +7,11 @@
 
 **[Télécharger l’application macOS](https://github.com/Uncas-X/LumaView/releases/latest/download/LumaView-macOS.zip)** · [Versions et notes de mise à jour](https://github.com/Uncas-X/LumaView/releases)
 
-Compatible avec macOS 13+ ; le même paquet prend en charge Intel et Apple Silicon. Décompressez le ZIP téléchargé et faites glisser `LumaView.app` dans « Applications » pour l’installer.
+Compatible avec macOS Monterey 12.0+ ; le même paquet prend en charge Intel et Apple Silicon. Décompressez le ZIP téléchargé et faites glisser `LumaView.app` dans « Applications » pour l’installer.
 
 Visionneuse multimédia native pour macOS, inspirée des habitudes de consultation rapide de Picasa Photo Viewer : navigation dans un dossier, zoom, déplacement, rotation, bande de vignettes, plein écran et diaporama. La version 1.5 ajoute les pochettes et formes d’onde audio réelles, la navigation dans les documents multipages, un canevas vectoriel redessiné au niveau de zoom courant et des langues d’interface qui suivent le système par défaut. Son nom et son icône sont originaux ; elle ne prétend pas reproduire toutes les fonctions et interactions du Picasa historique.
+
+Avec la version 1.8.2, l’application, les décodeurs intégrés et les extensions du Finder nécessitent au minimum macOS Monterey 12.0 sur Intel et Apple Silicon. La création des vignettes vidéo et la copie de l’image en cours utilisent désormais une API asynchrone disponible sous Monterey.
 
 La version 1.8.1 affiche la première page des fichiers JBIG2 en vignette dans le Finder. Sélectionnez un fichier et appuyez sur Espace pour le prévisualiser et parcourir ses pages. Si l’ancienne icône persiste après l’installation, fermez puis rouvrez votre session. Ouvrez les fichiers `.jb2e` nécessitant un dictionnaire externe dans LumaView.
 
@@ -21,7 +23,7 @@ Les optimisations PSD / PSB de la version 1.7.1 sont conservées : la bande de v
 
 ## Utilisation et installation
 
-Nécessite macOS 13 ou version ultérieure, sur Intel ou Apple Silicon.
+Nécessite macOS Monterey 12.0 ou version ultérieure, sur Intel ou Apple Silicon.
 
 1. Téléchargez `LumaView-macOS.zip` depuis [Releases](https://github.com/Uncas-X/LumaView/releases), décompressez-le, faites glisser `LumaView.app` dans « Applications », puis ouvrez-la.
 2. Déposez des images, vidéos, fichiers audio ou dossiers, ou sélectionnez-les avec `⌘O`. L’ouverture d’un seul fichier affiche les médias du même dossier ; une sélection multiple limite la navigation aux fichiers choisis. Seul le niveau courant du dossier est parcouru, sans exploration récursive des sous-dossiers.

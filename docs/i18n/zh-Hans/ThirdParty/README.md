@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-LumaView 将未经修改的 FFmpeg 9.0.2 和 ffprobe 作为独立本地进程调用。它们由源码构建为 Intel 与 Apple Silicon 通用版本，最低支持 macOS 13；AV1 解码使用静态链接的 dav1d 1.5.3，动态库仅依赖系统组件。运行时不需要 Homebrew 或 VLC。
+LumaView 将未经修改的 FFmpeg 9.0.2 和 ffprobe 作为独立本地进程调用。它们由源码构建为 Intel 与 Apple Silicon 通用版本，最低支持 macOS Monterey 12.0；AV1 解码使用静态链接的 dav1d 1.5.3，动态库仅依赖系统组件。运行时不需要 Homebrew 或 VLC。
 
 FFmpeg 按 LGPL 2.1 或更新版本配置，未启用 `--enable-gpl` 或 `--enable-nonfree`。dav1d 使用 BSD 2-Clause 许可证。完整许可证位于 `Resources/ThirdPartyNotices`，并被复制进应用包。`sources/` 中包含准确对应、未经修改的源码归档及其 SHA-256 校验值。全部配置参数和构建步骤见 `tools/build-media-tools.sh`。LumaView 不对修改或替换这些独立工具、或为调试此类修改所需的逆向工程施加额外限制。
 

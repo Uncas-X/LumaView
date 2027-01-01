@@ -1,4 +1,4 @@
-# LumaView 1.8.1
+# LumaView 1.8.2
 
 <!-- doc-navigation:start -->
 [문서 목록](../i18n/ko/INDEX.md) · [简体中文](../i18n/zh-Hans/README.md) · [繁體中文](../i18n/zh-Hant/README.md) · [English](../i18n/en/README.md) · [日本語](../i18n/ja/README.md) · **한국어** · [Français](../i18n/fr/README.md) · [Deutsch](../i18n/de/README.md) · [Español](../i18n/es/README.md) · [Italiano](../i18n/it/README.md) · [Português (Brasil)](../i18n/pt-BR/README.md) · [Русский](../i18n/ru/README.md) · [العربية](../i18n/ar/README.md) · [हिन्दी](../i18n/hi/README.md) · [Türkçe](../i18n/tr/README.md) · [Nederlands](../i18n/nl/README.md) · [Polski](../i18n/pl/README.md)
@@ -7,9 +7,11 @@
 
 **[macOS 앱 다운로드](https://github.com/Uncas-X/LumaView/releases/latest/download/LumaView-macOS.zip)** · [버전 및 업데이트 안내](https://github.com/Uncas-X/LumaView/releases)
 
-macOS 13+를 지원하며 하나의 패키지로 Intel과 Apple Silicon에서 실행됩니다. ZIP을 내려받아 압축을 풀고 `LumaView.app`을 “응용 프로그램”으로 드래그하면 설치됩니다.
+macOS Monterey 12.0+를 지원하며 하나의 패키지로 Intel과 Apple Silicon에서 실행됩니다. ZIP을 내려받아 압축을 풀고 `LumaView.app`을 “응용 프로그램”으로 드래그하면 설치됩니다.
 
 Picasa Photo Viewer의 빠른 보기 방식을 참고한 macOS 네이티브 미디어 뷰어입니다. 같은 폴더 탐색, 확대·축소, 드래그, 회전, 필름스트립, 전체 화면과 슬라이드쇼를 지원합니다. 1.5에서는 오디오 표지와 실제 샘플 기반 파형, 다중 페이지 문서 탐색, 확대율에 맞춰 그리는 벡터 캔버스, 기본적으로 시스템을 따르는 다국어 설정을 추가했습니다. 독립적인 이름과 자체 아이콘을 사용하며 과거 Picasa의 모든 기능과 조작이 완전히 같다고 주장하지 않습니다.
+
+1.8.2에서는 Intel과 Apple Silicon 모두에서 앱, 내장 디코더 및 Finder 확장의 최소 시스템 버전을 macOS Monterey 12.0으로 낮췄습니다. 동영상 축소판 생성과 현재 프레임 복사에는 Monterey에서 지원하는 비동기 API를 사용합니다.
 
 1.8.1부터 Finder에 JBIG2 첫 페이지의 축소판이 표시됩니다. 파일을 선택하고 스페이스 바를 누르면 미리보기에서 페이지를 넘길 수 있습니다. 설치 후 이전 아이콘이 계속 보이면 로그아웃한 후 다시 로그인하세요. 외부 사전이 필요한 `.jb2e` 파일은 LumaView에서 여세요.
 
@@ -21,7 +23,7 @@ Picasa Photo Viewer의 빠른 보기 방식을 참고한 macOS 네이티브 미�
 
 ## 사용 및 설치
 
-macOS 13 이상이 필요하며 Intel과 Apple Silicon을 지원합니다.
+macOS Monterey 12.0 이상이 필요하며 Intel과 Apple Silicon을 지원합니다.
 
 1. [Releases](https://github.com/Uncas-X/LumaView/releases)에서 `LumaView-macOS.zip`을 내려받아 풀고 `LumaView.app`을 “응용 프로그램” 폴더로 옮겨 실행합니다.
 2. 이미지, 비디오, 오디오 또는 폴더를 드래그하거나 `⌘O`로 파일을 선택합니다. 하나의 파일을 열면 같은 폴더의 미디어를 나열하고, 여러 파일을 선택하면 선택한 파일을 탐색합니다. 폴더는 바로 아래 항목만 검색하며 하위 폴더를 재귀 검색하지 않습니다.

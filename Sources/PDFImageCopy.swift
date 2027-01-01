@@ -1,5 +1,6 @@
 import Foundation
 import CoreGraphics
+import Darwin
 import ImageIO
 
 /// Finds actual raster image paints in a PDF page. Coordinates match DocumentPage:
@@ -194,15 +195,33 @@ final class PDFImageCopy {
         abs(t.a * t.d - t.b * t.c) > 1e-12
     }
 
+    // Monterey lacks CGPDFScannerStop, which some newer SDKs declare without
+    // an availability annotation. Never require it at load time. On older
+    // systems ignore subsequent callbacks and discard all partial results.
+    private typealias StopScanner = @convention(c) (CGPDFScannerRef) -> Void
+    private static let stopScanner: StopScanner? = {
+        let defaultHandle = UnsafeMutableRawPointer(bitPattern: -2) // Darwin RTLD_DEFAULT
+        guard let symbol = dlsym(defaultHandle, "CGPDFScannerStop") else { return nil }
+        return unsafeBitCast(symbol, to: StopScanner.self)
+    }()
+
+    private func abortScan(_ scanner: CGPDFScannerRef) {
+        scanFailed = true
+        Self.stopScanner?(scanner)
+    }
+
     private static func state(_ scanner: CGPDFScannerRef, _ info: UnsafeMutableRawPointer?) -> ScannerState? {
         guard let info else { return nil }
         let state = Unmanaged<ScannerState>.fromOpaque(info).takeUnretainedValue()
+        guard !state.owner.scanFailed else {
+            stopScanner?(scanner)
+            return nil
+        }
         state.owner.remainingOperators -= 1
-        guard !state.owner.scanFailed, state.owner.remainingOperators > 0,
+        guard state.owner.remainingOperators > 0,
               ProcessInfo.processInfo.systemUptime < state.owner.scanDeadline,
               state.graphics.clips.count < 1024 else {
-            state.owner.scanFailed = true
-            CGPDFScannerStop(scanner)
+            state.owner.abortScan(scanner)
             return nil
         }
         return state
@@ -229,7 +248,7 @@ final class PDFImageCopy {
         defer { CGPDFOperatorTableRelease(table) }
         CGPDFOperatorTableSetCallback(table, "q") { scanner, info in
             guard let s = PDFImageCopy.state(scanner, info) else { return }
-            guard s.saved.count < 128 else { s.owner.scanFailed = true; CGPDFScannerStop(scanner); return }
+            guard s.saved.count < 128 else { s.owner.abortScan(scanner); return }
             s.saved.append(s.graphics)
         }
         CGPDFOperatorTableSetCallback(table, "Q") { scanner, info in
@@ -239,7 +258,7 @@ final class PDFImageCopy {
         CGPDFOperatorTableSetCallback(table, "cm") { scanner, info in
             guard let s = PDFImageCopy.state(scanner, info), let n = PDFImageCopy.numbers(scanner, 6) else { return }
             let transform = CGAffineTransform(a: n[0], b: n[1], c: n[2], d: n[3], tx: n[4], ty: n[5]).concatenating(s.graphics.transform)
-            guard PDFImageCopy.finite(transform) else { s.owner.scanFailed = true; CGPDFScannerStop(scanner); return }
+            guard PDFImageCopy.finite(transform) else { s.owner.abortScan(scanner); return }
             s.graphics.transform = transform
         }
         CGPDFOperatorTableSetCallback(table, "Do") { scanner, info in

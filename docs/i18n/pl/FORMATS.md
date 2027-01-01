@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-Katalog LumaView 1.8.1 zawiera 73 grupy obrazów, wektorów / dokumentów, filmów i dźwięków. Służy do wykrywania plików i wyboru domyślnej aplikacji, nie jest listą osobno zweryfikowanej zgodności. Identyczne rozszerzenia mogą zawierać różne kodowania; otwarcie zależy od treści, systemu i wbudowanych dekoderów.
+Katalog LumaView 1.8.2 zawiera 73 grupy obrazów, wektorów / dokumentów, filmów i dźwięków. Służy do wykrywania plików i wyboru domyślnej aplikacji, nie jest listą osobno zweryfikowanej zgodności. Identyczne rozszerzenia mogą zawierać różne kodowania; otwarcie zależy od treści, systemu i wbudowanych dekoderów.
 
 ## Obrazy
 

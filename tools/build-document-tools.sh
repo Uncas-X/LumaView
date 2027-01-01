@@ -3,7 +3,7 @@
 set -euo pipefail
 SOURCE_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$SOURCE_ROOT/tools/work-paths.sh"
-DOCUMENT_BUILD="${LUMAVIEW_DOCUMENT_BUILD:-$LUMAVIEW_WORK_ROOT/document-tools-build}"
+DOCUMENT_BUILD="${LUMAVIEW_DOCUMENT_BUILD:-$LUMAVIEW_WORK_ROOT/document-tools-build-12.0}"
 DOCUMENT_ARCH="${1:-universal}"
 DOCUMENT_JOBS="${LUMAVIEW_DOCUMENT_JOBS:-4}"
 DOCUMENT_VERSION=10.08.0
@@ -52,12 +52,12 @@ cd "$DOCUMENT_SOURCE"
 # The supplied macOS architecture header supports both Intel and Apple Silicon.
 # Auxiliary generators run on the build Mac, including when cross compiling.
 CC='xcrun clang' CXX='xcrun clang++' \
-  CFLAGS="-O2 -arch $DOCUMENT_ARCH -mmacosx-version-min=13.0" \
-  CXXFLAGS="-O2 -arch $DOCUMENT_ARCH -mmacosx-version-min=13.0" \
-  LDFLAGS="-arch $DOCUMENT_ARCH -mmacosx-version-min=13.0" \
+  CFLAGS="-O2 -arch $DOCUMENT_ARCH -mmacosx-version-min=12.0" \
+  CXXFLAGS="-O2 -arch $DOCUMENT_ARCH -mmacosx-version-min=12.0" \
+  LDFLAGS="-arch $DOCUMENT_ARCH -mmacosx-version-min=12.0" \
   CCAUX='xcrun clang' \
-  CFLAGSAUX="-O2 -arch $DOCUMENT_NATIVE_ARCH -mmacosx-version-min=13.0" \
-  LDFLAGSAUX="-arch $DOCUMENT_NATIVE_ARCH -mmacosx-version-min=13.0" \
+  CFLAGSAUX="-O2 -arch $DOCUMENT_NATIVE_ARCH -mmacosx-version-min=12.0" \
+  LDFLAGSAUX="-arch $DOCUMENT_NATIVE_ARCH -mmacosx-version-min=12.0" \
   PKG_CONFIG=/usr/bin/false ./configure \
   --prefix=/lumaview-document-tools \
   --build="$DOCUMENT_BUILD_HOST" --host="$DOCUMENT_HOST" \

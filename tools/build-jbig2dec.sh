@@ -17,7 +17,7 @@ SOURCES=(jbig2.c jbig2_arith.c jbig2_arith_iaid.c jbig2_arith_int.c jbig2_generi
     jbig2_page.c jbig2_refinement.c jbig2_segment.c jbig2_symbol_dict.c jbig2_text.c
     jbig2_image_pbm.c jbig2dec.c sha1.c)
 for ARCH in x86_64 arm64; do
-    xcrun clang -O2 -DHAVE_GETOPT_H -target "$ARCH-apple-macosx13.0" \
+    xcrun clang -O2 -DHAVE_GETOPT_H -target "$ARCH-apple-macosx12.0" \
         "${SOURCES[@]}" -o "$TEMP/jbig2dec-$ARCH"
     xcrun strip -x "$TEMP/jbig2dec-$ARCH"
 done

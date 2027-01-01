@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-Der LumaView-Formatkatalog 1.8.1 enthält 73 Gruppen von Bild-, Vektor-/Dokument-, Video- und Audiooptionen. Es dient zum Erkennen von Dateien und zum Auswählen von Standardöffnungszuordnungen und nicht als individuell getestete Kompatibilitätsliste. Dateien mit derselben Erweiterung können unterschiedliche Kodierungen enthalten; Ob sie geöffnet werden, hängt vom Dateiinhalt, den Systemfunktionen und den mitgelieferten Decodern ab.
+Der LumaView-Formatkatalog 1.8.2 enthält 73 Gruppen von Bild-, Vektor-/Dokument-, Video- und Audiooptionen. Es dient zum Erkennen von Dateien und zum Auswählen von Standardöffnungszuordnungen und nicht als individuell getestete Kompatibilitätsliste. Dateien mit derselben Erweiterung können unterschiedliche Kodierungen enthalten; Ob sie geöffnet werden, hängt vom Dateiinhalt, den Systemfunktionen und den mitgelieferten Decodern ab.
 
 ## Bilder
 

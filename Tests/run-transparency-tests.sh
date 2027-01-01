@@ -22,7 +22,7 @@ cat > "$TEST_APP/Contents/Info.plist" <<'PLIST'
 <key>NSPrincipalClass</key><string>NSApplication</string>
 </dict></plist>
 PLIST
-xcrun swiftc -swift-version 5 -O -target "$(uname -m)-apple-macosx13.0" \
+xcrun swiftc -swift-version 5 -O -target "$(uname -m)-apple-macosx12.0" \
   -module-cache-path "$TEST_BUILD_DIR/module-cache" \
   -framework AppKit -framework AVFoundation -framework ImageIO -framework UniformTypeIdentifiers \
   "$PROJECT_ROOT/Sources/Localization.swift" "$PROJECT_ROOT/Sources/ThumbnailRequest.swift" \

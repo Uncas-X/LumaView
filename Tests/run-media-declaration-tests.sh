@@ -12,7 +12,7 @@ cp "$APP_PATH/Contents/Info.plist" "$TEST_APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c 'Set :CFBundleExecutable MediaDeclarationTests' "$TEST_APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c 'Set :CFBundleIdentifier io.local.lumaview.declaration-tests' "$TEST_APP/Contents/Info.plist"
 ARCH="$(uname -m)"
-xcrun swiftc -swift-version 5 -target "${ARCH}-apple-macosx13.0" \
+xcrun swiftc -swift-version 5 -target "${ARCH}-apple-macosx12.0" \
   -module-cache-path "$TEST_BUILD_DIR/module-cache" -framework UniformTypeIdentifiers \
   "$PROJECT_ROOT/Sources/Localization.swift" \
   "$PROJECT_ROOT/Sources/MediaFormats.swift" "$PROJECT_ROOT/Tests/MediaDeclarationTests.swift" \

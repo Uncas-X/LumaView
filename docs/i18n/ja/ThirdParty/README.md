@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-LumaView は未変更の FFmpeg 9.0.2 と ffprobe を独立したローカルプロセスとして呼び出します。ソースから Intel / Apple Silicon 向け、macOS 13 対象でビルドしています。AV1 デコードに静的リンクの dav1d 1.5.3 を使い、動的ライブラリはシステムのものだけです。実行時に Homebrew や VLC は不要です。
+LumaView は未変更の FFmpeg 9.0.2 と ffprobe を独立したローカルプロセスとして呼び出します。ソースから Intel / Apple Silicon 向け、macOS Monterey 12.0 対象でビルドしています。AV1 デコードに静的リンクの dav1d 1.5.3 を使い、動的ライブラリはシステムのものだけです。実行時に Homebrew や VLC は不要です。
 
 FFmpeg は LGPL 2.1 以降で設定し、`--enable-gpl` と `--enable-nonfree` は使いません。dav1d は BSD 2-Clause です。完全なライセンス告知は `Resources/ThirdPartyNotices` にあり、アプリバンドルへコピーされます。正確で未変更の対応ソースアーカイブを SHA-256 とともに `sources/` に含めます。全設定フラグと手順は `tools/build-media-tools.sh` にあります。LumaView はこれらの独立ツールの変更・交換や、その変更のデバッグに必要なリバースエンジニアリングに追加制限を課しません。
 

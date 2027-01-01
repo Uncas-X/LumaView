@@ -1,4 +1,4 @@
-# LumaView 1.8.1
+# LumaView 1.8.2
 
 <!-- doc-navigation:start -->
 [ドキュメント一覧](INDEX.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · [English](../en/README.md) · **日本語** · [한국어](../ko/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Türkçe](../tr/README.md) · [Nederlands](../nl/README.md) · [Polski](../pl/README.md)
@@ -7,9 +7,11 @@
 
 **[macOS アプリをダウンロード](https://github.com/Uncas-X/LumaView/releases/latest/download/LumaView-macOS.zip)** · [リリースと更新情報](https://github.com/Uncas-X/LumaView/releases)
 
-macOS 13+ に対応し、1 つのパッケージで Intel と Apple Silicon をサポートします。ZIP をダウンロードして展開し、`LumaView.app` を「アプリケーション」にドラッグしてインストールします。
+macOS Monterey 12.0+ に対応し、1 つのパッケージで Intel と Apple Silicon をサポートします。ZIP をダウンロードして展開し、`LumaView.app` を「アプリケーション」にドラッグしてインストールします。
 
 Picasa Photo Viewer の手軽な閲覧操作を参考にした macOS ネイティブのメディアビューアです。同じフォルダ内の閲覧、ズーム、ドラッグ、回転、フィルムストリップ、フルスクリーン、スライドショーに対応します。1.5 では音声のカバー画像と実サンプルによる波形、複数ページ文書の操作、ズームに合わせて描画するベクトルキャンバス、既定でシステムに従う多言語設定を追加しました。独自の名前とオリジナルアイコンを採用しており、旧 Picasa の全機能や操作と完全に一致するとはしていません。
+
+1.8.2 では、Intel と Apple Silicon の両方で、アプリ本体、内蔵デコーダ、Finder 機能拡張の最小システム要件を macOS Monterey 12.0 に引き下げました。動画のサムネイル作成と現在のフレームのコピーには Monterey 対応の非同期 API を使用します。
 
 1.8.1 では Finder に JBIG2 の先頭ページのサムネイルが表示されます。ファイルを選択してスペースキーを押すと、プレビューで各ページを閲覧できます。インストール後も古いアイコンが残る場合は、ログアウトして再度ログインしてください。外部辞書が必要な `.jb2e` は LumaView で開いてください。
 
@@ -21,7 +23,7 @@ Picasa Photo Viewer の手軽な閲覧操作を参考にした macOS ネイテ�
 
 ## 使用方法とインストール
 
-macOS 13 以降が必要です。Intel と Apple Silicon に対応します。
+macOS Monterey 12.0 以降が必要です。Intel と Apple Silicon に対応します。
 
 1. [Releases](https://github.com/Uncas-X/LumaView/releases) から `LumaView-macOS.zip` をダウンロードし、展開後に `LumaView.app` を「アプリケーション」フォルダへドラッグして開きます。
 2. 画像、動画、音声、フォルダをドラッグするか、`⌘O` でファイルを選択します。1 ファイルを開くと同じフォルダ内のメディアを一覧化し、複数選択時は選択したファイルを閲覧します。フォルダは直下のみを走査し、サブフォルダを再帰走査しません。

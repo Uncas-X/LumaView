@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-LumaView는 변경하지 않은 FFmpeg 9.0.2와 ffprobe를 독립 로컬 프로세스로 호출합니다. macOS 13을 대상으로 Intel과 Apple Silicon용 소스 빌드를 제공합니다. AV1 디코딩은 정적 링크한 dav1d 1.5.3을 사용하며 동적 라이브러리는 시스템 것만 사용합니다. 실행 시 Homebrew와 VLC는 필요 없습니다.
+LumaView는 변경하지 않은 FFmpeg 9.0.2와 ffprobe를 독립 로컬 프로세스로 호출합니다. macOS Monterey 12.0을 대상으로 Intel과 Apple Silicon용 소스 빌드를 제공합니다. AV1 디코딩은 정적 링크한 dav1d 1.5.3을 사용하며 동적 라이브러리는 시스템 것만 사용합니다. 실행 시 Homebrew와 VLC는 필요 없습니다.
 
 FFmpeg는 LGPL 2.1 이상으로 구성하며 `--enable-gpl`과 `--enable-nonfree`는 사용하지 않습니다. dav1d는 BSD 2-Clause입니다. 전체 라이선스 고지는 `Resources/ThirdPartyNotices`에 있고 앱 번들로 복사합니다. 정확히 대응하는 변경 없는 소스 압축 파일을 SHA-256과 함께 `sources/`에 포함합니다. 모든 구성 옵션과 빌드 단계는 `tools/build-media-tools.sh`에 있습니다. LumaView는 독립 도구의 수정·교체나 수정 디버깅에 필요한 역공학에 추가 제한을 두지 않습니다.
 

@@ -34,7 +34,7 @@ PY
     BINS=()
     for ARCH in "$@"; do
         OUTPUT="$TEMP/$NAME-$ARCH"
-        xcrun swiftc -swift-version 5 -O -parse-as-library -application-extension -target "$ARCH-apple-macosx13.0" \
+        xcrun swiftc -swift-version 5 -O -parse-as-library -application-extension -target "$ARCH-apple-macosx12.0" \
             -module-cache-path "$LUMAVIEW_WORK_ROOT/build/swift-module-cache" -module-name "$NAME" \
             -D "$(echo "$KIND" | tr '[:lower:]' '[:upper:]')" \
             -import-objc-header "$ROOT/QuickLook/Decode.h" "$TEMP/decoder-$ARCH.a" \

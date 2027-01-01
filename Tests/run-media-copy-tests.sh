@@ -5,7 +5,7 @@ source "$TEST_SOURCE_ROOT/tools/work-paths.sh"
 TEST_BUILD_DIR="$(mktemp -d "$LUMAVIEW_WORK_ROOT/tmp/lumaview-copy-tests.XXXXXX")"
 trap 'rm -rf "$TEST_BUILD_DIR"' EXIT
 TEST_ARCH="$(uname -m)"
-xcrun swiftc -swift-version 5 -Onone -target "$TEST_ARCH-apple-macosx13.0" \
+xcrun swiftc -swift-version 5 -Onone -target "$TEST_ARCH-apple-macosx12.0" \
   -module-cache-path "$TEST_BUILD_DIR/module-cache" \
   -framework AppKit -framework ImageIO -framework UniformTypeIdentifiers -framework AVFoundation \
   "$TEST_SOURCE_ROOT/Sources/Localization.swift" \

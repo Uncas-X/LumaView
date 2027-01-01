@@ -1,4 +1,4 @@
-# LumaView 1.8.1
+# LumaView 1.8.2
 
 <!-- doc-navigation:start -->
 [Dokumentacja](INDEX.md) · [简体中文](../zh-Hans/README.md) · [繁體中文](../zh-Hant/README.md) · [English](../en/README.md) · [日本語](../ja/README.md) · [한국어](../ko/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [Español](../es/README.md) · [Italiano](../it/README.md) · [Português (Brasil)](../pt-BR/README.md) · [Русский](../ru/README.md) · [العربية](../ar/README.md) · [हिन्दी](../hi/README.md) · [Türkçe](../tr/README.md) · [Nederlands](../nl/README.md) · **Polski**
@@ -7,9 +7,11 @@
 
 **[Pobierz aplikację macOS](https://github.com/Uncas-X/LumaView/releases/latest/download/LumaView-macOS.zip)** · [Wersje i informacje o zmianach](https://github.com/Uncas-X/LumaView/releases)
 
-Wymagany macOS 13+; ten sam pakiet obsługuje Intel i Apple Silicon. Rozpakuj pobrany ZIP i przeciągnij `LumaView.app` do folderu Aplikacje.
+Wymagany macOS Monterey 12.0+; ten sam pakiet obsługuje Intel i Apple Silicon. Rozpakuj pobrany ZIP i przeciągnij `LumaView.app` do folderu Aplikacje.
 
 Natywna przeglądarka multimediów dla macOS, inspirowana szybkim przeglądaniem w Picasa Photo Viewer: przeglądanie tego samego folderu, powiększanie, przesuwanie, obracanie, pasek miniatur, pełny ekran i pokaz slajdów. Wersja 1.5 dodała okładki i rzeczywiste przebiegi dźwięku, nawigację po dokumentach wielostronicowych, płótno wektorowe przerysowywane przy zmianie skali oraz wielojęzyczne ustawienia domyślnie zgodne z systemem. Aplikacja ma własną nazwę i oryginalną ikonę; nie deklaruje pełnej zgodności ze wszystkimi funkcjami i interakcjami dawnej Picasy.
+
+W wersji 1.8.2 minimalną wersję systemu dla aplikacji, wbudowanych dekoderów i rozszerzeń Findera na komputerach z procesorami Intel i Apple Silicon obniżono do macOS Monterey 12.0. Miniatury filmów i kopiowanie bieżącej klatki korzystają z asynchronicznego API dostępnego w Monterey.
 
 Od wersji 1.8.1 Finder wyświetla miniaturę pierwszej strony pliku JBIG2. Zaznacz plik i naciśnij spację, aby zobaczyć podgląd i przeglądać strony. Jeśli po instalacji nadal widzisz starą ikonę, wyloguj się i zaloguj ponownie. Pliki `.jb2e` wymagające zewnętrznego słownika otwieraj w LumaView.
 
@@ -21,7 +23,7 @@ Optymalizacje PSD / PSB z 1.7.1 pozostają: pasek preferuje prawidłowy osadzony
 
 ## Używanie i instalacja
 
-Wymagany macOS 13 lub nowszy; obsługiwane Intel i Apple Silicon.
+Wymagany macOS Monterey 12.0 lub nowszy; obsługiwane Intel i Apple Silicon.
 
 1. Pobierz `LumaView-macOS.zip` z [Releases](https://github.com/Uncas-X/LumaView/releases), rozpakuj, przeciągnij `LumaView.app` do Aplikacji i otwórz.
 2. Przeciągnij obrazy, filmy, dźwięki lub folder albo wybierz pliki przez `⌘O`. Otwarcie jednego pliku pokazuje multimedia z tego samego folderu; wybór wielu — tylko zaznaczone pliki. Skanowany jest bieżący poziom folderu, bez podfolderów.

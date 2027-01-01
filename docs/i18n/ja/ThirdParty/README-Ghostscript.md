@@ -28,7 +28,7 @@ c20492bc8ebb96c87fa2e52a0926e1cda8cde95d66145e018ac713fed5da38cf
 ./build.sh
 ```
 
-スクリプトはソースアーカイブを検証し、別々のソースディレクトリで Intel と Apple Silicon のスライスをビルドし、ローカルシンボルを除去して `Resources/DocumentTools/gs` に結合します。両方とも macOS 13.0 以降を対象にします。`make install` を実行せず、システムのパッケージマネージャーへ書き込みません。`LUMAVIEW_DOCUMENT_BUILD` は中間ディレクトリ、`LUMAVIEW_DOCUMENT_JOBS` は make 並列数（既定 4）です。任意の引数 `x86_64` / `arm64` は一方だけをビルドします。アプリビルドはコピーした実行ファイルをアプリと一緒に署名します。
+スクリプトはソースアーカイブを検証し、別々のソースディレクトリで Intel と Apple Silicon のスライスをビルドし、ローカルシンボルを除去して `Resources/DocumentTools/gs` に結合します。両方とも macOS Monterey 12.0 以降を対象にします。`make install` を実行せず、システムのパッケージマネージャーへ書き込みません。`LUMAVIEW_DOCUMENT_BUILD` は中間ディレクトリ、`LUMAVIEW_DOCUMENT_JOBS` は make 並列数（既定 4）です。任意の引数 `x86_64` / `arm64` は一方だけをビルドします。アプリビルドはコピーした実行ファイルをアプリと一緒に署名します。
 
 実行ファイルの内部 `%rom%` ファイルシステムに初期化コード、同梱フォント、Adobe CMaps、ICC プロファイルを収録します。外部の既定検索パスは空です。出力装置は `pdfwrite` のみを有効にします。印刷/CUPS、X11、GTK、fontconfig、D-Bus、Tesseract/OCR、動的ドライバー、外部 IJS、文書抽出ツールは無効です。同梱デコーダー / 色 / フォントライブラリはすべて対応ソースからコンパイルし、動的リンクは Apple システムライブラリに限定します。ROM とクロスコンパイルの仕組みは[公式ビルド文書](https://ghostscript.readthedocs.io/en/gs10.08.0/Make.html)を参照してください。
 
@@ -57,4 +57,4 @@ LumaView は jbig2dec 0.20 を別プロセスで実行します。未変更の�
 
 2 つの独立した Finder 機能拡張は jbig2dec 0.20 を直接リンクし、AGPL-3.0-or-later の下で無保証で配布されます。完全なソースコードとビルドスクリプトは本リリースに含まれます。
 
-[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.2/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

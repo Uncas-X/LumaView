@@ -46,4 +46,4 @@ LumaView, jbig2dec 0.20 aracını ayrı bir işlemde çalıştırır. Değiştir
 
 İki bağımsız Finder genişletmesi jbig2dec 0.20 kitaplığına doğrudan bağlanır ve AGPL-3.0-or-later kapsamında garantisiz dağıtılır. Bu sürüm tam kaynak kodunu ve derleme betiklerini içerir.
 
-[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.2/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

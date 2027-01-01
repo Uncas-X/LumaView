@@ -569,9 +569,9 @@ final class ImageLoader {
                 let duration = try await asset.load(.duration).seconds
                 try Task.checkCancellation()
                 let seconds = duration.isFinite && duration > 0 ? min(1, duration * 0.1) : 0
-                let generated = try await generator.image(at: CMTime(seconds: seconds, preferredTimescale: 600))
+                let generated = try await generator.videoFrame(at: CMTime(seconds: seconds, preferredTimescale: 600))
                 try Task.checkCancellation()
-                box.set(generated.image, duration)
+                box.set(generated, duration)
             } catch { }
         }
         let cancellation = request.onCancel {

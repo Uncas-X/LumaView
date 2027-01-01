@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-Le catalogue de LumaView 1.8.1 contient 73 groupes d’images, vecteurs / documents, vidéos et fichiers audio. Il sert à découvrir les fichiers et choisir leur application par défaut ; ce n’est pas une liste de compatibilité intégralement testée. Une même extension peut contenir différents encodages ; l’ouverture dépend du contenu, des capacités du système et des décodeurs intégrés.
+Le catalogue de LumaView 1.8.2 contient 73 groupes d’images, vecteurs / documents, vidéos et fichiers audio. Il sert à découvrir les fichiers et choisir leur application par défaut ; ce n’est pas une liste de compatibilité intégralement testée. Une même extension peut contenir différents encodages ; l’ouverture dépend du contenu, des capacités du système et des décodeurs intégrés.
 
 ## Images
 

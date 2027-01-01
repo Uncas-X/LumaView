@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-LumaView 將未修改的 FFmpeg 9.0.2 與 ffprobe 作為獨立的本機程序呼叫。這些工具從原始碼建置，支援 Intel 與 Apple Silicon，目標系統為 macOS 13。它們使用靜態連結的 dav1d 1.5.3 解碼 AV1，動態函式庫僅使用系統提供的版本。執行時不需要 Homebrew 或 VLC。
+LumaView 將未修改的 FFmpeg 9.0.2 與 ffprobe 作為獨立的本機程序呼叫。這些工具從原始碼建置，支援 Intel 與 Apple Silicon，目標系統為 macOS Monterey 12.0。它們使用靜態連結的 dav1d 1.5.3 解碼 AV1，動態函式庫僅使用系統提供的版本。執行時不需要 Homebrew 或 VLC。
 
 FFmpeg 以 LGPL 2.1 或更新版本設定，未使用 `--enable-gpl` 或 `--enable-nonfree`。dav1d 採用 BSD 2-Clause 授權。完整授權聲明位於 `Resources/ThirdPartyNotices`，並會複製至應用程式套件。完全相符且未修改的對應原始碼封存檔隨附於 `sources/`，並提供 SHA-256 校驗值。所有設定旗標與建置步驟均在 `tools/build-media-tools.sh` 中。LumaView 不對修改或替換這些獨立工具，或為偵錯此類修改所需的逆向工程施加額外限制。
 

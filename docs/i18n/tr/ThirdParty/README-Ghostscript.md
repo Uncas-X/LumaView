@@ -28,7 +28,7 @@ Gerekenler: macOS, Xcode Command Line Tools, ekli kaynak arşivi ve standart mac
 ./build.sh
 ```
 
-Betik arşivi doğrular, ayrı kaynak dizinlerinden Intel ve Apple Silicon dilimlerini derler, yerel sembolleri ayıklar ve `Resources/DocumentTools/gs` içinde birleştirir. İki dilim macOS 13.0 veya sonrasını hedefler. `make install` çalıştırmaz, sistem paket yöneticisine yazmaz. `LUMAVIEW_DOCUMENT_BUILD` ara dizini, `LUMAVIEW_DOCUMENT_JOBS` make paralelliğini (varsayılan 4) seçer. İsteğe bağlı `x86_64` veya `arm64` tek mimari derler. Uygulama derlemesi kopyalanan aracı uygulamayla imzalar.
+Betik arşivi doğrular, ayrı kaynak dizinlerinden Intel ve Apple Silicon dilimlerini derler, yerel sembolleri ayıklar ve `Resources/DocumentTools/gs` içinde birleştirir. İki dilim macOS Monterey 12.0 veya sonrasını hedefler. `make install` çalıştırmaz, sistem paket yöneticisine yazmaz. `LUMAVIEW_DOCUMENT_BUILD` ara dizini, `LUMAVIEW_DOCUMENT_JOBS` make paralelliğini (varsayılan 4) seçer. İsteğe bağlı `x86_64` veya `arm64` tek mimari derler. Uygulama derlemesi kopyalanan aracı uygulamayla imzalar.
 
 Yürütülebilir başlatma kodunu, gömülü yazı tiplerini, Adobe CMaps ve ICC profillerini iç `%rom%` dosya sisteminde tutar. Varsayılan dış arama yolları boştur. Yalnız `pdfwrite` çıktı aygıtı açıktır. Yazdırma/CUPS, X11, GTK, fontconfig, D-Bus, Tesseract/OCR, dinamik sürücüler, dış IJS ve belge çıkarma araçları kapalıdır. Tüm çözücü/renk/yazı tipi kitaplıkları karşılık gelen arşivden derlenir; dinamik bağlar Apple sistem kitaplıklarıyla sınırlıdır. ROM ve çapraz derleme için [resmî derleme belgesine](https://ghostscript.readthedocs.io/en/gs10.08.0/Make.html) bakın.
 
@@ -57,4 +57,4 @@ LumaView, jbig2dec 0.20 aracını ayrı bir işlemde çalıştırır. Değiştir
 
 İki bağımsız Finder genişletmesi jbig2dec 0.20 kitaplığına doğrudan bağlanır ve AGPL-3.0-or-later kapsamında garantisiz dağıtılır. Bu sürüm tam kaynak kodunu ve derleme betiklerini içerir.
 
-[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.2/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

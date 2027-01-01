@@ -46,4 +46,4 @@ Copyright (C) 2001-2023 Artifex Software, Inc.
 
 ترتبط إضافتا Finder المستقلتان مباشرة بمكتبة jbig2dec 0.20 وتُوزّعان بموجب ترخيص AGPL-3.0-or-later دون ضمان. يشمل هذا الإصدار الشفرة المصدرية الكاملة ونصوص البناء.
 
-[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.1/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`
+[QuickLook/](https://github.com/Uncas-X/LumaView/tree/v1.8.2/QuickLook) · `tools/quicklook-decoder.sh` · `tools/build-quicklook.sh`

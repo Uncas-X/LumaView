@@ -5,7 +5,7 @@
 <!-- doc-navigation:end -->
 
 
-The LumaView 1.8.1 format catalog contains 73 groups of image, vector/document, video, and audio choices. It is used for discovering files and choosing default-opening associations, not as an individually tested compatibility list. Files with the same extension can contain different encodings; whether they open depends on file contents, system capabilities, and bundled decoders.
+The LumaView 1.8.2 format catalog contains 73 groups of image, vector/document, video, and audio choices. It is used for discovering files and choosing default-opening associations, not as an individually tested compatibility list. Files with the same extension can contain different encodings; whether they open depends on file contents, system capabilities, and bundled decoders.
 
 ## Images
 
